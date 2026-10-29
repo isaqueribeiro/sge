@@ -42,7 +42,9 @@ uses
   dxSkinsCore,
 
   UGrPadrao,
-  SGE.Controller.Interfaces, dxSkinsDefaultPainters;
+  SGE.Controller.Interfaces, dxSkinsDefaultPainters, dxSkinBasic, dxSkinMcSkin, dxSkinOffice2007Green,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier, dxSkinWXI;
 
 type
   TViewEntradaEstoqueGerarNFE = class(TfrmGrPadrao)
@@ -274,7 +276,7 @@ end;
 procedure TViewEntradaEstoqueGerarNFE.btnConfirmarClick(Sender: TObject);
 var
   bRT ,
-  bOK : Boolean;
+  aNotaGerada : Boolean;
   sVN       ,
   sRecibo   ,
   sCompraID : String;
@@ -344,7 +346,7 @@ begin
     Application.ProcessMessages;
 
     if DMNFe.GerarNFeOnLine(dtsCompra.DataSet.FieldByName('CODEMP').AsString) then
-      bOK := DMNFe.GerarNFeEntradaOnLineACBr(
+      aNotaGerada := DMNFe.GerarNFeEntradaOnLineACBr(
           dtsCompra.DataSet.FieldByName('CODEMP').AsString
         , dtsCompra.DataSet.FieldByName('CODFORN').AsInteger
         , dtsCompra.DataSet.FieldByName('ANO').AsInteger
@@ -362,7 +364,7 @@ begin
         , False
       )
     else
-      bOK := DMNFe.GerarNFeEntradaOffLineACBr(
+      aNotaGerada := DMNFe.GerarNFeEntradaOffLineACBr(
           dtsCompra.DataSet.FieldByName('CODEMP').AsString
         , dtsCompra.DataSet.FieldByName('CODFORN').AsInteger
         , dtsCompra.DataSet.FieldByName('ANO').AsInteger
@@ -389,7 +391,7 @@ begin
       FController.DAO.CommitTransaction;
     end;
 
-    if not bOk then
+    if not aNotaGerada then
     begin
       // Refeição: Duplicidade de NF-e [nRec:999999999999999]
       // 1. Verificar se a mensagem de rejeição é sobre a duplicação da NF-e.
@@ -398,7 +400,7 @@ begin
       // 4. Comparar a compra encontrada com a compra corrente
       // 5. Se as compras forem iguais, colocar [nRec:999999999999999] na compra corrente
 
-      if ((DMNFe.MensagemErro) <> EmptyStr) then
+      if (not Trim(DMNFe.MensagemErro).IsEmpty) then
       begin
         aFileXML := TStringList.Create;
         try
@@ -450,7 +452,9 @@ begin
                 end;
               end;
             end;
-          end;
+          end
+          else
+            ; // <-- VERIFICAR A POSSIBILIDADE DE IMPLEMENTAR MENSAGEM DE ERRO RETORNADO AQUI!!!
         finally
           aFileXML.Free;
         end;
@@ -461,7 +465,7 @@ begin
     TmrAlerta.Enabled  := False;
     lblInforme.Visible := False;
 
-    if bOK then
+    if aNotaGerada then
       ModalResult := mrOk
     else
       ModalResult := mrCancel;

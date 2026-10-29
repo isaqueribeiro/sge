@@ -111,6 +111,9 @@ begin
 
   lblPropriedade.Enabled := not DesenharCirculos;
   imgLogo.BringToFront;
+
+  if not DesenharCirculos then
+    lblSystemDescription.Font.Color := lblSystemName.Font.Color;
 end;
 
 end.

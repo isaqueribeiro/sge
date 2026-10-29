@@ -58,6 +58,9 @@ begin
   imgLogo.BringToFront;
   // Inverter cor
   //lblSystemName.Font.Color := RGB(255 - GetRValue(Self.Color), 255 - GetGValue(Self.Color), 255 - GetBValue(Self.Color));
+
+  if not DesenharCirculos then
+    lblSystemDescription.Font.Color := lblSystemName.Font.Color;
 end;
 
 initialization

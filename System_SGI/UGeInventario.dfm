@@ -5,12 +5,11 @@ inherited frmGeInventario: TfrmGeInventario
   Caption = 'Invent'#225'rio de Materiais/Produtos'
   ClientHeight = 640
   ClientWidth = 1108
-  ExplicitWidth = 1132
-  ExplicitHeight = 687
+  ExplicitWidth = 1128
+  ExplicitHeight = 686
   DesignSize = (
     1108
     640)
-  PixelsPerInch = 96
   TextHeight = 13
   object dbgMat: TcxGrid
     Left = 0
@@ -19,8 +18,11 @@ inherited frmGeInventario: TfrmGeInventario
     Height = 436
     Align = alClient
     TabOrder = 4
+    ExplicitWidth = 1104
+    ExplicitHeight = 435
     object dbgMatTbl: TcxGridDBBandedTableView
       Navigator.Buttons.CustomButtons = <>
+      ScrollbarAnnotations.CustomAnnotations = <>
       DataController.DataSource = dtsMaterial
       DataController.Summary.DefaultGroupSummaryItems = <>
       DataController.Summary.FooterSummaryItems = <
@@ -160,6 +162,7 @@ inherited frmGeInventario: TfrmGeInventario
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 0
+    ExplicitWidth = 1104
     object ImgLogo: TImage
       Left = 0
       Top = 0
@@ -204,6 +207,7 @@ inherited frmGeInventario: TfrmGeInventario
     Align = alTop
     Caption = 'Controle do Invent'#225'rio'
     TabOrder = 1
+    ExplicitWidth = 1104
     Height = 144
     Width = 1108
     object lblCodigo: TLabel
@@ -626,6 +630,8 @@ inherited frmGeInventario: TfrmGeInventario
     ButtonWidth = 96
     Caption = #39
     TabOrder = 3
+    ExplicitTop = 604
+    ExplicitWidth = 1104
     object Bevel3: TBevel
       Left = 0
       Top = 0
@@ -810,7 +816,7 @@ inherited frmGeInventario: TfrmGeInventario
     end
   end
   object PnlMaterial: TPanel
-    Left = 264
+    Left = 262
     Top = 248
     Width = 609
     Height = 257
@@ -823,6 +829,7 @@ inherited frmGeInventario: TfrmGeInventario
     ParentFont = False
     TabOrder = 2
     Visible = False
+    ExplicitLeft = 260
     DesignSize = (
       609
       257)
@@ -1700,7 +1707,7 @@ inherited frmGeInventario: TfrmGeInventario
     Top = 320
   end
   object frRelacaoProduto: TfrxReport
-    Version = '6.3.7'
+    Version = '2022.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -1762,6 +1769,10 @@ inherited frmGeInventario: TfrmGeInventario
       MirrorMode = []
       object BndPageHeader: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 124.724490000000000000
         Top = 18.897650000000000000
@@ -1912,6 +1923,10 @@ inherited frmGeInventario: TfrmGeInventario
       end
       object BndPageFooter: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 30.236240000000000000
         Top = 419.527830000000000000
@@ -1972,6 +1987,10 @@ inherited frmGeInventario: TfrmGeInventario
       end
       object BndMasterData: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677180000000000000
         Top = 264.567100000000000000
@@ -2101,6 +2120,10 @@ inherited frmGeInventario: TfrmGeInventario
       end
       object BndFooter: TfrxFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
         Top = 340.157700000000000000
@@ -2123,6 +2146,10 @@ inherited frmGeInventario: TfrmGeInventario
       end
       object BndGrpHeaderGrupo: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 37.795300000000000000
         Top = 204.094620000000000000
@@ -2300,6 +2327,10 @@ inherited frmGeInventario: TfrmGeInventario
       end
       object BndGrpFooterGrupo: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 7.559060000000000000
         Top = 309.921460000000000000
@@ -2363,11 +2394,12 @@ inherited frmGeInventario: TfrmGeInventario
       'MOVIMENTA_ESTOQUE=MOVIMENTA_ESTOQUE')
     DataSet = CdsRelacaoProduto
     BCDToCurrency = True
+    DataSetOptions = []
     Left = 400
     Top = 464
   end
   object frRelacaoProdutoCC: TfrxReport
-    Version = '6.3.7'
+    Version = '2022.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -2429,6 +2461,10 @@ inherited frmGeInventario: TfrmGeInventario
       MirrorMode = []
       object BndPageHeader: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 124.724490000000000000
         Top = 18.897650000000000000
@@ -2579,6 +2615,10 @@ inherited frmGeInventario: TfrmGeInventario
       end
       object BndPageFooter: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 30.236240000000000000
         Top = 419.527830000000000000
@@ -2639,6 +2679,10 @@ inherited frmGeInventario: TfrmGeInventario
       end
       object BndMasterData: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677180000000000000
         Top = 264.567100000000000000
@@ -2768,6 +2812,10 @@ inherited frmGeInventario: TfrmGeInventario
       end
       object BndFooter: TfrxFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
         Top = 340.157700000000000000
@@ -2790,6 +2838,10 @@ inherited frmGeInventario: TfrmGeInventario
       end
       object BndGrpHeaderGrupo: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 37.795300000000000000
         Top = 204.094620000000000000
@@ -2967,6 +3019,10 @@ inherited frmGeInventario: TfrmGeInventario
       end
       object BndGrpFooterGrupo: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 7.559060000000000000
         Top = 309.921460000000000000
@@ -3031,6 +3087,7 @@ inherited frmGeInventario: TfrmGeInventario
       'MOVIMENTA_ESTOQUE=MOVIMENTA_ESTOQUE')
     DataSet = CdsRelacaoProdutoCC
     BCDToCurrency = True
+    DataSetOptions = []
     Left = 400
     Top = 504
   end
@@ -3070,7 +3127,7 @@ inherited frmGeInventario: TfrmGeInventario
     end
   end
   object frRelacaoInventarioCC: TfrxReport
-    Version = '6.3.7'
+    Version = '2022.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -3079,8 +3136,7 @@ inherited frmGeInventario: TfrmGeInventario
     PrintOptions.Printer = 'Padr'#227'o'
     PrintOptions.PrintOnSheet = 0
     ReportOptions.CreateDate = 41557.397184305600000000
-    ReportOptions.Name = 'Teste!'
-    ReportOptions.LastChange = 41557.397184305600000000
+    ReportOptions.LastChange = 46323.951487905090000000
     ScriptLanguage = 'PascalScript'
     ScriptText.Strings = (
       'begin'
@@ -3138,6 +3194,10 @@ inherited frmGeInventario: TfrmGeInventario
       MirrorMode = []
       object BndPageHeader: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 124.724490000000000000
         Top = 18.897650000000000000
@@ -3374,6 +3434,10 @@ inherited frmGeInventario: TfrmGeInventario
       end
       object BndPageFooter: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 30.236240000000000000
         Top = 544.252320000000000000
@@ -3434,6 +3498,10 @@ inherited frmGeInventario: TfrmGeInventario
       end
       object BndMasterData: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
         Top = 264.567100000000000000
@@ -3441,10 +3509,12 @@ inherited frmGeInventario: TfrmGeInventario
         DataSet = FrdsRelacaoInventarioCC
         DataSetName = 'FrdsRelacaoInventarioCC'
         RowCount = 0
+        Stretched = True
         object Memo9: TfrxMemoView
           AllowVectorExport = True
           Width = 64.252010000000000000
           Height = 18.897650000000000000
+          StretchMode = smMaxHeight
           DataSet = DMNFe.frdEmpresa
           DataSetName = 'frdEmpresa'
           Font.Charset = DEFAULT_CHARSET
@@ -3452,7 +3522,7 @@ inherited frmGeInventario: TfrmGeInventario
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
+          Frame.Typ = [ftLeft, ftRight, ftBottom]
           Frame.Width = 0.100000000000000000
           Highlight.Font.Charset = DEFAULT_CHARSET
           Highlight.Font.Color = clRed
@@ -3470,9 +3540,10 @@ inherited frmGeInventario: TfrmGeInventario
         end
         object Memo13: TfrxMemoView
           AllowVectorExport = True
-          Left = 64.252010000000000000
-          Width = 309.921460000000000000
+          Left = 128.504020000000000000
+          Width = 245.669450000000000000
           Height = 18.897650000000000000
+          StretchMode = smMaxHeight
           DataSet = DMNFe.frdEmpresa
           DataSetName = 'frdEmpresa'
           Font.Charset = DEFAULT_CHARSET
@@ -3480,7 +3551,7 @@ inherited frmGeInventario: TfrmGeInventario
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
+          Frame.Typ = [ftLeft, ftRight, ftBottom]
           Frame.Width = 0.100000000000000000
           Highlight.Font.Charset = DEFAULT_CHARSET
           Highlight.Font.Color = clRed
@@ -3493,7 +3564,6 @@ inherited frmGeInventario: TfrmGeInventario
           Memo.UTF8W = (
             ' [FrdsRelacaoInventarioCC."DESCRI_APRESENTACAO"]')
           ParentFont = False
-          WordWrap = False
           VAlign = vaCenter
         end
         object Memo15: TfrxMemoView
@@ -3501,6 +3571,7 @@ inherited frmGeInventario: TfrmGeInventario
           Left = 374.173470000000000000
           Width = 56.692950000000000000
           Height = 18.897650000000000000
+          StretchMode = smMaxHeight
           DataSet = DMNFe.frdEmpresa
           DataSetName = 'frdEmpresa'
           Font.Charset = DEFAULT_CHARSET
@@ -3508,7 +3579,7 @@ inherited frmGeInventario: TfrmGeInventario
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
+          Frame.Typ = [ftLeft, ftRight, ftBottom]
           Frame.Width = 0.100000000000000000
           HAlign = haRight
           Highlight.Font.Charset = DEFAULT_CHARSET
@@ -3532,6 +3603,7 @@ inherited frmGeInventario: TfrmGeInventario
           Left = 544.252320000000000000
           Width = 26.456710000000000000
           Height = 18.897650000000000000
+          StretchMode = smMaxHeight
           DataSet = DMNFe.frdEmpresa
           DataSetName = 'frdEmpresa'
           Font.Charset = DEFAULT_CHARSET
@@ -3539,7 +3611,7 @@ inherited frmGeInventario: TfrmGeInventario
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
+          Frame.Typ = [ftLeft, ftRight, ftBottom]
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Highlight.Font.Charset = DEFAULT_CHARSET
@@ -3561,6 +3633,7 @@ inherited frmGeInventario: TfrmGeInventario
           Left = 430.866420000000000000
           Width = 56.692950000000000000
           Height = 18.897650000000000000
+          StretchMode = smMaxHeight
           DataSet = DMNFe.frdEmpresa
           DataSetName = 'frdEmpresa'
           Font.Charset = DEFAULT_CHARSET
@@ -3568,7 +3641,7 @@ inherited frmGeInventario: TfrmGeInventario
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = [fsBold]
-          Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
+          Frame.Typ = [ftLeft, ftRight, ftBottom]
           Frame.Width = 0.100000000000000000
           HAlign = haRight
           Highlight.Font.Charset = DEFAULT_CHARSET
@@ -3590,6 +3663,7 @@ inherited frmGeInventario: TfrmGeInventario
           Left = 487.559370000000000000
           Width = 56.692950000000000000
           Height = 18.897650000000000000
+          StretchMode = smMaxHeight
           DataSet = DMNFe.frdEmpresa
           DataSetName = 'frdEmpresa'
           Font.Charset = DEFAULT_CHARSET
@@ -3597,7 +3671,7 @@ inherited frmGeInventario: TfrmGeInventario
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
+          Frame.Typ = [ftLeft, ftRight, ftBottom]
           Frame.Width = 0.100000000000000000
           HAlign = haRight
           Highlight.Font.Charset = DEFAULT_CHARSET
@@ -3619,6 +3693,7 @@ inherited frmGeInventario: TfrmGeInventario
           Left = 570.709030000000000000
           Width = 68.031540000000000000
           Height = 18.897650000000000000
+          StretchMode = smMaxHeight
           DataSet = DMNFe.frdEmpresa
           DataSetName = 'frdEmpresa'
           Font.Charset = DEFAULT_CHARSET
@@ -3626,7 +3701,7 @@ inherited frmGeInventario: TfrmGeInventario
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
+          Frame.Typ = [ftLeft, ftRight, ftBottom]
           Frame.Width = 0.100000000000000000
           HAlign = haRight
           Highlight.Font.Charset = DEFAULT_CHARSET
@@ -3650,6 +3725,7 @@ inherited frmGeInventario: TfrmGeInventario
           Left = 638.740570000000000000
           Width = 79.370130000000000000
           Height = 18.897650000000000000
+          StretchMode = smMaxHeight
           DataSet = DMNFe.frdEmpresa
           DataSetName = 'frdEmpresa'
           Font.Charset = DEFAULT_CHARSET
@@ -3657,7 +3733,7 @@ inherited frmGeInventario: TfrmGeInventario
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
+          Frame.Typ = [ftLeft, ftRight, ftBottom]
           Frame.Width = 0.100000000000000000
           HAlign = haRight
           Highlight.Font.Charset = DEFAULT_CHARSET
@@ -3674,9 +3750,42 @@ inherited frmGeInventario: TfrmGeInventario
           WordWrap = False
           VAlign = vaCenter
         end
+        object Memo35: TfrxMemoView
+          AllowVectorExport = True
+          Left = 64.252010000000000000
+          Width = 64.252010000000000000
+          Height = 18.897650000000000000
+          StretchMode = smMaxHeight
+          DataSet = DMNFe.frdEmpresa
+          DataSetName = 'frdEmpresa'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Frame.Typ = [ftLeft, ftRight, ftBottom]
+          Frame.Width = 0.100000000000000000
+          Highlight.Font.Charset = DEFAULT_CHARSET
+          Highlight.Font.Color = clRed
+          Highlight.Font.Height = -9
+          Highlight.Font.Name = 'Tahoma'
+          Highlight.Font.Style = []
+          Highlight.Condition = '<FrdsRelacaoInventarioCC."LANCAMENTO">=0'
+          Highlight.FillType = ftBrush
+          Highlight.Frame.Typ = []
+          Memo.UTF8W = (
+            ' [FrdsRelacaoInventarioCC."NCM_CADASTRO"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
       end
       object BndGrpHeaderGrupo: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 37.795300000000000000
         Top = 204.094620000000000000
@@ -3705,9 +3814,9 @@ inherited frmGeInventario: TfrmGeInventario
         end
         object Memo12: TfrxMemoView
           AllowVectorExport = True
-          Left = 64.252010000000000000
+          Left = 128.504020000000000000
           Top = 18.897650000000000000
-          Width = 309.921460000000000000
+          Width = 245.669450000000000000
           Height = 18.897650000000000000
           DataSet = DMNFe.frdEmpresa
           DataSetName = 'frdEmpresa'
@@ -3893,9 +4002,34 @@ inherited frmGeInventario: TfrmGeInventario
           ParentFont = False
           VAlign = vaCenter
         end
+        object Memo34: TfrxMemoView
+          AllowVectorExport = True
+          Left = 64.252010000000000000
+          Top = 18.897650000000000000
+          Width = 64.252010000000000000
+          Height = 18.897650000000000000
+          DataSet = DMNFe.frdEmpresa
+          DataSetName = 'frdEmpresa'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
+          Frame.Width = 0.100000000000000000
+          Fill.BackColor = clBtnFace
+          Memo.UTF8W = (
+            ' NCM/SH')
+          ParentFont = False
+          VAlign = vaCenter
+        end
       end
       object BndGrpFooterGrupo: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 26.456710000000000000
         Top = 306.141930000000000000
@@ -3948,6 +4082,10 @@ inherited frmGeInventario: TfrmGeInventario
       end
       object BndReportSummary: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 128.504020000000000000
         Top = 393.071120000000000000
@@ -4151,6 +4289,7 @@ inherited frmGeInventario: TfrmGeInventario
       'EMPRESA_RAZAO=EMPRESA_RAZAO'
       'CENTRO_CUSTO=CENTRO_CUSTO'
       'COD=COD'
+      'NCM_CADASTRO=NCM_CADASTRO'
       'DESCRI=DESCRI'
       'APRESENTACAO=APRESENTACAO'
       'DESCRI_APRESENTACAO=DESCRI_APRESENTACAO'
@@ -4172,6 +4311,7 @@ inherited frmGeInventario: TfrmGeInventario
       'MOVIMENTA_ESTOQUE=MOVIMENTA_ESTOQUE')
     DataSet = CdsRelacaoInventarioCC
     BCDToCurrency = True
+    DataSetOptions = []
     Left = 400
     Top = 552
   end
@@ -4903,6 +5043,7 @@ inherited frmGeInventario: TfrmGeInventario
       '  , c.descricao as centro_custo'
       ''
       '  , p.cod'
+      '  , p.ncm_sh as ncm_cadastro'
       '  , p.descri'
       '  , p.apresentacao'
       '  , p.descri_apresentacao'
@@ -4951,12 +5092,13 @@ inherited frmGeInventario: TfrmGeInventario
     Top = 552
     ParamData = <
       item
+        Position = 1
         Name = 'ANO'
         DataType = ftSmallint
         ParamType = ptInput
-        Value = Null
       end
       item
+        Position = 2
         Name = 'CONTROLE'
         DataType = ftInteger
         ParamType = ptInput

@@ -2,11 +2,6 @@ inherited FrmAbertura: TFrmAbertura
   Caption = 'FrmAbertura'
   OnActivate = FormActivate
   TextHeight = 19
-  inherited lblVersion: TLabel
-    ExplicitLeft = 30
-    ExplicitTop = 361
-    ExplicitWidth = 624
-  end
   inherited lblSystemName: TLabel
     Width = 134
     Caption = 'SGI'

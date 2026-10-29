@@ -2708,6 +2708,7 @@ begin
     end;
   {$ENDIF}
 
+  // Gerar nota fiscal no fluxo normal, caso ela ainda não tenha sido gerada no processo anterior
   if not bNFeGerada then
   begin
     if DMNFe.EmissaoNFE_Pendente(DtSrcTabela.DataSet.FieldByName('CODEMP').AsString, True) then

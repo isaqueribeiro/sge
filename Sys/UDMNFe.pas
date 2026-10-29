@@ -1959,7 +1959,7 @@ begin
     if Result then
     begin
       if (ACBrNFe.NotasFiscais.Count > 0) then
-        ACBrNFe.Consultar;
+        ACBrNFe.Consultar; // Esta consulta é importante para padronizar o XML que se tem de retorno
 
       ACBrNFe.NotasFiscais.Items[0].GravarXML(ExtractFileName(FileNameXML), ExtractFilePath(FileNameXML));
 
@@ -4559,7 +4559,7 @@ begin
     if Result then
     begin
       if (ACBrNFe.NotasFiscais.Count > 0) then
-        ACBrNFe.Consultar;
+        ACBrNFe.Consultar; // Esta consulta é importante para padronizar o XML que se tem de retorno
 
       ACBrNFe.NotasFiscais.Items[0].GravarXML(ExtractFileName(FileNameXML), ExtractFilePath(FileNameXML));
 
@@ -8139,7 +8139,7 @@ begin
     if Result then
     begin
       if (ACBrNFe.NotasFiscais.Count > 0) then
-        ACBrNFe.Consultar;
+        ACBrNFe.Consultar; // Esta consulta é importante para padronizar o XML que se tem de retorno
 
       ACBrNFe.NotasFiscais.Items[0].GravarXML(ExtractFileName(FileNameXML), ExtractFilePath(FileNameXML));
 

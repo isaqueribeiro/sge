@@ -285,7 +285,7 @@ end;
 procedure TfrmGeVendaGerarNFe.btnConfirmarClick(Sender: TObject);
 var
   bRT ,
-  bOK : Boolean;
+  aNotaGerada : Boolean;
   sDH ,
   sSD ,
   sVN ,
@@ -311,7 +311,7 @@ begin
     bloquear o cancelamento da venda/nota.
 *)
 
-  bOK := False;
+  aNotaGerada := False;
 
   if not GetConectedInternet then
   begin
@@ -392,13 +392,13 @@ begin
     sDenegadaMotivo := EmptyStr;
 
     if DMNFe.GerarNFeOnLine(cdsVendaCODEMP.AsString) then
-      bOK := DMNFe.GerarNFeOnLineACBr ( cdsVendaCODEMP.AsString, cdsVendaCODCLIENTE.AsInteger, sDH,
+      aNotaGerada := DMNFe.GerarNFeOnLineACBr ( cdsVendaCODEMP.AsString, cdsVendaCODCLIENTE.AsInteger, sDH,
                cdsVendaANO.AsInteger, cdsVendaCODCONTROL.AsInteger,
                iSerieNFe, iNumeroNFe, sFileNameXML,
                sChaveNFE, sProtocoloNFE, sReciboNFE, iNumeroLote, bDenegada, sDenegadaMotivo,
                chkNaoInformarVencimento.Checked, False)
     else
-      bOK := DMNFe.GerarNFeOffLineACBr( cdsVendaCODEMP.AsString, cdsVendaCODCLIENTE.AsInteger, sDH,
+      aNotaGerada := DMNFe.GerarNFeOffLineACBr( cdsVendaCODEMP.AsString, cdsVendaCODCLIENTE.AsInteger, sDH,
                cdsVendaANO.AsInteger, cdsVendaCODCONTROL.AsInteger,
                iSerieNFe, iNumeroNFe, sFileNameXML, sChaveNFE,
                chkNaoInformarVencimento.Checked, False);
@@ -417,7 +417,7 @@ begin
       CommitTransaction;
     end;
 
-    if not bOk then
+    if (not aNotaGerada) then
     begin
       // Refeição: Duplicidade de NF-e [nRec:999999999999999]
       // 1. Verificar se a mensagem de rejeição é sobre a duplicação da NF-e.
@@ -426,7 +426,7 @@ begin
       // 4. Comparar a venda encontrada com a venda corrente
       // 5. Se as vendas forem iguais, colocar [nRec:999999999999999] na venda corrente
 
-      if ((DMNFe.MensagemErro) <> EmptyStr) then
+      if (not Trim(DMNFe.MensagemErro).IsEmpty) then
       begin
         bRetornoErro := True;
         aFileXML := TStringList.Create;
@@ -436,7 +436,7 @@ begin
             sRecibo := StrOnlyNumbers( Copy(DMNFe.MensagemErro,  // Passo 2.1
               Pos('[nRec:', DMNFe.MensagemErro),
               Pos(']', DMNFe.MensagemErro)) );
-            if ((Trim(sRecibo) <> EmptyStr) and (Trim(sRecibo) <> '000000000000000')) then // Passo 2.2
+            if ((not Trim(sRecibo).IsEmpty) and (Trim(sRecibo) <> '000000000000000')) then // Passo 2.2
             begin
               bRT := BuscarRetornoReciboNFe(Self
                 , cdsVendaCODEMP.AsString
@@ -476,18 +476,19 @@ begin
                 end;
               end;
             end;
-          end;
+          end
+          else
+            ; // <-- VERIFICAR A POSSIBILIDADE DE IMPLEMENTAR MENSAGEM DE ERRO RETORNADO AQUI!!!
         finally
           aFileXML.Free;
         end;
       end;
-
     end;
 
     TmrAlerta.Enabled  := False;
     lblInforme.Visible := False;
 
-    if ( bOK ) then
+    if ( aNotaGerada ) then
       ModalResult := mrOk
     else
       ModalResult := mrCancel;

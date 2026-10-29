@@ -5,8 +5,8 @@ inherited ViewEntrada: TViewEntrada
   Caption = 'Controle de Entradas de Produtos'
   ClientHeight = 675
   ClientWidth = 1093
-  ExplicitWidth = 1109
-  ExplicitHeight = 714
+  ExplicitWidth = 1105
+  ExplicitHeight = 713
   TextHeight = 13
   inherited Bevel1: TBevel
     Top = 671
@@ -25,20 +25,20 @@ inherited ViewEntrada: TViewEntrada
     Height = 632
     ActivePage = tbsCadastro
     OnChange = pgcGuiasChange
-    ExplicitWidth = 1101
-    ExplicitHeight = 633
+    ExplicitWidth = 1089
+    ExplicitHeight = 631
     inherited tbsTabela: TTabSheet
-      ExplicitWidth = 1089
-      ExplicitHeight = 604
+      ExplicitWidth = 1085
+      ExplicitHeight = 603
       inherited Bevel4: TBevel
-        Top = 531
-        Width = 1093
+        Top = 529
+        Width = 1085
         ExplicitTop = 540
         ExplicitWidth = 1106
       end
       inherited dbgDados: TDBGrid
-        Width = 1093
-        Height = 531
+        Width = 1085
+        Height = 529
         OnEnter = dbgDadosEnter
         OnExit = dbgDadosExit
         Columns = <
@@ -120,20 +120,21 @@ inherited ViewEntrada: TViewEntrada
           end>
       end
       inherited pnlFiltros: TPanel
-        Top = 535
-        Width = 1093
-        ExplicitTop = 535
-        ExplicitWidth = 1093
+        Top = 533
+        Width = 1085
+        ExplicitTop = 533
+        ExplicitWidth = 1085
         inherited grpBxFiltro: TGroupBox
-          Left = 474
+          Left = 466
           Width = 615
-          ExplicitLeft = 474
+          ExplicitLeft = 466
           ExplicitWidth = 615
           inherited lbltFiltrar: TLabel
             AlignWithMargins = True
             Left = 297
             Top = 25
             Width = 47
+            Height = 21
             Margins.Top = 10
             Margins.Bottom = 14
             Align = alRight
@@ -148,13 +149,14 @@ inherited ViewEntrada: TViewEntrada
             Left = 25
             Top = 25
             Width = 49
-            Height = 13
+            Height = 21
             Margins.Top = 10
             Margins.Bottom = 14
             Align = alRight
             Caption = 'Emiss'#227'o:'
             FocusControl = e1Data
             Layout = tlCenter
+            ExplicitHeight = 13
           end
           inherited edtFiltrar: TEdit
             Left = 350
@@ -438,18 +440,18 @@ inherited ViewEntrada: TViewEntrada
       end
     end
     inherited tbsCadastro: TTabSheet
-      ExplicitWidth = 1089
-      ExplicitHeight = 604
+      ExplicitWidth = 1085
+      ExplicitHeight = 603
       inherited Bevel8: TBevel
         Top = 113
-        Width = 1089
+        Width = 1085
         ExplicitTop = 113
         ExplicitWidth = 1106
       end
       object Bevel5: TBevel [1]
         Left = 0
         Top = 328
-        Width = 1089
+        Width = 1085
         Height = 4
         Align = alTop
         Shape = bsSpacer
@@ -458,8 +460,8 @@ inherited ViewEntrada: TViewEntrada
       end
       object Bevel9: TBevel [2]
         Left = 0
-        Top = 415
-        Width = 1089
+        Top = 414
+        Width = 1085
         Height = 4
         Align = alBottom
         Shape = bsSpacer
@@ -469,7 +471,7 @@ inherited ViewEntrada: TViewEntrada
       object Bevel11: TBevel [3]
         Left = 0
         Top = 207
-        Width = 1089
+        Width = 1085
         Height = 4
         Align = alTop
         Shape = bsSpacer
@@ -477,10 +479,10 @@ inherited ViewEntrada: TViewEntrada
         ExplicitWidth = 1106
       end
       inherited GrpBxDadosNominais: TGroupBox
-        Width = 1089
+        Width = 1085
         Height = 113
         Caption = 'Dados nominais da NF'
-        ExplicitWidth = 1089
+        ExplicitWidth = 1081
         ExplicitHeight = 113
         DesignSize = (
           1085
@@ -1143,7 +1145,7 @@ inherited ViewEntrada: TViewEntrada
         Align = alTop
         Caption = 'Valores (R$)'
         TabOrder = 1
-        ExplicitWidth = 1089
+        ExplicitWidth = 1081
         object lblValorFrete: TLabel
           Left = 568
           Top = 24
@@ -1479,8 +1481,8 @@ inherited ViewEntrada: TViewEntrada
         Align = alBottom
         HotTrack = True
         TabOrder = 4
-        ExplicitTop = 419
-        ExplicitWidth = 1089
+        ExplicitTop = 417
+        ExplicitWidth = 1081
         object tbsPagamento: TTabSheet
           Caption = 'Pagamento'
           DesignSize = (
@@ -1738,7 +1740,7 @@ inherited ViewEntrada: TViewEntrada
             DataField = 'OBS'
             DataSource = DtSrcTabela
             TabOrder = 0
-            ExplicitWidth = 1081
+            ExplicitWidth = 1073
           end
           object dbFormaPagto: TDBLookupComboBox
             Left = 0
@@ -2115,7 +2117,7 @@ inherited ViewEntrada: TViewEntrada
           object dbgTitulos: TDBGrid
             Left = 93
             Top = 0
-            Width = 992
+            Width = 984
             Height = 157
             TabStop = False
             Align = alClient
@@ -2217,7 +2219,7 @@ inherited ViewEntrada: TViewEntrada
           object DBGrid1: TDBGrid
             Left = 0
             Top = 0
-            Width = 1085
+            Width = 1077
             Height = 157
             TabStop = False
             Align = alClient
@@ -2806,7 +2808,7 @@ inherited ViewEntrada: TViewEntrada
         Align = alTop
         Caption = 'Dados do produto'
         TabOrder = 2
-        ExplicitWidth = 1089
+        ExplicitWidth = 1081
         object lblProduto: TLabel
           Left = 88
           Top = 24
@@ -3802,8 +3804,8 @@ inherited ViewEntrada: TViewEntrada
   inherited tlbBotoes: TPanel
     Top = 636
     Width = 1093
-    ExplicitTop = 637
-    ExplicitWidth = 1097
+    ExplicitTop = 635
+    ExplicitWidth = 1089
     inherited bvlTool1: TBevel
       Left = 333
       ExplicitLeft = 333
@@ -3813,11 +3815,11 @@ inherited ViewEntrada: TViewEntrada
       ExplicitLeft = 487
     end
     inherited bvlTool3: TBevel
-      Left = 798
+      Left = 790
       ExplicitLeft = 1031
     end
     inherited bvlTool4: TBevel
-      Left = 1097
+      Left = 1089
       ExplicitLeft = 1110
     end
     object Bevel12: TBevel [5]
@@ -3863,20 +3865,20 @@ inherited ViewEntrada: TViewEntrada
       ExplicitLeft = 491
     end
     inherited btbtnFechar: TcxButton
-      Left = 1022
+      Left = 1014
       TabOrder = 10
-      ExplicitLeft = 1018
+      ExplicitLeft = 1010
     end
     inherited btbtnSelecionar: TcxButton
-      Left = 912
+      Left = 904
       Width = 110
       TabOrder = 9
-      ExplicitLeft = 908
+      ExplicitLeft = 900
       ExplicitWidth = 110
     end
     object btbtnFinalizar: TcxButton
       Tag = 11
-      Left = 578
+      Left = 570
       Top = 0
       Width = 110
       Height = 35
@@ -3957,11 +3959,11 @@ inherited ViewEntrada: TViewEntrada
       ShowHint = True
       TabOrder = 6
       OnClick = btbtnFinalizarClick
-      ExplicitLeft = 574
+      ExplicitLeft = 566
     end
     object btbtnGerarNFe: TcxButton
       Tag = 12
-      Left = 802
+      Left = 794
       Top = 0
       Width = 110
       Height = 35
@@ -4042,11 +4044,11 @@ inherited ViewEntrada: TViewEntrada
       ShowHint = True
       TabOrder = 8
       OnClick = btbtnGerarNFeClick
-      ExplicitLeft = 798
+      ExplicitLeft = 790
     end
     object btbtnCancelarENT: TcxButton
       Tag = 13
-      Left = 688
+      Left = 680
       Top = 0
       Width = 110
       Height = 35
@@ -4127,7 +4129,7 @@ inherited ViewEntrada: TViewEntrada
       ShowHint = True
       TabOrder = 7
       OnClick = btbtnCancelarENTClick
-      ExplicitLeft = 684
+      ExplicitLeft = 676
     end
     object btnImportar: TcxButton
       Tag = 1

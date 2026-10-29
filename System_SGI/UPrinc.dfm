@@ -37,8 +37,6 @@ object frmPrinc: TfrmPrinc
     BevelOuter = bvLowered
     Color = clBlack
     TabOrder = 0
-    ExplicitWidth = 1082
-    ExplicitHeight = 481
     DesignSize = (
       1078
       480)
@@ -4453,8 +4451,8 @@ object frmPrinc: TfrmPrinc
       Font.Height = -11
       Font.Name = 'Tahoma'
       Font.Style = [fsBold]
-      ExplicitTop = 493
-      ExplicitWidth = 1080
+      ExplicitTop = 458
+      ExplicitWidth = 1072
     end
     object RbnBackstageView: TdxRibbonBackstageView
       Left = 431
@@ -4675,9 +4673,8 @@ object frmPrinc: TfrmPrinc
     BevelOuter = bvNone
     DockSite = True
     TabOrder = 1
-    ExplicitLeft = 1085
-    ExplicitTop = 127
-    ExplicitHeight = 514
+    ExplicitLeft = 1077
+    ExplicitHeight = 479
   end
   object Ribbon: TdxRibbon
     Left = 0
@@ -4694,6 +4691,7 @@ object frmPrinc: TfrmPrinc
     TabOrder = 2
     TabStop = False
     OnApplicationMenuClick = RibbonApplicationMenuClick
+    ExplicitWidth = 1078
     object RbnTabPrincipal: TdxRibbonTab
       Caption = 'Principal'
       Groups = <

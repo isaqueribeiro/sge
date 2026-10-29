@@ -7,11 +7,9 @@ inherited ViewEntradaEstoqueGerarNFE: TViewEntradaEstoqueGerarNFE
   Caption = 'Gerar NF-e de Entrada'
   ClientHeight = 410
   ClientWidth = 596
-  OldCreateOrder = True
   OnKeyPress = FormKeyPress
-  ExplicitWidth = 610
-  ExplicitHeight = 447
-  PixelsPerInch = 96
+  ExplicitWidth = 616
+  ExplicitHeight = 456
   TextHeight = 13
   object Bevel1: TBevel
     Left = 0
@@ -44,6 +42,7 @@ inherited ViewEntradaEstoqueGerarNFE: TViewEntradaEstoqueGerarNFE
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 0
+    ExplicitWidth = 592
     object lblCodigo: TLabel
       Left = 16
       Top = 24
@@ -251,6 +250,8 @@ inherited ViewEntradaEstoqueGerarNFE: TViewEntradaEstoqueGerarNFE
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 1
+    ExplicitWidth = 592
+    ExplicitHeight = 293
     object lblBaseICMS: TLabel
       Left = 40
       Top = 32
@@ -757,6 +758,8 @@ inherited ViewEntradaEstoqueGerarNFE: TViewEntradaEstoqueGerarNFE
     Align = alBottom
     BevelOuter = bvNone
     TabOrder = 2
+    ExplicitTop = 374
+    ExplicitWidth = 592
     object lblInforme: TLabel
       Left = 0
       Top = 0
@@ -859,6 +862,7 @@ inherited ViewEntradaEstoqueGerarNFE: TViewEntradaEstoqueGerarNFE
       OptionsImage.NumGlyphs = 2
       TabOrder = 1
       OnClick = btnCancelarClick
+      ExplicitLeft = 500
     end
     object btnConfirmar: TcxButton
       AlignWithMargins = True
@@ -941,6 +945,7 @@ inherited ViewEntradaEstoqueGerarNFE: TViewEntradaEstoqueGerarNFE
       OptionsImage.NumGlyphs = 2
       TabOrder = 0
       OnClick = btnConfirmarClick
+      ExplicitLeft = 405
     end
   end
   object dtsCompra: TDataSource
