@@ -41,4 +41,5 @@ _diversos/Imagens/*.*
 _diversos/upx391w/*.*
 _diversos/upx396w/*.*
 doc/*
+!doc/_contexto/
 GerarLicenca/*.json
