@@ -569,14 +569,22 @@ inherited frmGeOSConfirmaTitulos: TfrmGeOSConfirmaTitulos
     TabOrder = 6
     OnClick = btFecharClick
   end
-  object qryTitulos: TIBDataSet
-    Database = DMBusiness.ibdtbsBusiness
-    Transaction = DMBusiness.ibtrnsctnBusiness
-    BufferChunks = 1000
-    CachedUpdates = False
-    RefreshSQL.Strings = (
-      '')
-    SelectSQL.Strings = (
+  object qryTitulos: TFDQuery
+    Connection = DMBusiness.fdConexao
+    Transaction = DMBusiness.fdTransacao
+    UpdateTransaction = DMBusiness.fdTransacao
+    FormatOptions.AssignedValues = [fvMapRules]
+    FormatOptions.OwnMapRules = True
+    FormatOptions.MapRules = <
+      item
+        SourceDataType = dtFmtBCD
+        TargetDataType = dtBCD
+      end
+      item
+        SourceDataType = dtAnsiString
+        TargetDataType = dtWideString
+      end>
+    SQL.Strings = (
       'Select'
       '    Anolanc'
       '  , Numlanc'
@@ -591,10 +599,6 @@ inherited frmGeOSConfirmaTitulos: TfrmGeOSConfirmaTitulos
       '  , ValorSaldo'
       '  , Baixado'
       'from TBCONTREC')
-    ModifySQL.Strings = (
-      '')
-    ParamCheck = True
-    UniDirectional = True
     Left = 16
     Top = 120
   end
@@ -714,14 +718,11 @@ inherited frmGeOSConfirmaTitulos: TfrmGeOSConfirmaTitulos
       Expression = 'SUM(VALORREC)'
     end
   end
-  object updParcela: TIBDataSet
-    Database = DMBusiness.ibdtbsBusiness
-    Transaction = DMBusiness.ibtrnsctnBusiness
-    BufferChunks = 1000
-    CachedUpdates = False
-    RefreshSQL.Strings = (
-      '')
-    SelectSQL.Strings = (
+  object updParcela: TFDQuery
+    Connection = DMBusiness.fdConexao
+    Transaction = DMBusiness.fdTransacao
+    UpdateTransaction = DMBusiness.fdTransacao
+    SQL.Strings = (
       'Update TBCONTREC Set'
       
         '    Tippag = :Tippag, Forma_Pagto = :Forma_Pagto, Dtvenc = :Venc' +
@@ -731,10 +732,6 @@ inherited frmGeOSConfirmaTitulos: TfrmGeOSConfirmaTitulos
       '  and Anolanc = :Anolanc'
       '  and Numlanc = :Numlanc'
       '')
-    ModifySQL.Strings = (
-      '')
-    ParamCheck = True
-    UniDirectional = False
     Left = 16
     Top = 248
   end

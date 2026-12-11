@@ -37,6 +37,9 @@ uses
   SGE.Model.DAO.IBPT,
   SGE.Model.DAO.Logradouro,
   SGE.Model.DAO.LogTransacao,
+  {$IFDEF SGI}
+  SGE.Model.DAO.OS,
+  {$ENDIF}
   SGE.Model.DAO.Perfil,
   SGE.Model.DAO.PlanoConta,
   SGE.Model.DAO.Produto,
@@ -142,6 +145,16 @@ type
       FNFeEnviada  ,
       FNFeImportada,
       FNivelIBPT   ,
+      {$IFDEF SGI}
+      FOS,
+      FOSEquipamento,
+      FOSFormaPagto,
+      FOSServico,
+      FOSProduto,
+      FOSTecnico,
+      FOSTitulo,
+      FOSEvento,
+      {$ENDIF}
       FOrigemProdutoView,
       FPagamento   ,
       FPerfil      ,
@@ -288,6 +301,16 @@ type
       function NFeEnviada : IModelDAOCustom;
       function NFeImportada : IModelDAOCustom;
       function NivelIBPT : IModelDAOCustom;
+      {$IFDEF SGI}
+      function OS : IModelDAOCustom;
+      function OSEquipamento : IModelDAOCustom;
+      function OSFormaPagto : IModelDAOCustom;
+      function OSServico : IModelDAOCustom;
+      function OSProduto : IModelDAOCustom;
+      function OSTecnico : IModelDAOCustom;
+      function OSTitulo : IModelDAOCustom;
+      function OSEvento : IModelDAOCustom;
+      {$ENDIF}
       function OrigemProdutoView : IModelDAOCustom;
       function Pagamento : IModelDAOCustom;
       function Perfil : IModelDAOCustom;
@@ -401,6 +424,73 @@ begin
 
   Result := FNivelIBPT;
 end;
+
+{$IFDEF SGI}
+function TModelDAOFactory.OS: IModelDAOCustom;
+begin
+  if not Assigned(FOS) then
+    FOS := TModelDAOOS.New;
+
+  Result := FOS;
+end;
+
+function TModelDAOFactory.OSEquipamento: IModelDAOCustom;
+begin
+  if not Assigned(FOSEquipamento) then
+    FOSEquipamento := TModelDAOOSEquipamento.New;
+
+  Result := FOSEquipamento;
+end;
+
+function TModelDAOFactory.OSFormaPagto: IModelDAOCustom;
+begin
+  if not Assigned(FOSFormaPagto) then
+    FOSFormaPagto := TModelDAOOSFormaPagto.New;
+
+  Result := FOSFormaPagto;
+end;
+
+function TModelDAOFactory.OSServico: IModelDAOCustom;
+begin
+  if not Assigned(FOSServico) then
+    FOSServico := TModelDAOOSServico.New;
+
+  Result := FOSServico;
+end;
+
+function TModelDAOFactory.OSProduto: IModelDAOCustom;
+begin
+  if not Assigned(FOSProduto) then
+    FOSProduto := TModelDAOOSProduto.New;
+
+  Result := FOSProduto;
+end;
+
+function TModelDAOFactory.OSTecnico: IModelDAOCustom;
+begin
+  if not Assigned(FOSTecnico) then
+    FOSTecnico := TModelDAOOSTecnico.New;
+
+  Result := FOSTecnico;
+end;
+
+function TModelDAOFactory.OSTitulo: IModelDAOCustom;
+begin
+  if not Assigned(FOSTitulo) then
+    FOSTitulo := TModelDAOOSTitulo.New;
+
+  Result := FOSTitulo;
+end;
+
+function TModelDAOFactory.OSEvento: IModelDAOCustom;
+begin
+  if not Assigned(FOSEvento) then
+    FOSEvento := TModelDAOOSEvento.New;
+
+  Result := FOSEvento;
+end;
+
+{$ENDIF}
 
 function TModelDAOFactory.OrigemProdutoView: IModelDAOCustom;
 begin

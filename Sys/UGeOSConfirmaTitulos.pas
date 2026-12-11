@@ -6,7 +6,7 @@ uses
   UGrPadrao,
 
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, Buttons, DB, IBCustomDataSet, IBUpdateSQL,
+  Dialogs, StdCtrls, Buttons, DB,
   ExtCtrls, Grids, DBGrids, Mask, DBCtrls, DBClient, Provider, cxGraphics,
   cxLookAndFeels, cxLookAndFeelPainters, Vcl.Menus, cxButtons,
 
@@ -23,7 +23,7 @@ type
   TfrmGeOSConfirmaTitulos = class(TfrmGrPadrao)
     GrpBxControle: TGroupBox;
     Bevel1: TBevel;
-    qryTitulos: TIBDataSet;
+    qryTitulos: TFDQuery;
     dtsTitulos: TDataSource;
     dbgTitulos: TDBGrid;
     Bevel2: TBevel;
@@ -45,7 +45,7 @@ type
     cdsTitulosTotalEntrada: TCurrencyField;
     dbTotalEntrada: TDBEdit;
     dbTotalParcelas: TDBEdit;
-    updParcela: TIBDataSet;
+    updParcela: TFDQuery;
     pnlTotais: TPanel;
     Label1: TLabel;
     lblTotalOS: TLabel;
@@ -116,6 +116,13 @@ uses DateUtils, UDMBusiness;
 
 {$R *.dfm}
 
+(*
+  IMR - 11/12/2026 :
+    "qryTitulos" e "updParcela" passaram de TIBDataSet (sem conexão: "Database not
+    assigned") para TFDQuery. O "qryTitulos" mapeia FmtBCD -> BCD e AnsiString ->
+    WideString para manter os tipos dos campos persistentes do "cdsTitulos".
+*)
+
 function TitulosConfirmados(const AOwer : TComponent; pAno, pControle : Integer;
   pDataEmissaoNF : TDateTime; pValorOS : Currency) : Boolean;
 var
@@ -153,7 +160,7 @@ end;
 procedure TfrmGeOSConfirmaTitulos.FormShow(Sender: TObject);
 begin
   inherited;
-  with qryTitulos, SelectSQL do
+  with qryTitulos, SQL do
   begin
     Add('where Parcela > 0');
     Add('  and AnoOS = ' + IntToStr(AnoOS));

@@ -463,131 +463,10 @@ inherited frmGeEquipamento: TfrmGeEquipamento
     end
   end
   inherited IbDtstTabela: TIBDataSet
-    AfterScroll = IbDtstTabelaAfterScroll
-    OnNewRecord = IbDtstTabelaNewRecord
-    SelectSQL.Strings = (
-      'Select'
-      '    e.codigo'
-      '  , e.tipo'
-      '  , e.cliente'
-      '  , e.descricao'
-      '  , e.especificacao'
-      '  , e.marca'
-      '  , e.modelo'
-      '  , e.fabricante'
-      '  , e.referencia'
-      '  , e.serial'
-      '  , e.usuario'
-      '  , c.cnpj'
-      '  , c.nome'
-      '  , t.descricao as tipo_descricao'
-      'from TBCLIENTE_EQUIPAMENTO e'
-      '  left join TBCLIENTE c on (c.codigo = e.cliente)'
-      '  left join SYS_TIPO_EQUIPAMENTO t on (t.codigo = e.tipo)')
-    GeneratorField.Field = 'CODIGO'
-    GeneratorField.Generator = 'GEN_CLIENTE_EQUIPAMENTO_ID'
-    GeneratorField.ApplyEvent = gamOnNewRecord
     Top = 320
-    object IbDtstTabelaCODIGO: TIntegerField
-      DisplayLabel = 'C'#243'digo'
-      FieldName = 'CODIGO'
-      Origin = '"TBCLIENTE_EQUIPAMENTO"."CODIGO"'
-      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      Required = True
-    end
-    object IbDtstTabelaTIPO: TSmallintField
-      DisplayLabel = 'Tipo'
-      FieldName = 'TIPO'
-      Origin = '"TBCLIENTE_EQUIPAMENTO"."TIPO"'
-      ProviderFlags = [pfInUpdate]
-      Required = True
-    end
-    object IbDtstTabelaCLIENTE: TIntegerField
-      DisplayLabel = 'Cliente'
-      FieldName = 'CLIENTE'
-      Origin = '"TBCLIENTE_EQUIPAMENTO"."CLIENTE"'
-      ProviderFlags = [pfInUpdate]
-      Required = True
-    end
-    object IbDtstTabelaDESCRICAO: TIBStringField
-      DisplayLabel = 'Descri'#231#227'o'
-      FieldName = 'DESCRICAO'
-      Origin = '"TBCLIENTE_EQUIPAMENTO"."DESCRICAO"'
-      ProviderFlags = [pfInUpdate]
-      Size = 100
-    end
-    object IbDtstTabelaESPECIFICACAO: TMemoField
-      DisplayLabel = 'Especifica'#231#227'o'
-      FieldName = 'ESPECIFICACAO'
-      Origin = '"TBCLIENTE_EQUIPAMENTO"."ESPECIFICACAO"'
-      ProviderFlags = [pfInUpdate]
-      BlobType = ftMemo
-      Size = 8
-    end
-    object IbDtstTabelaMARCA: TIBStringField
-      DisplayLabel = 'Marca'
-      FieldName = 'MARCA'
-      Origin = '"TBCLIENTE_EQUIPAMENTO"."MARCA"'
-      ProviderFlags = [pfInUpdate]
-      Required = True
-      Size = 50
-    end
-    object IbDtstTabelaMODELO: TIBStringField
-      DisplayLabel = 'Modelo'
-      FieldName = 'MODELO'
-      Origin = '"TBCLIENTE_EQUIPAMENTO"."MODELO"'
-      ProviderFlags = [pfInUpdate]
-      Required = True
-      Size = 50
-    end
-    object IbDtstTabelaFABRICANTE: TIntegerField
-      DisplayLabel = 'Fabricante'
-      FieldName = 'FABRICANTE'
-      Origin = '"TBCLIENTE_EQUIPAMENTO"."FABRICANTE"'
-      ProviderFlags = [pfInUpdate]
-    end
-    object IbDtstTabelaREFERENCIA: TIBStringField
-      DisplayLabel = 'Refer'#234'ncia'
-      FieldName = 'REFERENCIA'
-      Origin = '"TBCLIENTE_EQUIPAMENTO"."REFERENCIA"'
-      ProviderFlags = [pfInUpdate]
-    end
-    object IbDtstTabelaSERIAL: TIBStringField
-      DisplayLabel = 'Serial Number'
-      FieldName = 'SERIAL'
-      Origin = '"TBCLIENTE_EQUIPAMENTO"."SERIAL"'
-      ProviderFlags = [pfInUpdate]
-    end
-    object IbDtstTabelaUSUARIO: TIBStringField
-      FieldName = 'USUARIO'
-      Origin = '"TBCLIENTE_EQUIPAMENTO"."USUARIO"'
-      ProviderFlags = [pfInUpdate]
-      Size = 12
-    end
-    object IbDtstTabelaCNPJ: TIBStringField
-      DisplayLabel = 'CPF / CNPJ'
-      FieldName = 'CNPJ'
-      Origin = '"TBCLIENTE"."CNPJ"'
-      ProviderFlags = []
-      OnGetText = IbDtstTabelaCNPJGetText
-      Size = 18
-    end
-    object IbDtstTabelaNOME: TIBStringField
-      DisplayLabel = 'Cliente'
-      FieldName = 'NOME'
-      Origin = '"TBCLIENTE"."NOME"'
-      ProviderFlags = []
-      Size = 100
-    end
-    object IbDtstTabelaTIPO_DESCRICAO: TIBStringField
-      DisplayLabel = 'Tipo '
-      FieldName = 'TIPO_DESCRICAO'
-      Origin = '"SYS_TIPO_EQUIPAMENTO"."DESCRICAO"'
-      ProviderFlags = []
-      Size = 50
-    end
   end
   inherited DtSrcTabela: TDataSource
+    DataSet = fdQryTabela
     OnDataChange = DtSrcTabelaDataChange
     Left = 656
     Top = 320
@@ -642,6 +521,152 @@ inherited frmGeEquipamento: TfrmGeEquipamento
       '  CODIGO = :OLD_CODIGO')
     Left = 688
     Top = 320
+  end
+  inherited fdQryTabela: TFDQuery
+    AfterScroll = fdQryTabelaAfterScroll
+    UpdateOptions.AssignedValues = [uvFetchGeneratorsPoint, uvGeneratorName]
+    UpdateOptions.FetchGeneratorsPoint = gpImmediate
+    UpdateOptions.GeneratorName = 'GEN_CLIENTE_EQUIPAMENTO_ID'
+    UpdateOptions.KeyFields = 'CODIGO'
+    UpdateOptions.AutoIncFields = 'CODIGO'
+    SQL.Strings = (
+      'Select'
+      '    e.codigo'
+      '  , e.tipo'
+      '  , e.cliente'
+      '  , e.descricao'
+      '  , e.especificacao'
+      '  , e.marca'
+      '  , e.modelo'
+      '  , e.fabricante'
+      '  , e.referencia'
+      '  , e.serial'
+      '  , e.usuario'
+      '  , c.cnpj'
+      '  , c.nome'
+      '  , t.descricao as tipo_descricao'
+      'from TBCLIENTE_EQUIPAMENTO e'
+      '  left join TBCLIENTE c on (c.codigo = e.cliente)'
+      '  left join SYS_TIPO_EQUIPAMENTO t on (t.codigo = e.tipo)')
+    object fdQryTabelaCODIGO: TIntegerField
+      DisplayLabel = 'C'#243'digo'
+      FieldName = 'CODIGO'
+      Origin = 'CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdQryTabelaTIPO: TSmallintField
+      DisplayLabel = 'Tipo'
+      FieldName = 'TIPO'
+      Origin = 'TIPO'
+      ProviderFlags = [pfInUpdate]
+      Required = True
+    end
+    object fdQryTabelaCLIENTE: TIntegerField
+      DisplayLabel = 'Cliente'
+      FieldName = 'CLIENTE'
+      Origin = 'CLIENTE'
+      ProviderFlags = [pfInUpdate]
+      Required = True
+    end
+    object fdQryTabelaDESCRICAO: TStringField
+      DisplayLabel = 'Descri'#231#227'o'
+      FieldName = 'DESCRICAO'
+      Origin = 'DESCRICAO'
+      ProviderFlags = [pfInUpdate]
+      Size = 100
+    end
+    object fdQryTabelaESPECIFICACAO: TMemoField
+      DisplayLabel = 'Especifica'#231#227'o'
+      FieldName = 'ESPECIFICACAO'
+      Origin = 'ESPECIFICACAO'
+      ProviderFlags = [pfInUpdate]
+      BlobType = ftMemo
+    end
+    object fdQryTabelaMARCA: TStringField
+      DisplayLabel = 'Marca'
+      FieldName = 'MARCA'
+      Origin = 'MARCA'
+      ProviderFlags = [pfInUpdate]
+      Required = True
+      Size = 50
+    end
+    object fdQryTabelaMODELO: TStringField
+      DisplayLabel = 'Modelo'
+      FieldName = 'MODELO'
+      Origin = 'MODELO'
+      ProviderFlags = [pfInUpdate]
+      Required = True
+      Size = 50
+    end
+    object fdQryTabelaFABRICANTE: TIntegerField
+      DisplayLabel = 'Fabricante'
+      FieldName = 'FABRICANTE'
+      Origin = 'FABRICANTE'
+      ProviderFlags = [pfInUpdate]
+    end
+    object fdQryTabelaREFERENCIA: TStringField
+      DisplayLabel = 'Refer'#234'ncia'
+      FieldName = 'REFERENCIA'
+      Origin = 'REFERENCIA'
+      ProviderFlags = [pfInUpdate]
+    end
+    object fdQryTabelaSERIAL: TStringField
+      DisplayLabel = 'Serial Number'
+      FieldName = 'SERIAL'
+      Origin = 'SERIAL'
+      ProviderFlags = [pfInUpdate]
+    end
+    object fdQryTabelaUSUARIO: TStringField
+      FieldName = 'USUARIO'
+      Origin = 'USUARIO'
+      ProviderFlags = [pfInUpdate]
+      Size = 12
+    end
+    object fdQryTabelaCNPJ: TStringField
+      DisplayLabel = 'CPF / CNPJ'
+      FieldName = 'CNPJ'
+      Origin = 'CNPJ'
+      AutoGenerateValue = arDefault
+      ProviderFlags = []
+      OnGetText = fdQryTabelaCNPJGetText
+      Size = 18
+    end
+    object fdQryTabelaNOME: TStringField
+      DisplayLabel = 'Cliente'
+      FieldName = 'NOME'
+      Origin = 'NOME'
+      AutoGenerateValue = arDefault
+      ProviderFlags = []
+      Size = 100
+    end
+    object fdQryTabelaTIPO_DESCRICAO: TStringField
+      DisplayLabel = 'Tipo '
+      FieldName = 'TIPO_DESCRICAO'
+      Origin = 'DESCRICAO'
+      AutoGenerateValue = arDefault
+      ProviderFlags = []
+      Size = 50
+    end
+  end
+  inherited fdUpdTabela: TFDUpdateSQL
+    InsertSQL.Strings = (
+      'INSERT INTO TBCLIENTE_EQUIPAMENTO'
+      '(CLIENTE, CODIGO, DESCRICAO, ESPECIFICACAO, FABRICANTE, MARCA, '
+      '  MODELO, REFERENCIA, SERIAL, TIPO, USUARIO)'
+      'VALUES (:NEW_CLIENTE, :NEW_CODIGO, :NEW_DESCRICAO, :NEW_ESPECIFICACAO, '
+      '  :NEW_FABRICANTE, :NEW_MARCA, :NEW_MODELO, :NEW_REFERENCIA, '
+      '  :NEW_SERIAL, :NEW_TIPO, :NEW_USUARIO)')
+    ModifySQL.Strings = (
+      'UPDATE TBCLIENTE_EQUIPAMENTO'
+      'SET CLIENTE = :NEW_CLIENTE, CODIGO = :NEW_CODIGO, DESCRICAO = :NEW_DESCRICAO, '
+      '  ESPECIFICACAO = :NEW_ESPECIFICACAO, FABRICANTE = :NEW_FABRICANTE, '
+      '  MARCA = :NEW_MARCA, MODELO = :NEW_MODELO, REFERENCIA = :NEW_REFERENCIA, '
+      '  SERIAL = :NEW_SERIAL, TIPO = :NEW_TIPO, USUARIO = :NEW_USUARIO'
+      'WHERE CODIGO = :OLD_CODIGO')
+    DeleteSQL.Strings = (
+      'DELETE FROM TBCLIENTE_EQUIPAMENTO'
+      'WHERE CODIGO = :OLD_CODIGO')
   end
   inherited ImgList: TImageList
     Top = 320

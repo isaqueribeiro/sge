@@ -203,6 +203,16 @@ type
     function NFeEnviada : IModelDAOCustom;
     function NFeImportada : IModelDAOCustom;
     function NivelIBPT  : IModelDAOCustom;
+    {$IFDEF SGI}
+    function OS : IModelDAOCustom;
+    function OSEquipamento : IModelDAOCustom;
+    function OSFormaPagto : IModelDAOCustom;
+    function OSServico : IModelDAOCustom;
+    function OSProduto : IModelDAOCustom;
+    function OSTecnico : IModelDAOCustom;
+    function OSTitulo : IModelDAOCustom;
+    function OSEvento : IModelDAOCustom;
+    {$ENDIF}
     function OrigemProdutoView : IModelDAOCustom;
     function Pagamento : IModelDAOCustom;
     function Perfil : IModelDAOCustom;

@@ -623,10 +623,16 @@ begin
   end;
 end;
 
+(*
+  IMR - 11/12/2026 :
+    A tela de OS passou a ser "View.OS" (FireDAC/MVC). A antiga "UGeOS" (IBX)
+    não abria mais ("Database not assigned") e ficou descontinuada.
+*)
 procedure TfrmPrinc.BrBtnOrdemServicoClick(Sender: TObject);
 begin
   if GetPermissaoRotinaSistema(ROTINA_MOV_ORDEM_SERV_ID, True) then
-    FormFunction.ShowModalForm(Self, 'frmGeOS');
+//    FormFunction.ShowModalForm(Self, 'frmGeOS');
+    FormFunction.ShowModalForm(Self, 'ViewOS');
 end;
 
 procedure TfrmPrinc.BrBtnQuitarAReceberLoteClick(Sender: TObject);

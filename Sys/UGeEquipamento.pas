@@ -42,20 +42,20 @@ type
     lblUsuario: TLabel;
     lblDescricao: TLabel;
     dbDescricao: TDBEdit;
-    IbDtstTabelaCODIGO: TIntegerField;
-    IbDtstTabelaTIPO: TSmallintField;
-    IbDtstTabelaCLIENTE: TIntegerField;
-    IbDtstTabelaDESCRICAO: TIBStringField;
-    IbDtstTabelaESPECIFICACAO: TMemoField;
-    IbDtstTabelaMARCA: TIBStringField;
-    IbDtstTabelaMODELO: TIBStringField;
-    IbDtstTabelaFABRICANTE: TIntegerField;
-    IbDtstTabelaREFERENCIA: TIBStringField;
-    IbDtstTabelaSERIAL: TIBStringField;
-    IbDtstTabelaUSUARIO: TIBStringField;
-    IbDtstTabelaCNPJ: TIBStringField;
-    IbDtstTabelaNOME: TIBStringField;
-    IbDtstTabelaTIPO_DESCRICAO: TIBStringField;
+    fdQryTabelaCODIGO: TIntegerField;
+    fdQryTabelaTIPO: TSmallintField;
+    fdQryTabelaCLIENTE: TIntegerField;
+    fdQryTabelaDESCRICAO: TStringField;
+    fdQryTabelaESPECIFICACAO: TMemoField;
+    fdQryTabelaMARCA: TStringField;
+    fdQryTabelaMODELO: TStringField;
+    fdQryTabelaFABRICANTE: TIntegerField;
+    fdQryTabelaREFERENCIA: TStringField;
+    fdQryTabelaSERIAL: TStringField;
+    fdQryTabelaUSUARIO: TStringField;
+    fdQryTabelaCNPJ: TStringField;
+    fdQryTabelaNOME: TStringField;
+    fdQryTabelaTIPO_DESCRICAO: TStringField;
     lblTipo: TLabel;
     dbTipo: TDBLookupComboBox;
     lblMarca: TLabel;
@@ -71,14 +71,14 @@ type
     dbCliente: TJvDBComboEdit;
     procedure ProximoCampoKeyPress(Sender: TObject; var Key: Char);
     procedure FormCreate(Sender: TObject);
-    procedure IbDtstTabelaNewRecord(DataSet: TDataSet);
+    procedure fdQryTabelaNewRecord(DataSet: TDataSet);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnFiltrarClick(Sender: TObject);
-    procedure IbDtstTabelaCNPJGetText(Sender: TField; var Text: String;
+    procedure fdQryTabelaCNPJGetText(Sender: TField; var Text: String;
       DisplayText: Boolean);
     procedure dbClienteButtonClick(Sender: TObject);
     procedure pgcGuiasChange(Sender: TObject);
-    procedure IbDtstTabelaAfterScroll(DataSet: TDataSet);
+    procedure fdQryTabelaAfterScroll(DataSet: TDataSet);
     procedure DtSrcTabelaDataChange(Sender: TObject; Field: TField);
   private
     { Private declarations }
@@ -115,6 +115,14 @@ uses
 
 {$R *.dfm}
 
+(*
+  IMR - 11/12/2026 :
+    Tabela migrada de IBX (IbDtstTabela, sem conexão: "Database not assigned")
+    para FireDAC, usando o "fdQryTabela"/"fdUpdTabela" da TfrmGrPadraoCadastro,
+    como em "UGeBairro". Campos "IbDtstTabela*" renomeados para "fdQryTabela*";
+    código gerado pelo FireDAC (GEN_CLIENTE_EQUIPAMENTO_ID) ao incluir.
+*)
+
 procedure MostrarTabelaEquipamento(const AOwner : TComponent; const aCliente : Integer);
 var
   AForm : TfrmGeEquipamento;
@@ -145,15 +153,15 @@ begin
 
     if Result then
     begin
-      aEquipamentoCliente.Cliente    := AForm.IbDtstTabelaCLIENTE.AsInteger;
+      aEquipamentoCliente.Cliente    := AForm.fdQryTabelaCLIENTE.AsInteger;
       aEquipamentoCliente.Codigo     := iCodigo;
-      aEquipamentoCliente.Tipo       := AForm.IbDtstTabelaTIPO.AsInteger;
+      aEquipamentoCliente.Tipo       := AForm.fdQryTabelaTIPO.AsInteger;
       aEquipamentoCliente.TipoDescr  := AForm.dbTipo.Text;
       aEquipamentoCliente.Descricao  := sDescricao;
-      aEquipamentoCliente.Marca      := AForm.IbDtstTabelaMARCA.AsString;
-      aEquipamentoCliente.Modelo     := AForm.IbDtstTabelaMODELO.AsString;
-      aEquipamentoCliente.Referencia := AForm.IbDtstTabelaREFERENCIA.AsString;
-      aEquipamentoCliente.Serial     := AForm.IbDtstTabelaSERIAL.AsString;
+      aEquipamentoCliente.Marca      := AForm.fdQryTabelaMARCA.AsString;
+      aEquipamentoCliente.Modelo     := AForm.fdQryTabelaMODELO.AsString;
+      aEquipamentoCliente.Referencia := AForm.fdQryTabelaREFERENCIA.AsString;
+      aEquipamentoCliente.Serial     := AForm.fdQryTabelaSERIAL.AsString;
     end;
   finally
     AForm.Destroy;
@@ -190,25 +198,25 @@ begin
   end;
 end;
 
-procedure TfrmGeEquipamento.IbDtstTabelaNewRecord(DataSet: TDataSet);
+procedure TfrmGeEquipamento.fdQryTabelaNewRecord(DataSet: TDataSet);
 begin
   inherited;
   if ( fCliente = 0 ) then
   begin
-    IbDtstTabelaCLIENTE.AsInteger := CONSUMIDOR_FINAL_CODIGO;
-    IbDtstTabelaCNPJ.AsString     := CONSUMIDOR_FINAL_CNPJ;
-    IbDtstTabelaNOME.AsString     := CONSUMIDOR_FINAL_NOME;
+    fdQryTabelaCLIENTE.AsInteger := CONSUMIDOR_FINAL_CODIGO;
+    fdQryTabelaCNPJ.AsString     := CONSUMIDOR_FINAL_CNPJ;
+    fdQryTabelaNOME.AsString     := CONSUMIDOR_FINAL_NOME;
   end
   else
   begin
-    IbDtstTabelaCLIENTE.AsInteger := fCliente;
-    IbDtstTabelaCNPJ.AsString     := GetClienteCnpfCpf(fCliente);
-    IbDtstTabelaNOME.AsString     := GetClienteNome(fCliente);
+    fdQryTabelaCLIENTE.AsInteger := fCliente;
+    fdQryTabelaCNPJ.AsString     := GetClienteCnpfCpf(fCliente);
+    fdQryTabelaNOME.AsString     := GetClienteNome(fCliente);
   end;
 
-  IbDtstTabelaTIPO.Clear;
-  IbDtstTabelaDESCRICAO.Clear;
-  IbDtstTabelaESPECIFICACAO.Clear;
+  fdQryTabelaTIPO.Clear;
+  fdQryTabelaDESCRICAO.Clear;
+  fdQryTabelaESPECIFICACAO.Clear;
 end;
 
 procedure TfrmGeEquipamento.FormClose(Sender: TObject;
@@ -228,7 +236,7 @@ begin
       Abort;
     end;
 
-    with IbDtstTabela, SelectSQL do
+    with fdQryTabela, SQL do
     begin
       if ( Trim(CampoOrdenacao) = EmptyStr ) then
         CampoOrdenacao := CampoDescricao;
@@ -255,7 +263,7 @@ begin
       end;
 
       if ( WhereAdditional <> EmptyStr ) then
-        if ( Pos('where', SelectSQL.Text) > 0 ) then
+        if ( Pos('where', fdQryTabela.SQL.Text) > 0 ) then
           Add( '  and (' + WhereAdditional + ')' )
         else
           Add( 'where (' + WhereAdditional + ')' );
@@ -282,7 +290,7 @@ begin
     end;
   except
     On E : Exception do
-      ShowWarning('Erro ao tentar filtrar registros na tabela.' + #13#13 + E.Message + #13#13 + 'Script:' + #13 + IbDtstTabela.SelectSQL.Text);
+      ShowWarning('Erro ao tentar filtrar registros na tabela.' + #13#13 + E.Message + #13#13 + 'Script:' + #13 + fdQryTabela.SQL.Text);
   end;
 end;
 
@@ -293,7 +301,7 @@ begin
   CentralizarCodigo;
 end;
 
-procedure TfrmGeEquipamento.IbDtstTabelaCNPJGetText(Sender: TField;
+procedure TfrmGeEquipamento.fdQryTabelaCNPJGetText(Sender: TField;
   var Text: String; DisplayText: Boolean);
 begin
   if not Sender.IsNull then
@@ -313,26 +321,26 @@ var
   bBloqueado : Boolean;
   sBloqueado : String;
 begin
-  if ( IbDtstTabela.State in [dsEdit, dsInsert] ) then
+  if ( DtSrcTabela.DataSet.State in [dsEdit, dsInsert] ) then
     if ( SelecionarCliente(Self, iCodigo, sCNPJ, sIE, sNome, bBloqueado, sBloqueado) ) then
     begin
-      IbDtstTabelaCLIENTE.AsInteger := iCodigo;
-      IbDtstTabelaCNPJ.AsString     := sCNPJ;
-      IbDtstTabelaNOME.AsString     := sNome;
+      fdQryTabelaCLIENTE.AsInteger := iCodigo;
+      fdQryTabelaCNPJ.AsString     := sCNPJ;
+      fdQryTabelaNOME.AsString     := sNome;
     end;
 end;
 
 procedure TfrmGeEquipamento.ConfigurarLegendasCampos;
 begin
-  if ( IbDtstTabelaTIPO.AsInteger in [TIPO_EQUIPAMENTO_CARRO, TIPO_EQUIPAMENTO_MOTO] ) then
+  if ( fdQryTabelaTIPO.AsInteger in [TIPO_EQUIPAMENTO_CARRO, TIPO_EQUIPAMENTO_MOTO] ) then
   begin
     lblSerialNumber.Caption         := 'Placa:';
-    IbDtstTabelaSERIAL.DisplayLabel := 'Placa';
+    fdQryTabelaSERIAL.DisplayLabel := 'Placa';
   end
   else
   begin
     lblSerialNumber.Caption         := 'Serial Number:';
-    IbDtstTabelaSERIAL.DisplayLabel := 'Serial Number';
+    fdQryTabelaSERIAL.DisplayLabel := 'Serial Number';
   end;
 end;
 
@@ -341,7 +349,7 @@ begin
   ConfigurarLegendasCampos;
 end;
 
-procedure TfrmGeEquipamento.IbDtstTabelaAfterScroll(DataSet: TDataSet);
+procedure TfrmGeEquipamento.fdQryTabelaAfterScroll(DataSet: TDataSet);
 begin
   ConfigurarLegendasCampos;
 end;
@@ -349,7 +357,7 @@ end;
 procedure TfrmGeEquipamento.DtSrcTabelaDataChange(Sender: TObject;
   Field: TField);
 begin
-  if ( Field = IbDtstTabelaTIPO ) then
+  if ( Field = fdQryTabelaTIPO ) then
     ConfigurarLegendasCampos;
 end;
 

@@ -6,8 +6,8 @@ uses
   UGrPadrao,
 
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, DB, IBCustomDataSet, IBTable, StdCtrls, Mask, DBCtrls,
-  IBUpdateSQL, ExtCtrls, Buttons, cxGraphics, cxLookAndFeels,
+  Dialogs, DB, StdCtrls, Mask, DBCtrls, Datasnap.DBClient,
+  ExtCtrls, Buttons, cxGraphics, cxLookAndFeels,
   cxLookAndFeelPainters, Vcl.Menus, cxButtons,
 
   dxSkinsCore, dxSkinMcSkin, dxSkinOffice2013DarkGray,
@@ -94,9 +94,15 @@ type
 implementation
 
 uses
-  UConstantesDGE, UDMRecursos, UDMBusiness, UDMNFe, UGeOS, View.CondicaoPagto, UGrCampoRequisitado;
+  UConstantesDGE, UDMRecursos, UDMBusiness, UDMNFe, View.OS, View.CondicaoPagto, UGrCampoRequisitado;
 
 {$R *.dfm}
+
+(*
+  IMR - 11/12/2026 :
+    A tela de OS passou a ser "View.OS" (FireDAC/MVC). Referências a "frmGeOS"
+    trocadas por "ViewOS" (também no DFM) e retirados os casts para TIBDataSet.
+*)
 
 function InserirFormaPagto(const AOnwer : TComponent; APagar : Currency) : Boolean;
 var
@@ -121,7 +127,7 @@ procedure TfrmGeOSFormaPagto.dbCondicaoPagtoClick(Sender: TObject);
 var
   I : Integer;
 begin
-  with TIBDataSet(dbFormaPagto.DataSource.DataSet) do
+  with dbFormaPagto.DataSource.DataSet do
   begin
 
     if ( State in [dsEdit, dsInsert] ) then
@@ -141,7 +147,7 @@ end;
 
 function TfrmGeOSFormaPagto.GetValorTotalOS: Currency;
 begin
-  Result := frmGeOS.dbValorTotalLiquido.Field.AsCurrency;
+  Result := ViewOS.dbValorTotalLiquido.Field.AsCurrency;
 end;
 
 procedure TfrmGeOSFormaPagto.FormCreate(Sender: TObject);
@@ -164,7 +170,7 @@ begin
     Exit;
   end;
 
-  if not CamposRequiridos(Self, TIBDataSet(dbCodigo.DataSource.DataSet), 'Forma/Condição de Pagamento') then
+  if not CamposRequiridos(Self, TClientDataSet(dbCodigo.DataSource.DataSet), 'Forma/Condição de Pagamento') then
     try
       if dbValorFormaPagto.Field.AsCurrency < 0 then
       begin

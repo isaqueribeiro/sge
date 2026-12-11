@@ -88,6 +88,8 @@ type
       function NewSequence(const aDataSet : TDataSet; const aFieldName : String = 'SEQ') : Integer;
   end;
 
+  procedure IgnorarCampo(const aDataSet : TDataSet; const aFieldName : String);
+
 implementation
 
 { TModelDAO }
@@ -95,6 +97,13 @@ implementation
 uses
   System.IOUtils,
   UConstantesDGE;
+
+procedure IgnorarCampo(const aDataSet : TDataSet; const aFieldName : String);
+begin
+  // Ignorar campo no Insert e Update (campos de tabelas relacionadas)
+  if Assigned(aDataSet.Fields.FindField(aFieldName)) then
+    aDataSet.FieldByName(aFieldName).ProviderFlags := [];
+end;
 
 procedure TModelDAO.ApplyUpdates;
 begin

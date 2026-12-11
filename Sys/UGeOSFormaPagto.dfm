@@ -133,7 +133,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'CONTROLE'
-      DataSource = frmGeOS.DtSrcTabela
+      DataSource = ViewOS.DtSrcTabela
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -151,7 +151,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'DATA_FINALIZACAO'
-      DataSource = frmGeOS.DtSrcTabela
+      DataSource = ViewOS.DtSrcTabela
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -169,7 +169,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'NFS_SERIE'
-      DataSource = frmGeOS.DtSrcTabela
+      DataSource = ViewOS.DtSrcTabela
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -187,7 +187,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'NFS_NUMERO'
-      DataSource = frmGeOS.DtSrcTabela
+      DataSource = ViewOS.DtSrcTabela
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -205,7 +205,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'NFS_DATAEMISSAO'
-      DataSource = frmGeOS.DtSrcTabela
+      DataSource = ViewOS.DtSrcTabela
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -223,7 +223,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'NFS_HORAEMISSAO'
-      DataSource = frmGeOS.DtSrcTabela
+      DataSource = ViewOS.DtSrcTabela
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -447,7 +447,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'PRAZO_01'
-      DataSource = frmGeOS.dtsOSFormaPagto
+      DataSource = ViewOS.dtsOSFormaPagto
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -465,7 +465,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'PRAZO_02'
-      DataSource = frmGeOS.dtsOSFormaPagto
+      DataSource = ViewOS.dtsOSFormaPagto
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -483,7 +483,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'PRAZO_03'
-      DataSource = frmGeOS.dtsOSFormaPagto
+      DataSource = ViewOS.dtsOSFormaPagto
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -501,7 +501,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'PRAZO_04'
-      DataSource = frmGeOS.dtsOSFormaPagto
+      DataSource = ViewOS.dtsOSFormaPagto
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -519,7 +519,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'PRAZO_05'
-      DataSource = frmGeOS.dtsOSFormaPagto
+      DataSource = ViewOS.dtsOSFormaPagto
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -537,7 +537,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'PRAZO_06'
-      DataSource = frmGeOS.dtsOSFormaPagto
+      DataSource = ViewOS.dtsOSFormaPagto
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -555,7 +555,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'PRAZO_07'
-      DataSource = frmGeOS.dtsOSFormaPagto
+      DataSource = ViewOS.dtsOSFormaPagto
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -573,7 +573,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'PRAZO_08'
-      DataSource = frmGeOS.dtsOSFormaPagto
+      DataSource = ViewOS.dtsOSFormaPagto
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -591,7 +591,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'PRAZO_09'
-      DataSource = frmGeOS.dtsOSFormaPagto
+      DataSource = ViewOS.dtsOSFormaPagto
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -609,7 +609,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'PRAZO_10'
-      DataSource = frmGeOS.dtsOSFormaPagto
+      DataSource = ViewOS.dtsOSFormaPagto
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -627,7 +627,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'PRAZO_11'
-      DataSource = frmGeOS.dtsOSFormaPagto
+      DataSource = ViewOS.dtsOSFormaPagto
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -645,7 +645,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       TabStop = False
       Color = clMoneyGreen
       DataField = 'PRAZO_12'
-      DataSource = frmGeOS.dtsOSFormaPagto
+      DataSource = ViewOS.dtsOSFormaPagto
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
       Font.Height = -11
@@ -661,7 +661,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       Width = 185
       Height = 21
       DataField = 'FORMAPAGTO'
-      DataSource = frmGeOS.dtsOSFormaPagto
+      DataSource = ViewOS.dtsOSFormaPagto
       DropDownRows = 10
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
@@ -670,7 +670,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       Font.Style = []
       KeyField = 'COD'
       ListField = 'DESCRI'
-      ListSource = frmGeOS.dtsFormaPagto
+      ListSource = ViewOS.dtsFormaPagto
       ParentFont = False
       TabOrder = 0
     end
@@ -680,7 +680,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       Width = 281
       Height = 21
       DataField = 'CONDICAOPAGTO'
-      DataSource = frmGeOS.dtsOSFormaPagto
+      DataSource = ViewOS.dtsOSFormaPagto
       DropDownRows = 10
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
@@ -689,7 +689,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       Font.Style = []
       KeyField = 'COND_COD'
       ListField = 'COND_DESCRICAO'
-      ListSource = frmGeOS.dtsCondicaoPagto
+      ListSource = ViewOS.dtsCondicaoPagto
       ParentFont = False
       TabOrder = 1
       OnClick = dbCondicaoPagtoClick
@@ -700,7 +700,7 @@ inherited frmGeOSFormaPagto: TfrmGeOSFormaPagto
       Width = 102
       Height = 21
       DataField = 'VALOR_FPAGTO'
-      DataSource = frmGeOS.dtsOSFormaPagto
+      DataSource = ViewOS.dtsOSFormaPagto
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlue
       Font.Height = -11

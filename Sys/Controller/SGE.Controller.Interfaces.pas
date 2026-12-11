@@ -309,6 +309,32 @@ type
     procedure GravarLoteProduto(aSistema : Smallint);
   end;
 
+  {$IFDEF SGI}
+  IControllerOS = interface(IControllerCustom)
+    ['{4932B579-6E0B-445F-B0EF-D68F24D44BD5}']
+    procedure CarregarEquipamentos(const aAno : Smallint; const aControle : Integer);
+    procedure CarregarFormasPagto(const aAno : Smallint; const aControle : Integer);
+    procedure CarregarServicos(const aAno : Smallint; const aControle : Integer);
+    procedure CarregarProdutos(const aAno : Smallint; const aControle : Integer);
+    procedure CarregarTecnicos(const aAno : Smallint; const aControle : Integer);
+    procedure CarregarTitulos(const aAno : Smallint; const aControle : Integer);
+    procedure CarregarEventos(const aAno : Smallint; const aControle : Integer);
+    procedure AtualizarDadosEntrega(const aDadosEntrega : String);
+
+    function Equipamentos : IControllerCustom;
+    function FormasPagto  : IControllerCustom;
+    function Servicos     : IControllerCustom;
+    function Produtos     : IControllerCustom;
+    function Tecnicos     : IControllerCustom;
+    function Titulos      : IControllerCustom;
+    function Eventos      : IControllerCustom;
+
+    function PossuiTitulosPagos(const aAno : Smallint; const aControle : Integer) : Boolean;
+    function BoletosGerados : Boolean;
+    function FormaPagtoEmitiBoleto(const aFormaPagto : Integer) : Boolean;
+  end;
+  {$ENDIF}
+
   IControllerCotacaoCompra = interface(IControllerCustom)
     ['{21F91465-6394-4264-B42B-CEC743A78108}']
     procedure CarregarItens;
@@ -478,6 +504,9 @@ type
     function NFeEnviada : IControllerCustom;
     function NFeImportada : IControllerCustom;
     function NivelIBPT  : IControllerCustom;
+    {$IFDEF SGI}
+    function OS : IControllerOS;
+    {$ENDIF}
     function OrigemProdutoView : IControllerCustom;
     function Pagamento         : IControllerPagamento;
     function Perfil : IControllerPerfil;

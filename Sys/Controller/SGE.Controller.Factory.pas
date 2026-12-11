@@ -37,6 +37,9 @@ uses
   SGE.Controller.IBPT,
   SGE.Controller.Logradouro,
   SGE.Controller.LogTransacao,
+  {$IFDEF SGI}
+  SGE.Controller.OS,
+  {$ENDIF}
   SGE.Controller.Perfil,
   SGE.Controller.PlanoConta,
   SGE.Controller.Produto,
@@ -142,6 +145,9 @@ type
       FNFeImportada,
       FNivelIBPT   ,
       FOrigemProdutoView : IControllerCustom;
+      {$IFDEF SGI}
+      FOS : IControllerOS;
+      {$ENDIF}
       FPagamento  : IControllerPagamento;
       FPerfil : IControllerPerfil;
       FPerfilParaCopia ,
@@ -285,6 +291,9 @@ type
       function NFeEnviada : IControllerCustom;
       function NFeImportada : IControllerCustom;
       function NivelIBPT : IControllerCustom;
+      {$IFDEF SGI}
+      function OS : IControllerOS;
+      {$ENDIF}
       function OrigemProdutoView : IControllerCustom;
       function Pagamento         : IControllerPagamento;
       function Perfil : IControllerPerfil;
@@ -391,6 +400,16 @@ begin
 
   Result := FNivelIBPT;
 end;
+
+{$IFDEF SGI}
+function TControllerFactory.OS: IControllerOS;
+begin
+  if not Assigned(FOS) then
+    FOS := TControllerOS.New;
+
+  Result := FOS;
+end;
+{$ENDIF}
 
 function TControllerFactory.OrigemProdutoView: IControllerCustom;
 begin
