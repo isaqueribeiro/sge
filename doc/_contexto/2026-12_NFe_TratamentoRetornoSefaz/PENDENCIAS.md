@@ -4,7 +4,7 @@ Itens levantados durante a análise e **ainda não aplicados**. Avaliar após os
 
 ## Prioridade alta
 
-1. **Commit das alterações** em `Sys/UDMNFe.pas`, `Sys/UGeVendaGerarNFe.pas`, `Sys/View/View.Entrada.GerarNFE.pas` e `Sys/View/View.NFE.Importar.pas`. Fazer depois da validação no cliente. Com o item 2.2 entram também `Sys/UDMNFe.dfm`, `Sys/UGeVenda.pas`, `Sys/View/View.Entrada.pas`, `Sys/Controller/SGE.Controller.Entrada.pas` e `System_SGE/Controller/SGE.Controller.XML_NFeEnviada.pas`.
+1. ✅ **Commit das alterações** (11/12/2026, a pedido do usuário, com a versão já liberada para teste no cliente): `Sys/UDMNFe.pas`, `Sys/UGeVendaGerarNFe.pas`, `Sys/View/View.Entrada.GerarNFE.pas`, `Sys/View/View.NFE.Importar.pas`, o script `_sql/Recuperar Chave e Protocolo das NF-e (envio sincrono).sql` e, do item 2.2, `Sys/UDMNFe.dfm`, `Sys/UGeVenda.pas`, `Sys/View/View.Entrada.pas`, `Sys/Controller/SGE.Controller.Entrada.pas` e `System_SGE/Controller/SGE.Controller.XML_NFeEnviada.pas`.
 2. **`StatusServico` sem proteção** (uma falha de comunicação gera exceção, não retorna `False`, e aparece a mensagem crua de timeout em vez do aviso "Serviço Inoperante!"):
    - ✅ `Sys/UGeVendaGerarNFe.pas` (venda): protegido com `try/except` em 10/12/2026 e compilado.
    - ✅ `Sys/View/View.Entrada.GerarNFE.pas` (entrada): protegido com `try/except` em 10/12/2026 e compilado.

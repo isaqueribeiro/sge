@@ -534,6 +534,8 @@ var
   sFile ,
   sLog  : String;
   aImportar : Boolean;
+  aServicoAtivo : Boolean;
+  sErroServico  : String;
 
   procedure DownloadNFe;
   begin
@@ -551,6 +553,12 @@ var
   end;
 
 begin
+(*
+  IMR - 10/12/2026 :
+    Proteção da verificação do status do serviço (StatusServico) com try/except. Uma falha
+    de comunicação (ex.: timeout 12002) gera exceção no ACBr e exibia a mensagem crua do
+    erro em vez do aviso de "Serviço Inoperante!".
+*)
   try
     sLog := EmptyStr;
     sChave    := TServicesUtils.StrOnlyNumbers(edChaveNFe.Text);
@@ -568,13 +576,30 @@ begin
     begin
       lblInforme.Caption := 'Executando manifesto da NF-e junto à Sefa...';
 
-      if not DMNFe.ACBrNFe.WebServices.StatusServico.Executar then
+      // Falha de comunicação com a SEFAZ (timeout, conexão) gera exceção no ACBr: não retorna False
+      sErroServico := EmptyStr;
+      try
+        aServicoAtivo := DMNFe.ACBrNFe.WebServices.StatusServico.Executar;
+      except
+        On E : Exception do
+        begin
+          aServicoAtivo := False;
+          sErroServico  := Trim(E.Message);
+        end;
+      end;
+
+      if not sErroServico.IsEmpty then
+        sErroServico := #13#13 + 'Detalhe do erro:' + #13 + sErroServico;
+
+      if not aServicoAtivo then
         TServiceMessage.ShowWarning('Serviço Inoperante!' + #13#13 +
           'Motivos:' + #13 +
           '------------------------------------------' + #13 +
           '1. Certificado A1 ou A3 não instalado '     + #13 +
           '2. Certificado A3 não conectado na UBS'     + #13 +
-          '3. Servidor Web para manifesto das NF-e não está respondendo.'
+          '3. Servidor Web para manifesto das NF-e não está respondendo.' + #13 +
+          '4. Falha de comunicação ou tempo de resposta da SEFAZ esgotado.' +
+          sErroServico
         )
       else
         if DMNFe.ExecutarManifestoDestinatarioNFe(Empresa.DAO.Usuario.Empresa.CNPJ, sChave, sLog) then

@@ -434,6 +434,7 @@ begin
       aScriptSQL.Add('  , LOTE_NFE_NUMERO = null');
       aScriptSQL.Add('  , LOTE_NFE_CODIGO = null');
       aScriptSQL.Add('  , LOTE_NFE_RECIBO = null');
+      aScriptSQL.Add('  , VERIFICADOR_NFE = iif(coalesce(NF, 0) = 0, null, VERIFICADOR_NFE)'); // IMR - 11/12/2026 : chave gravada no envio
       aScriptSQL.Add('where ANO        = ' + FDAO.DataSet.FieldByName('ANO').AsInteger.ToString);
       aScriptSQL.Add('  and CODCONTROL = ' + FDAO.DataSet.FieldByName('CODCONTROL').AsInteger.ToString);
       aScriptSQL.Add('  and CODEMP     = ' + QuotedStr(FDAO.DataSet.FieldByName('CODEMP').AsString));

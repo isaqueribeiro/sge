@@ -1379,7 +1379,19 @@ begin
 end;
 
 procedure TfrmGeVenda.HabilitarDesabilitar_Btns;
+(*
+  IMR - 11/12/2026 :
+    Guia "Informações de Envio NF-e" e "Limpar LOG" passam a depender do lote de envio
+    (DMNFe.EnvioNFeIniciado/EnvioNFePendente) e não mais do recibo, que não existe no
+    envio síncrono.
+*)
+var
+  aEnvioIniciado ,
+  aEnvioPendente : Boolean;
 begin
+  aEnvioIniciado := (not DtSrcTabela.DataSet.IsEmpty) and DMNFe.EnvioNFeIniciado(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_NUMERO').AsLargeInt, DtSrcTabela.DataSet.FieldByName('NFE').AsLargeInt);
+  aEnvioPendente := (not DtSrcTabela.DataSet.IsEmpty) and DMNFe.EnvioNFePendente(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_NUMERO').AsLargeInt, DtSrcTabela.DataSet.FieldByName('NFE').AsLargeInt);
+
   if ( pgcGuias.ActivePage = tbsCadastro ) then
   begin
     btbtnFinalizar.Enabled   := (DtSrcTabela.DataSet.FieldByName('STATUS').AsInteger < STATUS_VND_FIN) and (not cdsTabelaItens.IsEmpty) and (not cdsVendaFormaPagto.IsEmpty);
@@ -1403,9 +1415,9 @@ begin
     nmGerarDANFEXML.Enabled         := (DtSrcTabela.DataSet.FieldByName('STATUS').AsInteger = STATUS_VND_NFE);
     nmEnviarEmailCliente.Enabled    := (DtSrcTabela.DataSet.FieldByName('STATUS').AsInteger = STATUS_VND_NFE);
 
-    TbsInformeNFe.TabVisible    := (Trim(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString) <> EmptyStr);
-    nmPpLimparDadosNFe.Enabled  := (Trim(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString) <> EmptyStr) and (DtSrcTabela.DataSet.FieldByName('NFE').AsCurrency = 0);
-    BtnLimparDadosNFe.Enabled   := (Trim(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString) <> EmptyStr) and (DtSrcTabela.DataSet.FieldByName('NFE').AsCurrency = 0);
+    TbsInformeNFe.TabVisible    := aEnvioIniciado;
+    nmPpLimparDadosNFe.Enabled  := aEnvioPendente;
+    BtnLimparDadosNFe.Enabled   := aEnvioPendente;
     BtnCorrigirDadosNFe.Enabled := (DtSrcTabela.DataSet.FieldByName('STATUS').AsInteger = STATUS_VND_FIN) and (DtSrcTabela.DataSet.FieldByName('NFE').AsCurrency = 0);
 
     nmPpCorrigirDadosNFeCFOP.Enabled := (DtSrcTabela.DataSet.FieldByName('STATUS').AsInteger = STATUS_VND_FIN) and (DtSrcTabela.DataSet.FieldByName('NFE').AsCurrency = 0);
@@ -1432,9 +1444,9 @@ begin
     nmGerarDANFEXML.Enabled         := (DtSrcTabela.DataSet.FieldByName('STATUS').AsInteger = STATUS_VND_NFE);
     nmEnviarEmailCliente.Enabled    := False;
 
-    TbsInformeNFe.TabVisible    := (Trim(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString) <> EmptyStr);
-    nmPpLimparDadosNFe.Enabled  := (Trim(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString) <> EmptyStr) and (DtSrcTabela.DataSet.FieldByName('NFE').AsCurrency = 0);
-    BtnLimparDadosNFe.Enabled   := (Trim(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString) <> EmptyStr) and (DtSrcTabela.DataSet.FieldByName('NFE').AsCurrency = 0);
+    TbsInformeNFe.TabVisible    := aEnvioIniciado;
+    nmPpLimparDadosNFe.Enabled  := aEnvioPendente;
+    BtnLimparDadosNFe.Enabled   := aEnvioPendente;
     BtnCorrigirDadosNFe.Enabled := (DtSrcTabela.DataSet.FieldByName('STATUS').AsInteger = STATUS_VND_FIN) and (DtSrcTabela.DataSet.FieldByName('NFE').AsCurrency = 0);
 
     nmPpCorrigirDadosNFeCFOP.Enabled := False;
@@ -2592,8 +2604,17 @@ var
   bNFeGerada    : Boolean;
   aDenegada : Boolean;
   aDenegadaMotivo : String;
+  aEnvioPendente  : TResultadoEnvioPendente;
+  sMotivoPendente : String;
 begin
 (*
+  IMR - 11/12/2026 :
+    Envio pendente sem recibo (envio síncrono): a nota é verificada na SEFAZ pela chave
+    gravada antes da transmissão (DMNFe.VerificarEnvioPendenteNFe). Autorizada ou
+    denegada, é registrada como no processamento do recibo; não recebida, a pendência é
+    retirada e a nota é gerada novamente; sem resposta, a pendência é mantida.
+    O documento referenciado (devolução) só é solicitado se não houver envio pendente.
+
   IMR - 23/04/2018 :
     Validar o Tipo de CFOP (Entrada ou Saída) antes da emissão da Nota Fiscal de
     Entrada.
@@ -2664,7 +2685,7 @@ begin
       Exit;
 
   {$IFNDEF PDV}
-  if ( Trim(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString) = EmptyStr ) then
+  if not DMNFe.EnvioNFePendente(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_NUMERO').AsLargeInt, DtSrcTabela.DataSet.FieldByName('NFE').AsLargeInt) then
     if GetCfopDevolucao( DtSrcTabela.DataSet.FieldByName('CFOP').AsInteger ) then
       if not InformarDocumentoReferenciado(Self, DtSrcTabela.DataSet.FieldByName('ANO').AsInteger, DtSrcTabela.DataSet.FieldByName('CODCONTROL').AsInteger) then
         Exit;
@@ -2705,6 +2726,55 @@ begin
           , DtSrcTabela.DataSet.FieldByName('ANO').AsInteger
           , DtSrcTabela.DataSet.FieldByName('CODCONTROL').AsInteger
           , aDenegadaMotivo);
+    end
+    else
+    if DMNFe.EnvioNFePendente(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_NUMERO').AsLargeInt, DtSrcTabela.DataSet.FieldByName('NFE').AsLargeInt) then
+    begin
+      // Envio pendente sem recibo (envio síncrono): verificar a nota pela chave
+      aEnvioPendente := DMNFe.VerificarEnvioPendenteNFe(DtSrcTabela.DataSet.FieldByName('CODEMP').AsString
+        , Trim(DtSrcTabela.DataSet.FieldByName('VERIFICADOR_NFE').AsString)
+        , iSerieNFe
+        , iNumeroNFe
+        , sFileNameXML
+        , sProtocoloNFE
+        , sMotivoPendente);
+
+      Case aEnvioPendente of
+        repAutorizada, repDenegada:
+          begin
+            bNFeGerada  := True;
+            sChaveNFE   := Trim(DtSrcTabela.DataSet.FieldByName('VERIFICADOR_NFE').AsString);
+            sReciboNFE  := EmptyStr;
+            iNumeroLote := DtSrcTabela.DataSet.FieldByName('LOTE_NFE_NUMERO').AsLargeInt;
+
+            if (aEnvioPendente = repDenegada) then
+              DMNFe.UpdateNFeDenegadaVenda(DtSrcTabela.DataSet.FieldByName('CODEMP').AsString
+                , DtSrcTabela.DataSet.FieldByName('ANO').AsInteger
+                , DtSrcTabela.DataSet.FieldByName('CODCONTROL').AsInteger
+                , sMotivoPendente);
+          end;
+
+        repNaoRecebida:
+          begin
+            // A SEFAZ não recebeu a nota: retira a pendência e segue com a geração normal
+            DMNFe.GuardarLoteNFeVenda(DtSrcTabela.DataSet.FieldByName('CODEMP').AsString
+              , DtSrcTabela.DataSet.FieldByName('ANO').AsInteger
+              , DtSrcTabela.DataSet.FieldByName('CODCONTROL').AsInteger
+              , 0
+              , EmptyStr);
+            RecarregarRegistro;
+            iSerieNFe  := 0;
+            iNumeroNFe := 0;
+          end;
+      else
+        begin
+          ShowWarning('O envio anterior da NF-e desta venda ainda não foi confirmado pela SEFAZ.' + #13#13 +
+            'Chave: ' + Trim(DtSrcTabela.DataSet.FieldByName('VERIFICADOR_NFE').AsString) + #13 +
+            sMotivoPendente + #13#13 +
+            'Tente novamente em alguns minutos. Persistindo, comunique ao suporte.');
+          Exit;
+        end;
+      end;
     end;
   {$ENDIF}
 
@@ -2795,7 +2865,7 @@ begin
   else
     RecarregarRegistro;
 
-  TbsInformeNFe.TabVisible := (Trim(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString) <> EmptyStr);
+  TbsInformeNFe.TabVisible := DMNFe.EnvioNFeIniciado(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_NUMERO').AsLargeInt, DtSrcTabela.DataSet.FieldByName('NFE').AsLargeInt);
 
 //  ANALISAR MELHOR EM QUE SITUAÇÃO APRESENTAR ESSA MENSAGEM
 //  if bRetornoErro then
@@ -2889,6 +2959,10 @@ end;
 procedure TfrmGeVenda.btbtnCancelarVNDClick(Sender: TObject);
 begin
 {*
+  IMR - 11/12/2026 :
+    O bloqueio por envio de NF-e pendente passa a considerar o lote de envio (e não
+    apenas o recibo, que não existe no envio síncrono).
+
   IMR - 22/04/2016 :
     Ativação do botão "Cancelar Vendas" para o módulo PDV para que estes possa
     cancelar suas próprias vendas finalizadas.
@@ -2916,11 +2990,18 @@ begin
       Exit;
     end;
 
-  if ( (Trim(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString) <> EmptyStr) and (DtSrcTabela.DataSet.FieldByName('NFE').AsLargeInt = 0) ) then
+  if DMNFe.EnvioNFePendente(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_NUMERO').AsLargeInt, DtSrcTabela.DataSet.FieldByName('NFE').AsLargeInt) then
   begin
-    ShowWarning('O processo de geração de NF-e para esta venda já foi solicitado, mas não fora concluído.' + #13 +
-      'Desta forma não seré perdida o cancelamento da venda.' + #13#13 + 'Favor consultar junto a SEFA e processar o Recibo de número ' +
-        DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString + ' e comunicar ao suporte.');
+    if (Trim(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString) <> EmptyStr) then
+      ShowWarning('O processo de geração de NF-e para esta venda já foi solicitado, mas não fora concluído.' + #13 +
+        'Desta forma não seré perdida o cancelamento da venda.' + #13#13 + 'Favor consultar junto a SEFA e processar o Recibo de número ' +
+          DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString + ' e comunicar ao suporte.')
+    else
+      ShowWarning('O processo de geração de NF-e para esta venda já foi solicitado, mas não fora concluído.' + #13 +
+        'Desta forma não seré perdida o cancelamento da venda.' + #13#13 +
+        'Favor gerar a NF-e novamente para que o envio seja verificado na SEFAZ pela chave ' +
+          Trim(DtSrcTabela.DataSet.FieldByName('VERIFICADOR_NFE').AsString) + '.' + #13 +
+        'Persistindo a pendência, comunique ao suporte.');
     Exit;
   end;
 
@@ -3826,11 +3907,23 @@ begin
 end;
 
 procedure TfrmGeVenda.nmPpReciboNFeClick(Sender: TObject);
+(*
+  IMR - 11/12/2026 :
+    Sem recibo (envio síncrono) e com envio pendente, apresenta a chave do envio.
+*)
 begin
   if not DtSrcTabela.DataSet.IsEmpty then
   begin
     if ( Trim(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString) = EmptyStr ) then
+    begin
+      if DMNFe.EnvioNFePendente(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_NUMERO').AsLargeInt, DtSrcTabela.DataSet.FieldByName('NFE').AsLargeInt)
+        and (Trim(DtSrcTabela.DataSet.FieldByName('VERIFICADOR_NFE').AsString) <> EmptyStr) then
+      begin
+        Clipboard.AsText := Trim(DtSrcTabela.DataSet.FieldByName('VERIFICADOR_NFE').AsString);
+        ShowInformation('Dados NF-e', 'Envio sem recibo (síncrono). Chave da NF-e enviada:' + #13 + Trim(DtSrcTabela.DataSet.FieldByName('VERIFICADOR_NFE').AsString));
+      end;
       Exit;
+    end;
 
     Clipboard.AsText := Trim(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString);
     ShowInformation('Dados NF-e', 'Número de Recibo de Envio da NF-e:' + #13 + Trim(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString));
@@ -4233,6 +4326,11 @@ begin
 end;
 
 procedure TfrmGeVenda.nmPpLimparDadosNFeClick(Sender: TObject);
+(*
+  IMR - 11/12/2026 :
+    Disponível para qualquer envio pendente (lote sem nota), com ou sem recibo. A chave
+    gravada no envio (VERIFICADOR_NFE) também é limpa.
+*)
 var
   sArquivoENV , // Envio
   sArquivoREC , // Recibo
@@ -4249,7 +4347,7 @@ begin
       Exit;
     end;
 
-    if ( Trim(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_RECIBO').AsString) = EmptyStr ) then
+    if not DMNFe.EnvioNFePendente(DtSrcTabela.DataSet.FieldByName('LOTE_NFE_NUMERO').AsLargeInt, DtSrcTabela.DataSet.FieldByName('NFE').AsLargeInt) then
       Exit;
 
     if ( DtSrcTabela.DataSet.FieldByName('NFE').AsCurrency > 0 ) then
@@ -4306,6 +4404,7 @@ begin
       SQL.Add('  , LOTE_NFE_NUMERO = null');
       SQL.Add('  , LOTE_NFE_CODIGO = null');
       SQL.Add('  , LOTE_NFE_RECIBO = null');
+      SQL.Add('  , VERIFICADOR_NFE = null');
       SQL.Add('where ANO        = ' + DtSrcTabela.DataSet.FieldByName('ANO').AsString);
       SQL.Add('  and CODCONTROL = ' + DtSrcTabela.DataSet.FieldByName('CODCONTROL').AsString);
       SQL.Add('  and CODEMP     = ' + QuotedStr(DtSrcTabela.DataSet.FieldByName('CODEMP').AsString));

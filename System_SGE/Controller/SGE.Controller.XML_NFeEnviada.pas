@@ -75,13 +75,14 @@ begin
     .SQL('  , ''Saída/Venda''   as Tipo')
     .SQL('  , v.lote_nfe_numero as Lote  ')
     .SQL('  , v.lote_nfe_recibo as Recibo')
+    .SQL('  , v.verificador_nfe as Chave ')
     .SQL('from TBVENDAS v')
     .SQL('where (v.codemp      = :empresa)')
     .SQL('  and (v.status      = 3)') // -- Finalizada
     .SQL('  and (v.nfe_enviada = 0)') // -- NF-e nao enviada
     .SQL('  and (v.dtvenda between (current_timestamp - 60) and current_timestamp)')
     .SQL('  and (v.lote_nfe_numero is not null)')
-    .SQL('  and (v.lote_nfe_recibo is not null)')
+    // IMR - 11/12/2026 : pendência sem exigir o recibo (o envio síncrono não o devolve)
     .SQL('  and (v.nfe is null)                ')
     .SQL('  and ((v.lote_nfe_recibo = :recibo) or (:todos = 1))')
     .SQL('  ')
@@ -95,13 +96,13 @@ begin
     .SQL('  , ''Entrada/Compra'' as Tipo')
     .SQL('  , c.lote_nfe_numero  as Lote  ')
     .SQL('  , c.lote_nfe_recibo  as Recibo')
+    .SQL('  , c.verificador_nfe  as Chave ')
     .SQL('from TBCOMPRAS c')
     .SQL('where (c.codemp      = :empresa)')
     .SQL('  and (c.status      = 2)') // -- Finalizada
     .SQL('  and (c.nfe_enviada = 0)') // -- NF-e nao enviada
     .SQL('  and (c.dtemiss between (current_timestamp - 60) and current_timestamp)')
     .SQL('  and (c.lote_nfe_numero is not null)')
-    .SQL('  and (c.lote_nfe_recibo is not null)')
     .SQL('  and (c.nf is null)')
     .SQL('  and ((c.lote_nfe_recibo = :recibo) or (:todos = 1))')
     .SQL('  ')

@@ -72,6 +72,15 @@ type
   TQrImage_ErrCorrLevel = (L, M, Q, H);
   TTamanhoQrCode = (tamQrCode150, tamQrCode160, tamQrCode175, tamQrCode180, tamQrCode200, tamQrCode300);
   TTipoNF = (tnfEntrada, tnfSaida);
+
+  // Resultado da verificação, pela chave, de um envio de NF-e que ficou sem resposta
+  TResultadoEnvioPendente = (
+      repAutorizada   // Nota autorizada na SEFAZ: registrar
+    , repDenegada     // Nota denegada na SEFAZ: tratar manualmente
+    , repNaoRecebida  // A SEFAZ não recebeu a nota (cStat 217): pode gerar novamente
+    , repIndefinido   // Sem resposta, XML não localizado ou outra situação: manter pendente
+  );
+
   TDMNFe = class(TDataModule)
     ACBrNFe: TACBrNFe;
     frDANFE: TACBrNFeDANFEFR;
@@ -333,9 +342,11 @@ type
     property MensagemErro : String read GetMensagemErro;
 
     procedure LoadXML(MyMemo: TStringList; MyWebBrowser: TWebBrowser);
-    procedure GuardarLoteNFeVenda(const sCNPJEmitente : String; const Ano, Numero, NumeroLote : Integer; const Recibo : String);
+    procedure GuardarLoteNFeVenda(const sCNPJEmitente : String; const Ano, Numero, NumeroLote : Integer; const Recibo : String;
+      const Chave : String = '');
     procedure GuardarCodigoNFeVenda(const sCNPJEmitente : String; const Ano, Numero, CodigoNF : Integer);
-    procedure GuardarLoteNFeEntrada(const sCNPJEmitente : String; const Ano, Numero, NumeroLote : Integer; const Recibo : String);
+    procedure GuardarLoteNFeEntrada(const sCNPJEmitente : String; const Ano, Numero, NumeroLote : Integer; const Recibo : String;
+      const Chave : String = '');
     procedure GuardarCodigoNFeEntrada(const sCNPJEmitente : String; const Ano, Numero, CodigoNF : Integer);
 
     procedure UpdateNFeDenegadaVenda(const aCNPJEmitente : String; const aAno, aVenda : Integer; aMotivo : String);
@@ -379,6 +390,13 @@ type
     function ConfigurarParamentoNFE(const pEmpresa : String) : Boolean;
     function ReciboNaoExisteNaVenda(const sRecibo : String) : Boolean;
     function ReciboNaoExisteNaEntrada(const sRecibo : String) : Boolean;
+
+    // Situação do envio da NF-e de uma venda/compra (lote = LOTE_NFE_NUMERO, nota = NFE/NF).
+    // Não depende do recibo, que não existe no envio síncrono.
+    function EnvioNFeIniciado(const pLoteNumero : Int64; const pNumeroNota : Int64) : Boolean;
+    function EnvioNFePendente(const pLoteNumero : Int64; const pNumeroNota : Int64) : Boolean;
+    function VerificarEnvioPendenteNFe(const sCNPJEmitente, sChave : String;
+      var iSerieNFe, iNumeroNFe : Integer; var FileNameXML, ProtocoloNFE, MotivoNFE : String) : TResultadoEnvioPendente;
     function ValidarCFOP(const aCNPJEmitente : String; const aCodigoCliente, aCodigoFornecedor, aCFOP : Integer) : Boolean;
     function ValidarEnderecoCliente(const aCliente : Integer) : Boolean;
     function ValidarEnderecoFornecedor(const aFornecedor : Integer) : Boolean;
@@ -1899,6 +1917,7 @@ begin
   Result := sChave;
 end;
 
+{*
 function TDMNFe.GerarNFeOnLineACBr(const sCNPJEmitente : String; iCodigoCliente : Integer; const sDataHoraSaida : String; const iAnoVenda, iNumVenda: Integer;
   var iSerieNFe, iNumeroNFe  : Integer; var FileNameXML, ChaveNFE, ProtocoloNFE, ReciboNFE : String; var iNumeroLote  : Int64;
   var Denegada : Boolean; var DenegadaMotivo : String;
@@ -2190,6 +2209,308 @@ begin
     end;
   end;
 
+end;
+*}
+
+function TDMNFe.GerarNFeOnLineACBr(const sCNPJEmitente : String; iCodigoCliente : Integer; const sDataHoraSaida : String; const iAnoVenda, iNumVenda: Integer;
+  var iSerieNFe, iNumeroNFe  : Integer; var FileNameXML, ChaveNFE, ProtocoloNFE, ReciboNFE : String; var iNumeroLote  : Int64;
+  var Denegada : Boolean; var DenegadaMotivo : String;
+  const OcultarVencimentos : Boolean = FALSE; const Imprimir : Boolean = TRUE): Boolean;
+const
+  CSTAT_USO_DENEGADO        = 110; // Uso Denegado
+  CSTAT_DEST_NAO_HABILITADO = 303; // Uso Denegado: Destinatário não habilitado a operar na UF
+  CSTAT_NFE_NAO_CONSTA      = 217; // Rejeição: NF-e não consta na base de dados da SEFAZ
+var
+  DtHoraEmiss    : TDateTime;
+  sErrorMsg      : String;
+  aSincrono      ,
+  aEnvioIniciado : Boolean;
+  aStatusNFe     : Integer;
+  aStatusConsulta: Integer; // cStat da consulta da chave feita no tratamento de erro
+  aMotivoNFe     : String;
+
+  function NotaDenegada(const pCStat : Integer) : Boolean;
+  begin
+    case pCStat of
+      CSTAT_USO_DENEGADO,
+      REJEICAO_NFE_NOTA_DENEGADA,
+      REJEICAO_NFE_IRREG_FISCO_EMIT,
+      REJEICAO_NFE_IRREG_FISCO_DEST,
+      CSTAT_DEST_NAO_HABILITADO : Result := True;
+    else
+      Result := False;
+    end;
+  end;
+
+  // Lê o resultado da SEFAZ sem acessar listas vazias.
+  // Síncrono  : WebServices.Enviar (cStat/xMotivo já são os do protNFe, quando houver)
+  // Assíncrono: WebServices.Retorno (também usado pelo ACBr quando o síncrono devolve 103)
+  procedure LerRetornoSefaz;
+  begin
+    aStatusNFe := 0;
+    aMotivoNFe := EmptyStr;
+
+    if (ACBrNFe.NotasFiscais.Count > 0) then
+    begin
+      ChaveNFE     := ACBrNFe.NotasFiscais.Items[0].NumID; // Chave existe desde a geração da nota
+      ProtocoloNFE := ACBrNFe.NotasFiscais.Items[0].NFe.procNFe.nProt;
+    end;
+
+    if Assigned(ACBrNFe.WebServices.Retorno.NFeRetorno) and
+       (ACBrNFe.WebServices.Retorno.NFeRetorno.ProtDFe.Count > 0) then
+    begin
+      aStatusNFe := ACBrNFe.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].cStat;
+      aMotivoNFe := ACBrNFe.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].xMotivo;
+      ReciboNFE  := Trim(ACBrNFe.WebServices.Retorno.Recibo);
+
+      if Trim(ProtocoloNFE).IsEmpty then
+        ProtocoloNFE := ACBrNFe.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].nProt;
+    end
+    else
+    begin
+      aStatusNFe := ACBrNFe.WebServices.Enviar.cStat;
+      aMotivoNFe := ACBrNFe.WebServices.Enviar.xMotivo;
+      ReciboNFE  := Trim(ACBrNFe.WebServices.Enviar.Recibo);
+
+      if Trim(ProtocoloNFE).IsEmpty then
+        ProtocoloNFE := ACBrNFe.WebServices.Enviar.Protocolo;
+    end;
+  end;
+
+  // Consulta a chave na SEFAZ. Só altera o status lido se a nota estiver
+  // autorizada ou denegada; caso contrário mantém a rejeição original.
+  procedure ConsultarSituacaoNaSefaz;
+  var
+    aCStatConsulta : Integer;
+  begin
+    if (ACBrNFe.NotasFiscais.Count = 0) then
+      Exit;
+
+    try
+      ACBrNFe.Consultar;
+
+      aCStatConsulta := ACBrNFe.WebServices.Consulta.cStat;
+      aStatusConsulta := aCStatConsulta;
+      if ACBrNFe.CstatProcessado(aCStatConsulta) or NotaDenegada(aCStatConsulta) then
+      begin
+        aStatusNFe := aCStatConsulta;
+        aMotivoNFe := ACBrNFe.WebServices.Consulta.XMotivo;
+
+        if not Trim(ACBrNFe.WebServices.Consulta.Protocolo).IsEmpty then
+          ProtocoloNFE := ACBrNFe.WebServices.Consulta.Protocolo;
+      end;
+    except
+      // Falha na consulta: mantém o status obtido no envio
+    end;
+  end;
+
+  // Nota existente na SEFAZ: numeração, lote e XML precisam ser persistidos
+  procedure RegistrarNota;
+  begin
+    UpdateNumeroNFe(sCNPJEmitente, qryEmitenteSERIE_NFE.AsInteger, iNumeroNFe);
+    UpdateLoteNFe  (sCNPJEmitente, qryEmitenteLOTE_ANO_NFE.AsInteger, iNumeroLote);
+    GuardarLoteNFeVenda(sCNPJEmitente, iAnoVenda, iNumVenda, iNumeroLote, ReciboNFE);
+
+    if (ACBrNFe.NotasFiscais.Count > 0) then
+      ACBrNFe.NotasFiscais.Items[0].GravarXML(ExtractFileName(FileNameXML), ExtractFilePath(FileNameXML));
+
+    RenomearLogXmlEnvioRetornoNF(iNumeroLote, ReciboNFE, 'nfe');
+  end;
+
+begin
+(*
+  IMR - 11/12/2026 :
+    O lote e a chave da nota são gravados na venda antes da transmissão. No envio
+    síncrono a SEFAZ não devolve recibo, e era o recibo que marcava o envio como
+    pendente. Com rejeição (ou nota não recebida, cStat 217) eles são retirados; sem
+    resposta, permanecem e o envio fica pendente, verificado pela chave
+    (VerificarEnvioPendenteNFe) antes de uma nova geração.
+*)
+  Result         := False;
+  sErrorMsg      := EmptyStr;
+  aSincrono      := True;
+  aEnvioIniciado := False;
+  aStatusNFe     := 0;
+  aStatusConsulta:= 0;
+  aMotivoNFe     := EmptyStr;
+  FileNameXML    := EmptyStr;
+  ChaveNFE       := EmptyStr;
+  ProtocoloNFE   := EmptyStr;
+  ReciboNFE      := EmptyStr;
+  Denegada       := False;
+  DenegadaMotivo := EmptyStr;
+  iNumeroLote    := 0;
+
+  try
+    LerConfiguracao(sCNPJEmitente);
+    FMensagemErro := EmptyStr;
+
+    GerarNFEACBr(sCNPJEmitente, iCodigoCliente, sDataHoraSaida,
+      iAnoVenda, iNumVenda, DtHoraEmiss, iSerieNFe, iNumeroNFe, FileNameXML, OcultarVencimentos);
+
+    // GerarNFEACBr() trata as próprias exceções (e já exibiu o erro).
+    // Sem XML gerado não há o que enviar.
+    if Trim(FileNameXML).IsEmpty or (ACBrNFe.NotasFiscais.Count = 0) then
+    begin
+      FMensagemErro := 'NF-e não gerada.';
+      Exit;
+    end;
+
+    iNumeroLote := GetNextID('TBCONFIGURACAO', 'NFE_LOTE', 'where EMPRESA = ' + QuotedStr(sCNPJEmitente));
+
+    // Registra o lote e a chave antes de transmitir. No envio síncrono não há recibo: se a
+    // SEFAZ não responder, é a chave gravada que permite verificar a nota depois, em vez de
+    // gerar outra nota (outra chave) com o mesmo número.
+    GuardarLoteNFeVenda(sCNPJEmitente, iAnoVenda, iNumVenda, iNumeroLote, EmptyStr, ACBrNFe.NotasFiscais.Items[0].NumID);
+
+    aEnvioIniciado := True;
+    ACBrNFe.Enviar(iNumeroLote, False, aSincrono); // Impressão somente após registrar a nota
+
+    LerRetornoSefaz;
+
+    if not ACBrNFe.CstatProcessado(aStatusNFe) then
+      raise Exception.CreateFmt('NF-e de saída não autorizada!' + #13 + '[%d] %s', [aStatusNFe, aMotivoNFe]);
+
+    // Complementar (padroniza o XML de retorno). Falha aqui não invalida a autorização.
+    try
+      ACBrNFe.Consultar;
+    except
+      // Nota já autorizada: segue com o registro
+    end;
+
+    RegistrarNota;
+    Result := True;
+
+    if Imprimir then
+    try
+      ACBrNFe.NotasFiscais.Imprimir;
+    except
+      On E : Exception do
+        ShowWarning('NF-e autorizada, mas não foi possível imprimir o DANFE.' + #13#13 + E.Message);
+    end;
+
+  except
+    On E : Exception do
+    begin
+      sErrorMsg := E.Message;
+
+      if aEnvioIniciado then
+        LerRetornoSefaz; // Antes do envio, WebServices.Enviar pode conter dados da emissão anterior
+
+      if (not ReciboNFE.IsEmpty) and ReciboNaoExisteNaVenda(ReciboNFE) then
+        GuardarLoteNFeVenda(sCNPJEmitente, iAnoVenda, iNumVenda, iNumeroLote, ReciboNFE);
+
+      // Sem resposta (timeout/conexão) ou duplicidade: a nota pode já existir na SEFAZ
+      if aEnvioIniciado and ((aStatusNFe = 0) or (aStatusNFe = REJEICAO_NFE_DUPLICIDADE)) then
+        ConsultarSituacaoNaSefaz;
+
+      // Nota recuperada como autorizada
+      if ACBrNFe.CstatProcessado(aStatusNFe) then
+      begin
+        RegistrarNota;
+        FMensagemErro := EmptyStr;
+        Result := True;
+        Exit;
+      end;
+
+      if NotaDenegada(aStatusNFe) then
+      begin
+        UpdateNumeroNFe(sCNPJEmitente, qryEmitenteSERIE_NFE.AsInteger, iNumeroNFe);
+        UpdateLoteNFe  (sCNPJEmitente, qryEmitenteLOTE_ANO_NFE.AsInteger, iNumeroLote);
+
+        if GetPermititNFeDenegada(sCNPJEmitente) then
+        begin
+          Denegada       := True;
+          DenegadaMotivo := aMotivoNFe;
+
+          if Trim(ProtocoloNFE).IsEmpty then
+            ConsultarSituacaoNaSefaz;
+
+          if (ACBrNFe.NotasFiscais.Count > 0) then
+            ACBrNFe.NotasFiscais.Items[0].GravarXML(ExtractFileName(FileNameXML), ExtractFilePath(FileNameXML));
+
+          Result := True;
+          Exit;
+        end
+        else
+        begin
+          GuardarLoteNFeVenda(sCNPJEmitente, iAnoVenda, iNumVenda, 0, EmptyStr);
+          sErrorMsg := aMotivoNFe + #13 + 'Favor gerar NF-e novamente!';
+        end;
+      end
+      else
+        Case aStatusNFe of
+          0: ; // Erro local (schema/assinatura) ou sem resposta da SEFAZ: mantém E.Message
+
+          REJEICAO_NFE_DUPLICIDADE:
+            sErrorMsg := aMotivoNFe;
+
+          REJEICAO_NFE_EMISSOR_NAO_HABIL,
+          REJEICAO_NFE_IE_NAO_INFORMADO ,
+          REJEICAO_NFE_IE_NAO_CADASTRADO,
+          REJEICAO_NFE_IE_NAO_VINCULADO ,
+          REJEICAO_NFE_BC_ICMS_ERR   ,
+          REJEICAO_NFE_TO_ICMS_ERR   ,
+          REJEICAO_NFE_TO_PROD_ERR   ,
+          REJEICAO_NFE_NCM_INEXIST   ,
+          REJEICAO_NFE_CFOP_INVALIDO ,
+          REJEICAO_NFE_CFOP_DIFERENTE:
+            begin
+              GuardarLoteNFeVenda(sCNPJEmitente, iAnoVenda, iNumVenda, 0, EmptyStr);
+
+              sErrorMsg := aMotivoNFe + #13 + 'Favor validar dados e NF-e novamente!';
+
+              if (aStatusNFe in [REJEICAO_NFE_IE_NAO_INFORMADO, REJEICAO_NFE_IE_NAO_CADASTRADO, REJEICAO_NFE_IE_NAO_VINCULADO]) then
+                sErrorMsg :=
+                  'Inscrição Estadual (IE) do cliente não cadastrado ou não vinculado ao CNPJ informado. ' + #13 +
+                  '- Deve-se consultar o CNPJ do cliente no SINTEGRA; ou' + #13 +
+                  '- Deve-se consultar o CNPJ do cliente no portal ''https://dfe-portal.svrs.rs.gov.br/Nfe/Ccc''' + #13 +
+                  'Favor corrija esta informação no Cadastro do Cliente.' + #13#13 +
+                  'Após este procedimento, gere novamente a NF-e'
+              else
+              if ((aStatusNFe = REJEICAO_NFE_CFOP_INVALIDO) or (aStatusNFe = REJEICAO_NFE_CFOP_DIFERENTE)) then
+                sErrorMsg :=
+                  'Código Fiscal de Operação não adequado para este tipo de movimento dos produtos. ' +
+                  'Favor corrija-o clicando com o botão direito do mouse no campo CFOP' + #13#13 +
+                  'Após este procedimento, gere novamente a NF-e';
+            end;
+
+          REJEICAO_NFE_NAO_CATALOG:
+            begin
+              GuardarLoteNFeVenda(sCNPJEmitente, iAnoVenda, iNumVenda, 0, EmptyStr);
+              sErrorMsg := aMotivoNFe + #13 + 'Possível erro na validação do arquivo XML na SEFA. Favor tentar gerar NF-e mais tarde.';
+            end;
+
+        else
+          sErrorMsg := IntToStr(aStatusNFe) + ' - ' + aMotivoNFe + #13#13 +
+            'Favor entrar em contato com suporte e apresentar esta mensagem!';
+        end;
+
+      // Rejeição da SEFAZ, ou nota não recebida (confirmado pela consulta da chave): retira o
+      // lote e a chave gravados antes do envio. Sem resposta, eles ficam e o envio passa a
+      // constar como pendente (verificado pela chave na próxima tentativa).
+      if aEnvioIniciado then
+        if (aStatusNFe <> REJEICAO_NFE_DUPLICIDADE) and ((aStatusNFe >= 200) or (aStatusConsulta = CSTAT_NFE_NAO_CONSTA)) then
+        try
+          GuardarLoteNFeVenda(sCNPJEmitente, iAnoVenda, iNumVenda, 0, EmptyStr);
+        except
+          // Falha ao limpar: o envio fica como pendente e será verificado pela chave
+        end
+        else
+        if (aStatusNFe = 0) then
+          sErrorMsg := sErrorMsg + #13#13 +
+            'Sem resposta da SEFAZ. O envio ficou registrado como pendente: na próxima tentativa ' +
+            'a NF-e será verificada pela chave antes de ser gerada novamente.';
+
+      ShowError('Erro ao tentar gerar NF-e.' +
+        #13 + 'Status: ' + IntToStr(aStatusNFe) +
+        IfThen(Trim(ReciboNFE).IsEmpty, EmptyStr, #13 + 'Recibo: ' + ReciboNFE) +
+        #13#13 + 'GerarNFeOnLineACBr() --> ' + sErrorMsg);
+
+      FMensagemErro := Trim(sErrorMsg);
+      Result := False;
+    end;
+  end;
 end;
 
 function TDMNFe.GerarNFeOffLineACBr(const sCNPJEmitente : String; iCodigoCliente : Integer; const sDataHoraSaida : String; const iAnoVenda, iNumVenda : Integer;
@@ -4501,6 +4822,7 @@ begin
   end;
 end;
 
+{*
 function TDMNFe.GerarNFeEntradaOnLineACBr(const sCNPJEmitente : String; const iCodFornecedor : Integer; const iAnoCompra, iNumCompra: Integer;
   var iSerieNFe, iNumeroNFe  : Integer; var FileNameXML, ChaveNFE, ProtocoloNFE, ReciboNFE : String; var iNumeroLote  : Int64;
   var Denegada : Boolean; var DenegadaMotivo : String;
@@ -4512,7 +4834,7 @@ var
   aStatusNFe  : Integer;
   aMotivoNFe  : String;
 begin
-{
+(*
   IMR - 04/10/2019 :
     Removida a rotina de verificação do serviço de emissão da NFe da procedure "GerarNFeEntradaOnLineACBr()" para que
     esteja num nível de chamada acima.
@@ -4533,7 +4855,7 @@ begin
     Intersão do parâmetro "OcultarVencimentos" para que o usuário informe se ele
     quer ou não informar os vencimentos das parecelas da fatura na NF-e.
 
-}
+*)
   sErrorMsg := EmptyStr;
   try
 
@@ -4746,6 +5068,310 @@ begin
     end;
   end;
 
+end;
+*}
+
+function TDMNFe.GerarNFeEntradaOnLineACBr(const sCNPJEmitente : String; const iCodFornecedor : Integer; const iAnoCompra, iNumCompra: Integer;
+  var iSerieNFe, iNumeroNFe  : Integer; var FileNameXML, ChaveNFE, ProtocoloNFE, ReciboNFE : String; var iNumeroLote  : Int64;
+  var Denegada : Boolean; var DenegadaMotivo : String;
+  const OcultarVencimentos : Boolean = FALSE; const Imprimir : Boolean = TRUE): Boolean;
+const
+  CSTAT_USO_DENEGADO        = 110; // Uso Denegado
+  CSTAT_DEST_NAO_HABILITADO = 303; // Uso Denegado: Destinatário não habilitado a operar na UF
+  CSTAT_NFE_NAO_CONSTA      = 217; // Rejeição: NF-e não consta na base de dados da SEFAZ
+var
+  DtHoraEmiss    : TDateTime;
+  sErrorMsg      : String;
+  aSincrono      ,
+  aEnvioIniciado : Boolean;
+  aStatusNFe     : Integer;
+  aStatusConsulta: Integer; // cStat da consulta da chave feita no tratamento de erro
+  aMotivoNFe     : String;
+
+  function NotaDenegada(const pCStat : Integer) : Boolean;
+  begin
+    case pCStat of
+      CSTAT_USO_DENEGADO,
+      REJEICAO_NFE_NOTA_DENEGADA,
+      REJEICAO_NFE_IRREG_FISCO_EMIT,
+      REJEICAO_NFE_IRREG_FISCO_DEST,
+      CSTAT_DEST_NAO_HABILITADO : Result := True;
+    else
+      Result := False;
+    end;
+  end;
+
+  // Lê o resultado da SEFAZ sem acessar listas vazias.
+  // Síncrono  : WebServices.Enviar (cStat/xMotivo já são os do protNFe, quando houver)
+  // Assíncrono: WebServices.Retorno (também usado pelo ACBr quando o síncrono devolve 103)
+  procedure LerRetornoSefaz;
+  begin
+    aStatusNFe := 0;
+    aMotivoNFe := EmptyStr;
+
+    if (ACBrNFe.NotasFiscais.Count > 0) then
+    begin
+      ChaveNFE     := ACBrNFe.NotasFiscais.Items[0].NumID; // Chave existe desde a geração da nota
+      ProtocoloNFE := ACBrNFe.NotasFiscais.Items[0].NFe.procNFe.nProt;
+    end;
+
+    if Assigned(ACBrNFe.WebServices.Retorno.NFeRetorno) and
+       (ACBrNFe.WebServices.Retorno.NFeRetorno.ProtDFe.Count > 0) then
+    begin
+      aStatusNFe := ACBrNFe.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].cStat;
+      aMotivoNFe := ACBrNFe.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].xMotivo;
+      ReciboNFE  := Trim(ACBrNFe.WebServices.Retorno.Recibo);
+
+      if Trim(ProtocoloNFE).IsEmpty then
+        ProtocoloNFE := ACBrNFe.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].nProt;
+    end
+    else
+    begin
+      aStatusNFe := ACBrNFe.WebServices.Enviar.cStat;
+      aMotivoNFe := ACBrNFe.WebServices.Enviar.xMotivo;
+      ReciboNFE  := Trim(ACBrNFe.WebServices.Enviar.Recibo);
+
+      if Trim(ProtocoloNFE).IsEmpty then
+        ProtocoloNFE := ACBrNFe.WebServices.Enviar.Protocolo;
+    end;
+  end;
+
+  // Consulta a chave na SEFAZ. Só altera o status lido se a nota estiver
+  // autorizada ou denegada; caso contrário mantém a rejeição original.
+  procedure ConsultarSituacaoNaSefaz;
+  var
+    aCStatConsulta : Integer;
+  begin
+    if (ACBrNFe.NotasFiscais.Count = 0) then
+      Exit;
+
+    try
+      ACBrNFe.Consultar;
+
+      aCStatConsulta := ACBrNFe.WebServices.Consulta.cStat;
+      aStatusConsulta := aCStatConsulta;
+      if ACBrNFe.CstatProcessado(aCStatConsulta) or NotaDenegada(aCStatConsulta) then
+      begin
+        aStatusNFe := aCStatConsulta;
+        aMotivoNFe := ACBrNFe.WebServices.Consulta.XMotivo;
+
+        if not Trim(ACBrNFe.WebServices.Consulta.Protocolo).IsEmpty then
+          ProtocoloNFE := ACBrNFe.WebServices.Consulta.Protocolo;
+      end;
+    except
+      // Falha na consulta: mantém o status obtido no envio
+    end;
+  end;
+
+  // Nota existente na SEFAZ: numeração, lote e XML precisam ser persistidos
+  procedure RegistrarNota;
+  begin
+    UpdateNumeroNFe(sCNPJEmitente, qryEmitenteSERIE_NFE.AsInteger, iNumeroNFe);
+    UpdateLoteNFe  (sCNPJEmitente, qryEmitenteLOTE_ANO_NFE.AsInteger, iNumeroLote);
+    GuardarLoteNFeEntrada(sCNPJEmitente, iAnoCompra, iNumCompra, iNumeroLote, ReciboNFE);
+
+    if (ACBrNFe.NotasFiscais.Count > 0) then
+      ACBrNFe.NotasFiscais.Items[0].GravarXML(ExtractFileName(FileNameXML), ExtractFilePath(FileNameXML));
+
+    RenomearLogXmlEnvioRetornoNF(iNumeroLote, ReciboNFE, 'nfe');
+  end;
+
+begin
+(*
+  IMR - 11/12/2026 :
+    O lote e a chave da nota são gravados na compra antes da transmissão. No envio
+    síncrono a SEFAZ não devolve recibo, e era o recibo que marcava o envio como
+    pendente. Com rejeição (ou nota não recebida, cStat 217) eles são retirados; sem
+    resposta, permanecem e o envio fica pendente, verificado pela chave
+    (VerificarEnvioPendenteNFe) antes de uma nova geração.
+*)
+  Result         := False;
+  sErrorMsg      := EmptyStr;
+  aSincrono      := True;
+  aEnvioIniciado := False;
+  aStatusNFe     := 0;
+  aStatusConsulta:= 0;
+  aMotivoNFe     := EmptyStr;
+  FileNameXML    := EmptyStr;
+  ChaveNFE       := EmptyStr;
+  ProtocoloNFE   := EmptyStr;
+  ReciboNFE      := EmptyStr;
+  Denegada       := False;
+  DenegadaMotivo := EmptyStr;
+  iNumeroLote    := 0;
+
+  try
+    LerConfiguracao(sCNPJEmitente);
+    FMensagemErro := EmptyStr;
+
+    GerarNFEEntradaACBr(sCNPJEmitente, iCodFornecedor, iAnoCompra, iNumCompra,
+      DtHoraEmiss, iSerieNFe, iNumeroNFe, FileNameXML, OcultarVencimentos);
+
+    // GerarNFEEntradaACBr() trata as próprias exceções (e já exibiu o erro).
+    // Sem XML gerado não há o que enviar.
+    if Trim(FileNameXML).IsEmpty or (ACBrNFe.NotasFiscais.Count = 0) then
+    begin
+      FMensagemErro := 'NF-e de entrada não gerada.';
+      Exit;
+    end;
+
+    iNumeroLote := GetNextID('TBCONFIGURACAO', 'NFE_LOTE', 'where EMPRESA = ' + QuotedStr(sCNPJEmitente));
+
+    // Registra o lote e a chave antes de transmitir. No envio síncrono não há recibo: se a
+    // SEFAZ não responder, é a chave gravada que permite verificar a nota depois, em vez de
+    // gerar outra nota (outra chave) com o mesmo número.
+    GuardarLoteNFeEntrada(sCNPJEmitente, iAnoCompra, iNumCompra, iNumeroLote, EmptyStr, ACBrNFe.NotasFiscais.Items[0].NumID);
+
+    aEnvioIniciado := True;
+    ACBrNFe.Enviar(iNumeroLote, False, aSincrono); // Impressão somente após registrar a nota
+
+    LerRetornoSefaz;
+
+    if not ACBrNFe.CstatProcessado(aStatusNFe) then
+      raise Exception.CreateFmt('NF-e de entrada não autorizada!' + #13 + '[%d] %s', [aStatusNFe, aMotivoNFe]);
+
+    // Complementar (padroniza o XML de retorno). Falha aqui não invalida a autorização.
+    try
+      ACBrNFe.Consultar;
+    except
+      // Nota já autorizada: segue com o registro
+    end;
+
+    RegistrarNota;
+    Result := True;
+
+    if Imprimir then
+    try
+      ACBrNFe.NotasFiscais.Imprimir;
+    except
+      On E : Exception do
+        ShowWarning('NF-e de entrada autorizada, mas não foi possível imprimir o DANFE.' + #13#13 + E.Message);
+    end;
+
+  except
+    On E : Exception do
+    begin
+      sErrorMsg := E.Message;
+
+      if aEnvioIniciado then
+        LerRetornoSefaz; // Antes do envio, WebServices.Enviar pode conter dados da emissão anterior
+
+      if (not ReciboNFE.IsEmpty) and ReciboNaoExisteNaEntrada(ReciboNFE) then
+        GuardarLoteNFeEntrada(sCNPJEmitente, iAnoCompra, iNumCompra, iNumeroLote, ReciboNFE);
+
+      // Sem resposta (timeout/conexão) ou duplicidade: a nota pode já existir na SEFAZ
+      if aEnvioIniciado and ((aStatusNFe = 0) or (aStatusNFe = REJEICAO_NFE_DUPLICIDADE)) then
+        ConsultarSituacaoNaSefaz;
+
+      // Nota recuperada como autorizada
+      if ACBrNFe.CstatProcessado(aStatusNFe) then
+      begin
+        RegistrarNota;
+        FMensagemErro := EmptyStr;
+        Result := True;
+        Exit;
+      end;
+
+      if NotaDenegada(aStatusNFe) then
+      begin
+        // Nota denegada consome a numeração na SEFAZ
+        UpdateNumeroNFe(sCNPJEmitente, qryEmitenteSERIE_NFE.AsInteger, iNumeroNFe);
+        UpdateLoteNFe  (sCNPJEmitente, qryEmitenteLOTE_ANO_NFE.AsInteger, iNumeroLote);
+
+        if GetPermititNFeDenegada(sCNPJEmitente) then
+        begin
+          Denegada       := True;
+          DenegadaMotivo := aMotivoNFe;
+
+          if Trim(ProtocoloNFE).IsEmpty then
+            ConsultarSituacaoNaSefaz;
+
+          if (ACBrNFe.NotasFiscais.Count > 0) then
+            ACBrNFe.NotasFiscais.Items[0].GravarXML(ExtractFileName(FileNameXML), ExtractFilePath(FileNameXML));
+
+          Result := True;
+          Exit;
+        end
+        else
+        begin
+          // Comportamento anterior da entrada: remove o lote e solicita nova geração
+          GuardarLoteNFeEntrada(sCNPJEmitente, iAnoCompra, iNumCompra, 0, EmptyStr);
+          sErrorMsg := aMotivoNFe + #13 + 'Favor gerar NF-e novamente!';
+        end;
+      end
+      else
+        Case aStatusNFe of
+          0: ; // Erro local (schema/assinatura) ou sem resposta da SEFAZ: mantém E.Message
+
+          REJEICAO_NFE_DUPLICIDADE:
+            sErrorMsg := aMotivoNFe;
+
+          REJEICAO_NFE_EMISSOR_NAO_HABIL,
+          REJEICAO_NFE_IE_NAO_INFORMADO ,
+          REJEICAO_NFE_IE_NAO_CADASTRADO,
+          REJEICAO_NFE_IE_NAO_VINCULADO ,
+          REJEICAO_NFE_BC_ICMS_ERR   ,
+          REJEICAO_NFE_TO_ICMS_ERR   ,
+          REJEICAO_NFE_TO_PROD_ERR   ,
+          REJEICAO_NFE_NCM_INEXIST   ,
+          REJEICAO_NFE_CFOP_INVALIDO ,
+          REJEICAO_NFE_CFOP_DIFERENTE:
+            begin
+              GuardarLoteNFeEntrada(sCNPJEmitente, iAnoCompra, iNumCompra, 0, EmptyStr);
+
+              sErrorMsg := aMotivoNFe + #13 + 'Favor validar dados e NF-e novamente!';
+
+              if (aStatusNFe in [REJEICAO_NFE_IE_NAO_INFORMADO, REJEICAO_NFE_IE_NAO_CADASTRADO, REJEICAO_NFE_IE_NAO_VINCULADO]) then
+                sErrorMsg :=
+                  'Inscrição Estadual (IE) do fornecedor não cadastrado ou não vinculado ao CNPJ informado. ' + #13 +
+                  '- Deve-se consultar o CNPJ do fornecedor no SINTEGRA; ou' + #13 +
+                  '- Deve-se consultar o CNPJ do fornecedor no portal ''https://dfe-portal.svrs.rs.gov.br/Nfe/Ccc''' + #13 +
+                  'Favor corrija esta informação no Cadastro do Fornecedor.' + #13#13 +
+                  'Após este procedimento, gere novamente a NF-e'
+              else
+              if ((aStatusNFe = REJEICAO_NFE_CFOP_INVALIDO) or (aStatusNFe = REJEICAO_NFE_CFOP_DIFERENTE)) then
+                sErrorMsg :=
+                  'Código Fiscal de Operação não adequado para este tipo de movimento dos produtos. ' +
+                  'Favor corrija-o clicando com o botão direito do mouse no campo CFOP' + #13#13 +
+                  'Após este procedimento, gere novamente a NF-e';
+            end;
+
+          REJEICAO_NFE_NAO_CATALOG:
+            begin
+              GuardarLoteNFeEntrada(sCNPJEmitente, iAnoCompra, iNumCompra, 0, EmptyStr);
+              sErrorMsg := aMotivoNFe + #13 + 'Possível erro na validação do arquivo XML na SEFA. Favor tentar gerar NF-e mais tarde.';
+            end;
+
+        else
+          sErrorMsg := IntToStr(aStatusNFe) + ' - ' + aMotivoNFe + #13#13 +
+            'Favor entrar em contato com suporte e apresentar esta mensagem!';
+        end;
+
+      // Rejeição da SEFAZ, ou nota não recebida (confirmado pela consulta da chave): retira o
+      // lote e a chave gravados antes do envio. Sem resposta, eles ficam e o envio passa a
+      // constar como pendente (verificado pela chave na próxima tentativa).
+      if aEnvioIniciado then
+        if (aStatusNFe <> REJEICAO_NFE_DUPLICIDADE) and ((aStatusNFe >= 200) or (aStatusConsulta = CSTAT_NFE_NAO_CONSTA)) then
+        try
+          GuardarLoteNFeEntrada(sCNPJEmitente, iAnoCompra, iNumCompra, 0, EmptyStr);
+        except
+          // Falha ao limpar: o envio fica como pendente e será verificado pela chave
+        end
+        else
+        if (aStatusNFe = 0) then
+          sErrorMsg := sErrorMsg + #13#13 +
+            'Sem resposta da SEFAZ. O envio ficou registrado como pendente: na próxima tentativa ' +
+            'a NF-e será verificada pela chave antes de ser gerada novamente.';
+
+      ShowError('Erro ao tentar gerar NF-e de Entrada.' +
+        #13 + 'Status: ' + IntToStr(aStatusNFe) +
+        IfThen(Trim(ReciboNFE).IsEmpty, EmptyStr, #13 + 'Recibo: ' + ReciboNFE) +
+        #13#13 + 'GerarNFeEntradaOnLineACBr() --> ' + sErrorMsg);
+
+      FMensagemErro := Trim(sErrorMsg);
+      Result := False;
+    end;
+  end;
 end;
 
 function TDMNFe.GerarNFeEntradaOffLineACBr(const sCNPJEmitente : String; const iCodFornecedor : Integer; const iAnoCompra, iNumCompra : Integer;
@@ -6679,7 +7305,14 @@ begin
 end;
 
 procedure TDMNFe.GuardarLoteNFeVenda(const sCNPJEmitente: String;
-  const Ano, Numero, NumeroLote: Integer; const Recibo : String);
+  const Ano, Numero, NumeroLote: Integer; const Recibo : String; const Chave : String);
+(*
+  IMR - 11/12/2026 :
+    Parâmetro "Chave": gravada em VERIFICADOR_NFE quando o lote é registrado antes do envio.
+    No envio síncrono não há recibo, e a chave é o que permite verificar depois um envio que
+    ficou sem resposta. Com NumeroLote = 0 (lote removido) a chave é limpa, desde que a venda
+    ainda não tenha NF-e.
+*)
 begin
   try
     with DMBusiness, fdQryBusca do
@@ -6689,6 +7322,13 @@ begin
       SQL.Add('    LOTE_NFE_ANO    = ' + IfThen(NumeroLote = 0, 'NULL', qryEmitenteLOTE_ANO_NFE.AsString));
       SQL.Add('  , LOTE_NFE_NUMERO = ' + IfThen(NumeroLote = 0, 'NULL', FormatFloat('#########', NumeroLote)));
       SQL.Add('  , LOTE_NFE_RECIBO = ' + IfThen(Recibo = EmptyStr, 'NULL', QuotedStr(Trim(Recibo))));
+
+      if (NumeroLote = 0) then
+        SQL.Add('  , VERIFICADOR_NFE = iif(coalesce(NFE, 0) = 0, null, VERIFICADOR_NFE)')
+      else
+      if (Trim(Chave) <> EmptyStr) then
+        SQL.Add('  , VERIFICADOR_NFE = ' + QuotedStr(Trim(Chave)));
+
       SQL.Add('Where CODEMP     = ' + QuotedStr(sCNPJEmitente));
       SQL.Add('  and ANO        = ' + FormatFloat('#########', Ano));
       SQL.Add('  and CODCONTROL = ' + FormatFloat('#########', Numero));
@@ -6725,7 +7365,11 @@ begin
 end;
 
 procedure TDMNFe.GuardarLoteNFeEntrada(const sCNPJEmitente: String;
-  const Ano, Numero, NumeroLote: Integer; const Recibo : String);
+  const Ano, Numero, NumeroLote: Integer; const Recibo : String; const Chave : String);
+(*
+  IMR - 11/12/2026 :
+    Parâmetro "Chave": mesmo tratamento de GuardarLoteNFeVenda(), na compra (campo NF).
+*)
 begin
   try
     with DMBusiness, fdQryBusca do
@@ -6735,6 +7379,13 @@ begin
       SQL.Add('    LOTE_NFE_ANO    = ' + IfThen(NumeroLote = 0, 'NULL', qryEmitenteLOTE_ANO_NFE.AsString));
       SQL.Add('  , LOTE_NFE_NUMERO = ' + IfThen(NumeroLote = 0, 'NULL', FormatFloat('#########', NumeroLote)));
       SQL.Add('  , LOTE_NFE_RECIBO = ' + IfThen(Recibo = EmptyStr, 'NULL', QuotedStr(Trim(Recibo))));
+
+      if (NumeroLote = 0) then
+        SQL.Add('  , VERIFICADOR_NFE = iif(coalesce(NF, 0) = 0, null, VERIFICADOR_NFE)')
+      else
+      if (Trim(Chave) <> EmptyStr) then
+        SQL.Add('  , VERIFICADOR_NFE = ' + QuotedStr(Trim(Chave)));
+
       SQL.Add('Where CODEMP     = ' + QuotedStr(sCNPJEmitente));
       SQL.Add('  and ANO        = ' + FormatFloat('#########', Ano));
       SQL.Add('  and CODCONTROL = ' + FormatFloat('#########', Numero));
@@ -6745,6 +7396,155 @@ begin
   except
     On E : Exception do
       raise Exception.Create('GuardarLoteNFeEntrada > ' + E.Message);
+  end;
+end;
+
+function TDMNFe.EnvioNFeIniciado(const pLoteNumero : Int64; const pNumeroNota : Int64) : Boolean;
+(*
+  IMR - 11/12/2026 :
+    Substitui o teste "LOTE_NFE_RECIBO preenchido" das telas. No envio síncrono a SEFAZ
+    não devolve recibo; o lote é gravado antes do envio e a nota após a autorização.
+*)
+begin
+  Result := (pLoteNumero > 0) or (pNumeroNota > 0);
+end;
+
+function TDMNFe.EnvioNFePendente(const pLoteNumero : Int64; const pNumeroNota : Int64) : Boolean;
+(*
+  IMR - 11/12/2026 :
+    Envio iniciado (lote gravado) e nota ainda não registrada: a SEFAZ não respondeu ou o
+    retorno não foi processado. Com recibo, verificar pelo recibo (envio assíncrono); sem
+    recibo, pela chave (VerificarEnvioPendenteNFe).
+*)
+begin
+  Result := (pLoteNumero > 0) and (pNumeroNota = 0);
+end;
+
+function TDMNFe.VerificarEnvioPendenteNFe(const sCNPJEmitente, sChave : String;
+  var iSerieNFe, iNumeroNFe : Integer; var FileNameXML, ProtocoloNFE, MotivoNFE : String) : TResultadoEnvioPendente;
+(*
+  IMR - 11/12/2026 :
+    Verificação, pela chave, de um envio de NF-e que ficou sem resposta da SEFAZ. No envio
+    síncrono não há recibo: a chave gravada na venda/compra antes da transmissão é o que
+    permite saber se a nota foi autorizada, evitando gerar outra nota (outra chave) com o
+    mesmo número.
+    - Autorizada: grava o XML com o protocolo e acerta o contador da numeração. O registro
+      da nota (TBNFE_ENVIADA) fica a cargo da tela, como na emissão normal.
+    - Denegada: idem, para que a tela registre a nota como denegada.
+    - Não recebida (217): a tela pode limpar a pendência e gerar a nota novamente.
+*)
+const
+  CSTAT_NFE_NAO_CONSTA = 217; // Rejeição: NF-e não consta na base de dados da SEFAZ
+var
+  aChave    : String;
+  aArquivos : TArray<String>;
+  aCStat    : Integer;
+  aDenegada : Boolean;
+begin
+  Result       := repIndefinido;
+  aChave       := Trim(sChave);
+  iSerieNFe    := 0;
+  iNumeroNFe   := 0;
+  FileNameXML  := EmptyStr;
+  ProtocoloNFE := EmptyStr;
+  MotivoNFE    := EmptyStr;
+
+  if (Length(aChave) <> 44) then
+  begin
+    MotivoNFE := 'Chave da NF-e não registrada para este envio.';
+    Exit;
+  end;
+
+  try
+    LerConfiguracao(sCNPJEmitente);
+
+    // XML gerado no envio (sem protocolo). Com ele, a consulta devolve a nota autorizada.
+    FileNameXML := GetDiretorioXmlNFe + aChave + '-nfe.xml';
+
+    if (not FileExists(FileNameXML)) and DirectoryExists(ACBrNFe.Configuracoes.Arquivos.PathNFe) then
+    begin
+      aArquivos := TDirectory.GetFiles(ACBrNFe.Configuracoes.Arquivos.PathNFe, aChave + '-nfe.xml', TSearchOption.soAllDirectories);
+      if (Length(aArquivos) > 0) then
+        FileNameXML := aArquivos[0];
+    end;
+
+    ACBrNFe.NotasFiscais.Clear;
+
+    if FileExists(FileNameXML) then
+    begin
+      ACBrNFe.NotasFiscais.LoadFromFile(FileNameXML);
+      ACBrNFe.Consultar;
+    end
+    else
+    begin
+      FileNameXML := EmptyStr;
+      ACBrNFe.WebServices.Consulta.NFeChave := aChave;
+      ACBrNFe.WebServices.Consulta.Executar;
+    end;
+
+    aCStat    := ACBrNFe.WebServices.Consulta.cStat;
+    MotivoNFE := Format('[%d] %s', [aCStat, ACBrNFe.WebServices.Consulta.XMotivo]);
+
+    if (aCStat = CSTAT_NFE_NAO_CONSTA) then
+    begin
+      Result := repNaoRecebida;
+      Exit;
+    end;
+
+    Case aCStat of
+      110, // Uso Denegado
+      REJEICAO_NFE_NOTA_DENEGADA,
+      REJEICAO_NFE_IRREG_FISCO_EMIT,
+      REJEICAO_NFE_IRREG_FISCO_DEST,
+      303: // Uso Denegado: Destinatário não habilitado a operar na UF
+        aDenegada := True;
+    else
+      aDenegada := False;
+    end;
+
+    // Outra situação (serviço paralisado, consumo indevido etc.): manter pendente
+    if not (ACBrNFe.CstatProcessado(aCStat) or aDenegada) then
+      Exit; // repIndefinido
+
+    ProtocoloNFE := Trim(ACBrNFe.WebServices.Consulta.Protocolo);
+
+    // Chave: cUF(2) AAMM(4) CNPJ(14) mod(2) serie(3) nNF(9) tpEmis(1) cNF(8) cDV(1)
+    iSerieNFe  := StrToIntDef(Copy(aChave, 23, 3), 0);
+    iNumeroNFe := StrToIntDef(Copy(aChave, 26, 9), 0);
+
+    // Sem o XML gerado não há como registrar a nota
+    if FileNameXML.IsEmpty or (ACBrNFe.NotasFiscais.Count = 0) then
+    begin
+      MotivoNFE := MotivoNFE + #13 + 'Arquivo XML da NF-e não localizado: ' + aChave + '-nfe.xml';
+      Exit; // repIndefinido
+    end;
+
+    // XML com o protocolo (procNFe)
+    ACBrNFe.NotasFiscais.Items[0].GravarXML(ExtractFileName(FileNameXML), ExtractFilePath(FileNameXML));
+
+    // Contador da numeração (como em UpdateNumeroNFe), apenas para avançar
+    with DMBusiness, fdQryBusca do
+    begin
+      SQL.Clear;
+      SQL.Add('Update TBCONFIGURACAO Set');
+      SQL.Add('    NFE_SERIE  = ' + IntToStr(iSerieNFe));
+      SQL.Add('  , NFE_NUMERO = ' + IntToStr(iNumeroNFe));
+      SQL.Add('Where EMPRESA  = ' + QuotedStr(sCNPJEmitente));
+      SQL.Add('  and coalesce(NFE_NUMERO, 0) < ' + IntToStr(iNumeroNFe));
+      ExecSQL;
+      CommitTransaction;
+    end;
+
+    if aDenegada then
+      Result := repDenegada
+    else
+      Result := repAutorizada;
+  except
+    On E : Exception do
+    begin
+      Result    := repIndefinido;
+      MotivoNFE := E.Message;
+    end;
   end;
 end;
 
@@ -7674,6 +8474,11 @@ begin
 end;
 
 function TDMNFe.EmissaoNFE_Pendente(const pEmpresa : String; const pAlertar : Boolean = TRUE) : Boolean;
+(*
+  IMR - 11/12/2026 :
+    A pendência não exige mais o recibo (o envio síncrono não o devolve): basta o lote
+    gravado sem a nota registrada. O aviso mostra o recibo, quando houver, ou a chave.
+*)
 var
   aRetorno : Boolean;
 begin
@@ -7692,8 +8497,11 @@ begin
           FieldByName('tipo').AsString   + ' : ' +
           FieldByName('ano').AsString    + '/'   +
           FieldByName('numero').AsString + #13   +
-          'Recibo : ' + FieldByName('recibo').AsString + #13#13 +
-          'Uma nova emissão somente será possível com a resolução desta pendência.');
+          IfThen(Trim(FieldByName('recibo').AsString) <> EmptyStr,
+            'Recibo : ' + FieldByName('recibo').AsString,
+            'Chave  : ' + FieldByName('chave').AsString) + #13#13 +
+          'Uma nova emissão somente será possível com a resolução desta pendência.' + #13 +
+          'Abra o movimento indicado e gere a NF-e: o envio anterior será verificado na SEFAZ.');
     end;
   finally
     Result := aRetorno;
@@ -8075,6 +8883,7 @@ begin
   end;
 end;
 
+{*
 function TDMNFe.GerarNFCeOnLineACBr(const sCNPJEmitente: String;
   iCodigoCliente: Integer; const sDataHoraSaida: String; const iAnoVenda,
   iNumVenda: Integer; var iSerieNFCe, iNumeroNFCe: Integer;
@@ -8323,6 +9132,302 @@ begin
   end;
 
 end;
+*}
+
+function TDMNFe.GerarNFCeOnLineACBr(const sCNPJEmitente: String;
+  iCodigoCliente: Integer; const sDataHoraSaida: String; const iAnoVenda,
+  iNumVenda: Integer; var iSerieNFCe, iNumeroNFCe: Integer;
+  var FileNameXML, ChaveNFCe, ProtocoloNFCe, ReciboNFCe: String;
+  var iNumeroLote: Int64; var Denegada: Boolean;
+  var DenegadaMotivo: String; const Imprimir: Boolean): Boolean;
+const
+  CSTAT_USO_DENEGADO        = 110; // Uso Denegado
+  CSTAT_DEST_NAO_HABILITADO = 303; // Uso Denegado: Destinatário não habilitado a operar na UF
+var
+  DtHoraEmiss    : TDateTime;
+  sErrorMsg      : String;
+  aSincrono      ,
+  aEnvioIniciado : Boolean;
+  aStatusNFe     : Integer;
+  aMotivoNFe     : String;
+
+  function NotaDenegada(const pCStat : Integer) : Boolean;
+  begin
+    case pCStat of
+      CSTAT_USO_DENEGADO,
+      REJEICAO_NFE_NOTA_DENEGADA,
+      REJEICAO_NFE_IRREG_FISCO_EMIT,
+      REJEICAO_NFE_IRREG_FISCO_DEST,
+      CSTAT_DEST_NAO_HABILITADO : Result := True;
+    else
+      Result := False;
+    end;
+  end;
+
+  // Lê o resultado da SEFAZ sem acessar listas vazias.
+  // Síncrono  : WebServices.Enviar (cStat/xMotivo já são os do protNFe, quando houver)
+  // Assíncrono: WebServices.Retorno (também usado pelo ACBr quando o síncrono devolve 103)
+  procedure LerRetornoSefaz;
+  begin
+    aStatusNFe := 0;
+    aMotivoNFe := EmptyStr;
+
+    if (ACBrNFe.NotasFiscais.Count > 0) then
+    begin
+      ChaveNFCe     := ACBrNFe.NotasFiscais.Items[0].NumID; // Chave existe desde a geração da nota
+      ProtocoloNFCe := ACBrNFe.NotasFiscais.Items[0].NFe.procNFe.nProt;
+    end;
+
+    if Assigned(ACBrNFe.WebServices.Retorno.NFeRetorno) and
+       (ACBrNFe.WebServices.Retorno.NFeRetorno.ProtDFe.Count > 0) then
+    begin
+      aStatusNFe := ACBrNFe.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].cStat;
+      aMotivoNFe := ACBrNFe.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].xMotivo;
+      ReciboNFCe := Trim(ACBrNFe.WebServices.Retorno.Recibo);
+
+      if Trim(ProtocoloNFCe).IsEmpty then
+        ProtocoloNFCe := ACBrNFe.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].nProt;
+    end
+    else
+    begin
+      aStatusNFe := ACBrNFe.WebServices.Enviar.cStat;
+      aMotivoNFe := ACBrNFe.WebServices.Enviar.xMotivo;
+      ReciboNFCe := Trim(ACBrNFe.WebServices.Enviar.Recibo);
+
+      if Trim(ProtocoloNFCe).IsEmpty then
+        ProtocoloNFCe := ACBrNFe.WebServices.Enviar.Protocolo;
+    end;
+  end;
+
+  // Consulta a chave na SEFAZ. Só altera o status lido se a nota estiver
+  // autorizada ou denegada; caso contrário mantém a rejeição original.
+  procedure ConsultarSituacaoNaSefaz;
+  var
+    aCStatConsulta : Integer;
+  begin
+    if (ACBrNFe.NotasFiscais.Count = 0) then
+      Exit;
+
+    try
+      ACBrNFe.Consultar;
+
+      aCStatConsulta := ACBrNFe.WebServices.Consulta.cStat;
+      if ACBrNFe.CstatProcessado(aCStatConsulta) or NotaDenegada(aCStatConsulta) then
+      begin
+        aStatusNFe := aCStatConsulta;
+        aMotivoNFe := ACBrNFe.WebServices.Consulta.XMotivo;
+
+        if not Trim(ACBrNFe.WebServices.Consulta.Protocolo).IsEmpty then
+          ProtocoloNFCe := ACBrNFe.WebServices.Consulta.Protocolo;
+      end;
+    except
+      // Falha na consulta: mantém o status obtido no envio
+    end;
+  end;
+
+  // NFC-e existente na SEFAZ: numeração e XML precisam ser persistidos
+  procedure RegistrarNota;
+  begin
+    UpdateNumeroNFCe(sCNPJEmitente, qryEmitenteSERIE_NFCE.AsInteger, iNumeroNFCe);
+
+    if (ACBrNFe.NotasFiscais.Count > 0) then
+      ACBrNFe.NotasFiscais.Items[0].GravarXML(ExtractFileName(FileNameXML), ExtractFilePath(FileNameXML));
+
+    RenomearLogXmlEnvioRetornoNF(iNumeroLote, ReciboNFCe, 'nfce');
+  end;
+
+  // Status do serviço de NFC-e (e não de NF-e). Não gera exceção.
+  function ServicoNFCeDisponivel : Boolean;
+  begin
+    if DelphiIsRunning then
+      Exit(True);
+
+    try
+      ACBrNFe.Configuracoes.Geral.ModeloDF := moNFCe; // LerConfiguracao() deixa moNFe
+      Result := ACBrNFe.WebServices.StatusServico.Executar;
+    except
+      On E : Exception do
+      begin
+        FMensagemErro := 'Serviço de NFC-e da SEFAZ indisponível.' + #13#13 + E.Message;
+        Result := False;
+      end;
+    end;
+  end;
+
+begin
+  Result         := False;
+  sErrorMsg      := EmptyStr;
+  aSincrono      := True;
+  aEnvioIniciado := False;
+  aStatusNFe     := 0;
+  aMotivoNFe     := EmptyStr;
+  FileNameXML    := EmptyStr;
+  ChaveNFCe      := EmptyStr;
+  ProtocoloNFCe  := EmptyStr;
+  ReciboNFCe     := EmptyStr;
+  Denegada       := False;
+  DenegadaMotivo := EmptyStr;
+  iNumeroLote    := 0;
+
+  LerConfiguracao(sCNPJEmitente, tipoDANFE_ESCPOS);
+  FMensagemErro := EmptyStr;
+
+  // Fora do try principal: falha aqui não é rejeição de NFC-e
+  if not ServicoNFCeDisponivel then
+  begin
+    if Trim(FMensagemErro).IsEmpty then
+      FMensagemErro := 'Serviço de NFC-e da SEFAZ inoperante.';
+
+    ShowWarning(FMensagemErro);
+    Exit;
+  end;
+
+  try
+    GerarNFCEACBr(sCNPJEmitente, iCodigoCliente, sDataHoraSaida, iAnoVenda, iNumVenda,
+      DtHoraEmiss, iSerieNFCe, iNumeroNFCe, FileNameXML);
+
+    // GerarNFCEACBr() trata as próprias exceções (e já exibiu o erro).
+    // Sem XML gerado não há o que enviar.
+    if Trim(FileNameXML).IsEmpty or (ACBrNFe.NotasFiscais.Count = 0) then
+    begin
+      FMensagemErro := 'NFC-e não gerada.';
+      Exit;
+    end;
+
+    iNumeroLote := StrToInt(Copy(FormatDateTime('yymmddhhmmss', GetDateTimeDB), 5, 8)); // Dia, hora, minuto e segundo
+
+    aEnvioIniciado := True;
+    ACBrNFe.Enviar(iNumeroLote, False, aSincrono); // Impressão somente após registrar a nota
+
+    LerRetornoSefaz;
+
+    if not ACBrNFe.CstatProcessado(aStatusNFe) then
+      raise Exception.CreateFmt('NFC-e não autorizada!' + #13 + '[%d] %s', [aStatusNFe, aMotivoNFe]);
+
+    // Complementar (padroniza o XML de retorno). Falha aqui não invalida a autorização.
+    try
+      ACBrNFe.Consultar;
+    except
+      // Nota já autorizada: segue com o registro
+    end;
+
+    RegistrarNota;
+    Result := True;
+
+    if Imprimir then
+    try
+      ACBrNFe.NotasFiscais.Imprimir;
+    except
+      On E : Exception do
+        ShowWarning('NFC-e autorizada, mas não foi possível imprimir o DANFE.' + #13#13 + E.Message);
+    end;
+
+  except
+    On E : Exception do
+    begin
+      sErrorMsg := E.Message;
+
+      if aEnvioIniciado then
+        LerRetornoSefaz; // Antes do envio, WebServices.Enviar pode conter dados da emissão anterior
+
+      if (not ReciboNFCe.IsEmpty) and ReciboNaoExisteNaVenda(ReciboNFCe) then
+        GuardarLoteNFeVenda(sCNPJEmitente, iAnoVenda, iNumVenda, iNumeroLote, ReciboNFCe);
+
+      // Sem resposta (timeout/conexão) ou duplicidade: a nota pode já existir na SEFAZ
+      if aEnvioIniciado and ((aStatusNFe = 0) or (aStatusNFe = REJEICAO_NFE_DUPLICIDADE)) then
+        ConsultarSituacaoNaSefaz;
+
+      // NFC-e recuperada como autorizada
+      if ACBrNFe.CstatProcessado(aStatusNFe) then
+      begin
+        RegistrarNota;
+        FMensagemErro := EmptyStr;
+        Result := True;
+        Exit;
+      end;
+
+      if NotaDenegada(aStatusNFe) then
+      begin
+        UpdateNumeroNFCe(sCNPJEmitente, qryEmitenteSERIE_NFCE.AsInteger, iNumeroNFCe);
+
+        if GetPermititNFeDenegada(sCNPJEmitente) then
+        begin
+          Denegada       := True;
+          DenegadaMotivo := 'NFC-e denegada por ' + aMotivoNFe;
+
+          if Trim(ProtocoloNFCe).IsEmpty then
+            ConsultarSituacaoNaSefaz;
+
+          if (ACBrNFe.NotasFiscais.Count > 0) then
+            ACBrNFe.NotasFiscais.Items[0].GravarXML(ExtractFileName(FileNameXML), ExtractFilePath(FileNameXML));
+
+          Result := True;
+          Exit;
+        end
+        else
+        begin
+          GuardarLoteNFeVenda(sCNPJEmitente, iAnoVenda, iNumVenda, 0, EmptyStr);
+          sErrorMsg := aMotivoNFe + #13 + 'Favor gerar NFC-e novamente!';
+        end;
+      end
+      else
+        Case aStatusNFe of
+          0: ; // Erro local (schema/assinatura) ou sem resposta da SEFAZ: mantém E.Message
+
+          REJEICAO_NFE_DUPLICIDADE:
+            sErrorMsg := aMotivoNFe;
+
+          REJEICAO_NFE_EMISSOR_NAO_HABIL,
+          REJEICAO_NFE_IE_NAO_INFORMADO ,
+          REJEICAO_NFE_IE_NAO_CADASTRADO,
+          REJEICAO_NFE_IE_NAO_VINCULADO ,
+          REJEICAO_NFE_BC_ICMS_ERR   ,
+          REJEICAO_NFE_TO_ICMS_ERR   ,
+          REJEICAO_NFE_TO_PROD_ERR   ,
+          REJEICAO_NFE_NCM_INEXIST   ,
+          REJEICAO_NFE_CFOP_INVALIDO ,
+          REJEICAO_NFE_CFOP_DIFERENTE:
+            begin
+              GuardarLoteNFeVenda(sCNPJEmitente, iAnoVenda, iNumVenda, 0, EmptyStr);
+
+              sErrorMsg := aMotivoNFe + #13 + 'Favor validar dados e NFC-e novamente!';
+
+              if (aStatusNFe in [REJEICAO_NFE_IE_NAO_INFORMADO, REJEICAO_NFE_IE_NAO_CADASTRADO, REJEICAO_NFE_IE_NAO_VINCULADO]) then
+                sErrorMsg :=
+                  'Inscrição Estadual (IE) do cliente não cadastrado ou não vinculado ao CNPJ informado. ' + #13 +
+                  '- Deve-se consultar o CNPJ do cliente no SINTEGRA; ou' + #13 +
+                  '- Deve-se consultar o CNPJ do cliente no portal ''https://dfe-portal.svrs.rs.gov.br/Nfe/Ccc''' + #13 +
+                  'Favor corrija esta informação no Cadastro do Cliente.' + #13#13 +
+                  'Após este procedimento, gere novamente a NFC-e'
+              else
+              if ((aStatusNFe = REJEICAO_NFE_CFOP_INVALIDO) or (aStatusNFe = REJEICAO_NFE_CFOP_DIFERENTE)) then
+                sErrorMsg :=
+                  'Código Fiscal de Operação não adequado para este tipo de movimento dos produtos. ' +
+                  'Favor corrija-o clicando com o botão direito do mouse no campo CFOP' + #13#13 +
+                  'Após este procedimento, gere novamente a NFC-e';
+            end;
+
+          REJEICAO_NFE_NAO_CATALOG:
+            begin
+              GuardarLoteNFeVenda(sCNPJEmitente, iAnoVenda, iNumVenda, 0, EmptyStr);
+              sErrorMsg := aMotivoNFe + #13 + 'Possível erro na validação do arquivo XML na SEFA. Favor tentar gerar NFC-e mais tarde.';
+            end;
+
+        else
+          sErrorMsg := IntToStr(aStatusNFe) + ' - ' + aMotivoNFe + #13#13 +
+            'Favor entrar em contato com suporte e apresentar esta mensagem!';
+        end;
+
+      ShowError('Erro ao tentar gerar NFC-e.' +
+        #13 + 'Status: ' + IntToStr(aStatusNFe) +
+        IfThen(Trim(ReciboNFCe).IsEmpty, EmptyStr, #13 + 'Recibo: ' + ReciboNFCe) +
+        #13#13 + 'GerarNFCeOnLineACBr() --> ' + sErrorMsg);
+
+      FMensagemErro := Trim(sErrorMsg);
+      Result := False;
+    end;
+  end;
+end;
 
 procedure TDMNFe.GerarNFCeACBr(const sCNPJEmitente: String;
   iCodigoCliente: Integer; const sDataHoraSaida: String; const iAnoVenda,
@@ -8359,7 +9464,7 @@ begin
 
     ACBrNFe.Configuracoes.Geral.RetirarAcentos       := True;
     ACBrNFe.Configuracoes.Geral.ModeloDF             := moNFCe;
-    ACBrNFe.Configuracoes.Geral.VersaoDF             := TpcnVersaoDF(ConfigACBr.cbVersaoDF.ItemIndex);
+    ACBrNFe.Configuracoes.Geral.VersaoDF             := TpcnVersaoDF.ve400; // TpcnVersaoDF(ConfigACBr.cbVersaoDF.ItemIndex);
     //ACBrNFe.Configuracoes.Geral.IncluirQRCodeXMLNFCe := True;
 
     AbrirEmitente( sCNPJEmitente );

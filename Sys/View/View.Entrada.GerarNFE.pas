@@ -284,8 +284,15 @@ var
   aFileXML       : TStringList;
   aDenegada : Boolean;
   aDenegadaMotivo : String;
+  aServicoAtivo   : Boolean;
+  sErroServico    : String;
 begin
 (*
+  IMR - 10/12/2026 :
+    Proteção da verificação do status do serviço (StatusServico) com try/except. Uma falha
+    de comunicação (ex.: timeout 12002) gera exceção no ACBr e exibia a mensagem crua do
+    erro em vez do aviso de "Serviço Inoperante!".
+
   IMR - 04/10/2019 :
     Removida a rotina de verificação do serviço de emissão da NFe da procedure "GerarNFeEntradaOnLineACBr()" para que
     esteja num nível de chamada acima.
@@ -310,14 +317,31 @@ begin
   if not DMNFe.ValidarCnpjDocumento(dtsCompra.DataSet.FieldByName('CODEMP').AsString) then
     Abort;
 
-  if not DMNFe.ACBrNFe.WebServices.StatusServico.Executar then
+  // Falha de comunicação com a SEFAZ (timeout, conexão) gera exceção no ACBr: não retorna False
+  sErroServico := EmptyStr;
+  try
+    aServicoAtivo := DMNFe.ACBrNFe.WebServices.StatusServico.Executar;
+  except
+    On E : Exception do
+    begin
+      aServicoAtivo := False;
+      sErroServico  := Trim(E.Message);
+    end;
+  end;
+
+  if not aServicoAtivo then
   begin
+    if not sErroServico.IsEmpty then
+      sErroServico := #13#13 + 'Detalhe do erro:' + #13 + sErroServico;
+
     TServiceMessage.ShowWarning('Serviço Inoperante!' + #13#13 +
       'Motivos:' + #13 +
       '--------------------------------------' + #13 +
       '1. Certificado A1 ou A3 não instalado'  + #13 +
       '2. Certificado A3 não conectado na UBS' + #13 +
-      '3. Webservice de emissão da NF-e offline.'
+      '3. Webservice de emissão da NF-e offline.' + #13 +
+      '4. Falha de comunicação ou tempo de resposta da SEFAZ esgotado.' +
+      sErroServico
     );
     Abort;
   end;
