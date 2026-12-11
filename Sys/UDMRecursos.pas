@@ -97,14 +97,21 @@ var
   function ExecutarLogin() : Boolean;
   {$ENDIF}
   procedure ExcluirArquivosAlertaSistema;
+  procedure TempoInicializacao(const aEtapa : String; const aFinalizar : Boolean = False);
 
 implementation
 
 {$R *.dfm}
 
 uses
+  System.Diagnostics,
   Service.Message,
   Controller.Factory;
+
+var
+  gTempoInicializacao  : TStopwatch;
+  gTempoUltimaEtapa    : Int64;
+  gTempoInicializacaoEncerrado : Boolean;
 
 procedure WaitAMomentFree;
 begin
@@ -163,6 +170,14 @@ begin
   end
 end;
 
+(*
+  IMR - 11/12/2026 :
+    Removida a pausa fixa "Sleep(500)" após exibir o splash. O "FrmAbertura.Update"
+    no bloco "finally" já garante que a tela seja pintada antes de continuar.
+    Inserido o registro do tempo de criação e de exibição do splash
+    ("TempoInicializacao").
+*)
+{*
 procedure SplashShow(const Aonwer : TComponent);
 begin
   try
@@ -173,6 +188,28 @@ begin
         FrmAbertura.Show;
 
         Sleep(500);
+      end;
+    except
+    end
+  finally
+    try
+      FrmAbertura.Update;
+    except
+    end
+  end
+end;
+*}
+procedure SplashShow(const Aonwer : TComponent);
+begin
+  try
+    try
+      if (FrmAbertura = nil) then
+      begin
+        FrmAbertura := TFrmAbertura.Create(Aonwer);
+        TempoInicializacao('Splash: TFrmAbertura criado');
+
+        FrmAbertura.Show;
+        TempoInicializacao('Splash: Show');
       end;
     except
     end
@@ -196,6 +233,12 @@ begin
   end
 end;
 
+(*
+  IMR - 11/12/2026 :
+    Registro do tempo de criação da tela de login (ver "TempoInicializacao").
+    O registro não é mais encerrado aqui: no SGE ele é encerrado no .dpr, após a
+    criação da tela principal, para medir também o que ocorre depois do login.
+*)
 function ExecutarLogin() : Boolean;
 var
   aRetorno : Boolean;
@@ -203,6 +246,7 @@ begin
   aRetorno := False;
   try
     FrmLogin := TFrmLogin.Create(Application);
+    TempoInicializacao('Tela de login criada');
     aRetorno := (FrmLogin.ShowModal = mrOK);
   finally
     Result := aRetorno;
@@ -210,6 +254,71 @@ begin
 end;
 
 {$ENDIF}
+
+(*
+  IMR - 11/12/2026 :
+    Registro do tempo de cada etapa da inicialização do sistema, até a criação
+    da tela de login, para identificar o que atrasa a abertura.
+    - A primeira chamada inicia a contagem.
+    - Cada chamada grava uma linha com o tempo da etapa (desde a chamada
+      anterior) e o tempo total, em "_log\inicializacao_AAAA-MM.log" na pasta
+      do executável.
+    - "aFinalizar = True" encerra o registro: chamadas posteriores (ex.: troca
+      de usuário) são ignoradas.
+    - Qualquer falha de gravação é ignorada, para nunca impedir a abertura.
+*)
+procedure TempoInicializacao(const aEtapa : String; const aFinalizar : Boolean = False);
+var
+  aTotal   ,
+  aParcial : Int64;
+  aPasta   ,
+  aNomeArquivo ,
+  aLinha   : String;
+  aArquivo : TextFile;
+begin
+  if gTempoInicializacaoEncerrado then
+    Exit;
+
+  try
+    if not gTempoInicializacao.IsRunning then
+    begin
+      gTempoInicializacao := TStopwatch.StartNew;
+      gTempoUltimaEtapa   := 0;
+    end;
+
+    aTotal   := gTempoInicializacao.ElapsedMilliseconds;
+    aParcial := aTotal - gTempoUltimaEtapa;
+    gTempoUltimaEtapa := aTotal;
+
+    aLinha := Format('%s | %s | %-35s | %7d ms | total %7d ms', [
+      FormatDateTime('yyyy-mm-dd hh:nn:ss.zzz', Now),
+      ExtractFileName(ParamStr(0)),
+      aEtapa,
+      aParcial,
+      aTotal]);
+
+    aPasta := ExtractFilePath(ParamStr(0)) + '_log\';
+    ForceDirectories(aPasta);
+    aNomeArquivo := aPasta + 'inicializacao_' + FormatDateTime('yyyy-mm', Date) + '.log';
+
+    AssignFile(aArquivo, aNomeArquivo);
+    if FileExists(aNomeArquivo) then
+      Append(aArquivo)
+    else
+      Rewrite(aArquivo);
+
+    try
+      WriteLn(aArquivo, aLinha);
+    finally
+      CloseFile(aArquivo);
+    end;
+  except
+    // O registro de tempo nunca deve impedir a abertura do sistema
+  end;
+
+  if aFinalizar then
+    gTempoInicializacaoEncerrado := True;
+end;
 
 procedure ExcluirArquivosAlertaSistema;
 var

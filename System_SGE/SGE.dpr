@@ -360,22 +360,47 @@ uses
 {$R *.res}
 
 begin
+  // IMR - 11/12/2026 : Registro do tempo de cada etapa da abertura em "_log\inicializacao_AAAA-MM.log"
+  TempoInicializacao('SGE: início');
+
   FileINI := TIniFile.Create( ExtractFilePath(ParamStr(0)) + 'Conexao.ini' );
+  TempoInicializacao('Conexao.ini');
 
   Application.Initialize;
   Application.Title := 'SGE | Sistema Integrado de Gestão Empresarial/Comercial';
+  TempoInicializacao('Application.Initialize');
+
+  // IMR - 11/12/2026 : Fonte do splash e do login instalada antes de criá-los
+  //   (antes era instalada só no TDMRecursos.DataModuleCreate, depois do splash).
+  InstalarFonteWindows(SYS_BAUHS93, SYS_BAUHS93_DESCRIPTION);
+  TempoInicializacao('Fonte Bauhaus 93');
 
   SplashShow(Application);
+  TempoInicializacao('Splash: Update');
 
-  Application.CreateForm(TDMRecursos, DMRecursos);
+  // IMR - 11/12/2026 : TDMRecursos (image lists) criado só depois do login, logo
+  //   antes da tela principal: nada antes do login usa o data module.
+  //Application.CreateForm(TDMRecursos, DMRecursos);
   Application.CreateForm(TDMBusiness, DMBusiness);
+  TempoInicializacao('TDMBusiness criado');
   Application.CreateForm(TDMNFe, DMNFe);
-  Application.CreateForm(TDataModuleCotacaoCompra, DataModuleCotacaoCompra);
-  Application.CreateForm(TDataModuleSolicitacaoCompra, DataModuleSolicitacaoCompra);
+  TempoInicializacao('TDMNFe criado');
+  // IMR - 11/12/2026 : Removidos do auto-create. As instâncias globais não são usadas:
+  //   SGI.Controller.Impressao.CotacaoCompra e SGI.Controller.Impressao.SolicitacaoCompra
+  //   criam a própria instância do data module.
+  //Application.CreateForm(TDataModuleCotacaoCompra, DataModuleCotacaoCompra);
+  //Application.CreateForm(TDataModuleSolicitacaoCompra, DataModuleSolicitacaoCompra);
   SplashFree;
+  TempoInicializacao('SplashFree');
 
   if ExecutarLogin() then
+  begin
+    TempoInicializacao('Login confirmado (inclui digitação)');
+    Application.CreateForm(TDMRecursos, DMRecursos);
+    TempoInicializacao('TDMRecursos criado');
     Application.CreateForm(TfrmPrinc, frmPrinc);
+    TempoInicializacao('TfrmPrinc criado', True);
+  end;
 
   Application.Run;
 end.

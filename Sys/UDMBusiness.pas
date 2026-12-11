@@ -213,6 +213,7 @@ var
 //  procedure DesbloquearCliente(iCodigoCliente : Integer; const Motivo : String = '');
 //  procedure BloquearCliente(iCodigoCliente : Integer; const Motivo : String = '');
   procedure GerarCompetencias(const pAno : Smallint);
+  procedure GerarCompetenciasPeriodo(const pAnoInicial, pAnoFinal : Smallint);
   procedure CriarGenerator(const aName : String; const aAno : Smallint);
   procedure RegistrarEmpresa;
   procedure RegistrarEstacaoDefault;
@@ -1387,6 +1388,66 @@ begin
       SQL.Add('Execute Procedure SET_COMPETENCIA(' + Copy(IntToStr(pAno), 1, 4) + FormatFloat('00', I) + ', null)');
       ExecSQL;
     end;
+
+    CommitTransaction;
+  end;
+end;
+
+(*
+  IMR - 11/12/2026 :
+    Geração das competências de um intervalo de anos com custo mínimo, usada na
+    abertura do sistema (DataModuleCreate) no lugar de uma chamada a
+    "GerarCompetencias" por ano, que somava 60 "EXECUTE PROCEDURE SET_COMPETENCIA"
+    (uma ida ao servidor cada) e 5 commits.
+    - Uma consulta conta as competências já cadastradas no intervalo e com
+      descrição. Se estiverem todas, nada mais é feito ("SET_COMPETENCIA" só
+      insere a competência que falta ou preenche a descrição nula).
+    - Se faltar alguma, "SET_COMPETENCIA" é executada para todos os meses do
+      intervalo, como antes, mas dentro de um único "EXECUTE BLOCK" (uma ida ao
+      servidor) e com um único commit.
+*)
+procedure GerarCompetenciasPeriodo(const pAnoInicial, pAnoFinal : Smallint);
+var
+  aAno ,
+  aMes ,
+  aQuantidade : Integer;
+  aPrimeira ,
+  aUltima   : String;
+begin
+  if (pAnoFinal < pAnoInicial) then
+    Exit;
+
+  aPrimeira   := FormatFloat('0000', pAnoInicial) + '01';
+  aUltima     := FormatFloat('0000', pAnoFinal)   + '12';
+  aQuantidade := (pAnoFinal - pAnoInicial + 1) * 12;
+
+  with DMBusiness, fdQryBusca do
+  begin
+    Close;
+    SQL.Clear;
+    SQL.Add('Select count(*) as qtde');
+    SQL.Add('from TBCOMPETENCIA c');
+    SQL.Add('where c.cmp_num between ' + QuotedStr(aPrimeira) + ' and ' + QuotedStr(aUltima));
+    SQL.Add('  and c.cmp_desc is not null'); // SET_COMPETENCIA também preenche a descrição vazia
+    Open;
+
+    try
+      if (FieldByName('qtde').AsInteger >= aQuantidade) then
+        Exit;
+    finally
+      Close;
+    end;
+
+    SQL.Clear;
+    SQL.Add('Execute Block as');
+    SQL.Add('begin');
+
+    for aAno := pAnoInicial to pAnoFinal do
+      for aMes := 1 to 12 do
+        SQL.Add('  Execute Procedure SET_COMPETENCIA(' + FormatFloat('0000', aAno) + FormatFloat('00', aMes) + ', null);');
+
+    SQL.Add('end');
+    ExecSQL;
 
     CommitTransaction;
   end;
@@ -4984,9 +5045,14 @@ begin
   end;
 end;
 
+(*
+  IMR - 11/12/2026 :
+    Inserção das chamadas a "TempoInicializacao" (UDMRecursos) para registrar o
+    tempo de cada etapa da criação do data module em
+    "_log\inicializacao_AAAA-MM.log".
+*)
 procedure TDMBusiness.DataModuleCreate(Sender: TObject);
 var
-  I ,
   X : Integer;
   sServidor ,
   sPorta    ,
@@ -5005,6 +5071,7 @@ isql.exe C:\Aplicativo\Banco.fdb -m -b -i C:\Atualizacao\Script.sql -q -u SYSDBA
   IdIPWatch.HistoryFilename := FILE_HISTORY_NET;
   IdIPWatch.HistoryEnabled  := True;
   IdIPWatch.Active          := True;
+  TempoInicializacao('DMBusiness: IdIPWatch');
 
   if gVersaoApp.InternalName.Equals('SGE') then
     gSistema.Codigo := SISTEMA_GESTAO_COM
@@ -5050,6 +5117,7 @@ isql.exe C:\Aplicativo\Banco.fdb -m -b -i C:\Atualizacao\Script.sql -q -u SYSDBA
       if EstacaoServidora( ReadString('Conexao', 'Servidor', 'localhost') ) then
         ControlFBSvr(True);
     end;
+    TempoInicializacao('DMBusiness: Conexao.ini / servidor FB');
 
     // Conexão FireDAC
     with fdConexao do
@@ -5067,9 +5135,13 @@ isql.exe C:\Aplicativo\Banco.fdb -m -b -i C:\Atualizacao\Script.sql -q -u SYSDBA
 
       Connected := True;
     end;
+    TempoInicializacao('DMBusiness: conexão com a base');
 
     UpgradeDataBase;
+    TempoInicializacao('DMBusiness: UpgradeDataBase');
+
     MontarPermissao;
+    TempoInicializacao('DMBusiness: MontarPermissao');
 
     gLicencaSistema.Carregar(EmptyStr);
     if gLicencaSistema.Model.IsEmpty then
@@ -5087,6 +5159,7 @@ isql.exe C:\Aplicativo\Banco.fdb -m -b -i C:\Atualizacao\Script.sql -q -u SYSDBA
         KillTask(aProcesso);
       end;
     end;
+    TempoInicializacao('DMBusiness: licença');
 
     {$IFNDEF PRINTER_CUPOM}
     try
@@ -5101,12 +5174,20 @@ isql.exe C:\Aplicativo\Banco.fdb -m -b -i C:\Atualizacao\Script.sql -q -u SYSDBA
       end;
     except
     end;
+    TempoInicializacao('DMBusiness: registro do Windows');
 
+    // IMR - 11/12/2026 : Competências de 2 anos antes a 2 anos depois do atual geradas
+    //   por "GerarCompetenciasPeriodo" (uma consulta; um EXECUTE BLOCK só se faltar alguma).
+    {*
     for I := -2 to 2 do
     begin
       X := StrToInt(FormatDateTime('YYYY', Date)) + I;
       GerarCompetencias( X );
     end;
+    *}
+    X := StrToInt(FormatDateTime('YYYY', Date));
+    GerarCompetenciasPeriodo(X - 2, X + 2);
+    TempoInicializacao('DMBusiness: GerarCompetencias');
     {$ENDIF}
 
     if ( fdConexao.Connected ) then
@@ -5114,6 +5195,7 @@ isql.exe C:\Aplicativo\Banco.fdb -m -b -i C:\Atualizacao\Script.sql -q -u SYSDBA
       fdQryUsers.Open;
       fdQryEmpresa.Open;
     end;
+    TempoInicializacao('DMBusiness: fdQryUsers / fdQryEmpresa');
 
     {$IFDEF PRINTER_CUPOM}
     gUsuarioLogado := TFactoryController.getInstance().getUsuarioController();
@@ -5123,6 +5205,7 @@ isql.exe C:\Aplicativo\Banco.fdb -m -b -i C:\Atualizacao\Script.sql -q -u SYSDBA
     gModelConexaoFactory := TModelConexaoFactory.New(TTipoConexaoFactory.conexaoFiredacFireBird);
     gModelConexao        := gModelConexaoFactory.Conexao.Configurar( FileINI );
     SplashMessage('Conectando-se à base de dados...');
+    TempoInicializacao('DMBusiness: gModelConexao / splash');
     {$ENDIF}
   except
     On E : Exception do

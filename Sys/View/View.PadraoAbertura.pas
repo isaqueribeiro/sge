@@ -48,6 +48,7 @@ type
     FVersao : IVersao;
     FPersonaliza : IPersonalizaEmpresa;
     FLicenca : ILicenca;
+    FLblMensagem : TLabel;
     procedure DesenharFormasGeometricas;
     procedure DefinirLabels;
   public
@@ -425,10 +426,39 @@ begin
   lblCopyright.Caption := FPersonaliza.LegalCopyright;
 end;
 
+(*
+  IMR - 11/12/2026 :
+    A mensagem informada passa a ser exibida num label criado em tempo de execução,
+    logo acima da linha de versão (antes era ignorada). "LoadInformation" continua
+    sendo chamado porque o splash é criado antes da carga da licença e é ele que
+    atualiza o "Licenciado para ..." (custo baixo com a versão em memória no
+    TVersaoController).
+*)
+{*
 procedure TFrmPadraoAbertura.SetMensagem(aInfo: String);
 begin
   ;
   LoadInformation;
+end;
+*}
+procedure TFrmPadraoAbertura.SetMensagem(aInfo: String);
+begin
+  LoadInformation;
+
+  if not Assigned(FLblMensagem) then
+  begin
+    FLblMensagem := TLabel.Create(Self);
+    FLblMensagem.Font.Assign(lblVersion.Font);
+    FLblMensagem.Transparent := True;
+    FLblMensagem.AlignWithMargins := True;
+    FLblMensagem.Margins.SetBounds(lblVersion.Margins.Left, 0, lblVersion.Margins.Right, 4);
+    FLblMensagem.Top    := 0; // Entre os controles "alBottom", o de menor Top fica mais acima: acima de "lblVersion"
+    FLblMensagem.Parent := Self;
+    FLblMensagem.Align  := alBottom;
+  end;
+
+  FLblMensagem.Caption := aInfo;
+  FLblMensagem.Update; // Pintar já: a inicialização não processa mensagens do Windows
 end;
 
 end.

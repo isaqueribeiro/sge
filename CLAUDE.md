@@ -9,6 +9,7 @@ Antes de começar, verifique `doc/_contexto/`. Cada subpasta guarda o contexto d
 | Pasta | Assunto | Situação |
 |---|---|---|
 | `doc/_contexto/2026-12_NFe_TratamentoRetornoSefaz/` | Tratamento do retorno da SEFAZ na emissão de NF-e (saída/entrada) e NFC-e, em `Sys/UDMNFe.pas` | Implementado e compilado; aguardando testes no cliente. Ver `TESTES.md` e `PENDENCIAS.md` |
+| `doc/_contexto/2026-12_TelaLogin/` | Visual da tela de login e tempo de inicialização do SGE (`View.PadraoAbertura`, `View.PadraoLogin`, `SGE.dpr`, criação dos data modules) | Itens 0–2, 4, 5, 7, S0 e S1 (medição do tempo, splash, competências, licença em memória, versão em memória, `TDMRecursos` depois do login) compilados e commitados em 11/12/2026. Demais aguardam decisão; itens em `UDMNFe.*` aguardam o commit da correção de NF-e. Ver `PENDENCIAS.md` |
 
 Ao abrir um novo assunto, crie `doc/_contexto/AAAA-MM_Assunto/` com `README.md` (contexto, diagnóstico e alterações), `TESTES.md` e `PENDENCIAS.md`, e acrescente uma linha na tabela acima. O restante de `doc/` está no `.gitignore`; apenas `doc/_contexto/` é versionado.
 

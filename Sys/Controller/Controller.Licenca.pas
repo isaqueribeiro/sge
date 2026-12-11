@@ -86,6 +86,34 @@ uses
   SGE.Controller.Interfaces,
   SGE.Controller.Factory;
 
+(*
+  IMR - 11/12/2026 :
+    Normaliza uma linha descriptografada da licença antes de ser lida em memória
+    por "TMemIniFile", reproduzindo o que a API do Windows (GetPrivateProfileString,
+    usada pelo "TIniFile" e o arquivo "_temp.ini") fazia: remove espaços nas pontas
+    da linha, do nome e do valor, e as aspas que envolvem o valor.
+*)
+function NormalizarLinhaLicenca(const aLinha : String) : String;
+var
+  aPosicao : Integer;
+  aNome  ,
+  aValor : String;
+begin
+  Result   := aLinha.Trim;
+  aPosicao := Pos('=', Result);
+
+  if (aPosicao > 1) and (not Result.StartsWith('[')) and (not Result.StartsWith(';')) then
+  begin
+    aNome  := Copy(Result, 1, aPosicao - 1).Trim;
+    aValor := Copy(Result, aPosicao + 1, MaxInt).Trim;
+
+    if (Length(aValor) >= 2) and CharInSet(aValor[1], ['"', '''']) and (aValor[Length(aValor)] = aValor[1]) then
+      aValor := Copy(aValor, 2, Length(aValor) - 2);
+
+    Result := aNome + '=' + aValor;
+  end;
+end;
+
 { TLicencaController }
 
 function TLicencaController.GetCNPJArquivo(aFileName: TFileName): String;
@@ -259,6 +287,14 @@ begin
   Self.CarregarDados();
 end;
 
+(*
+  IMR - 11/12/2026 :
+    Os dados descriptografados da licença passam a ser lidos em memória
+    ("TMemIniFile"), sem gravar, reler e apagar o arquivo "_temp.ini" na pasta do
+    executável. Evita expor a licença em texto puro no disco e falhar quando a
+    pasta do executável não permite gravação.
+*)
+{*
 procedure TLicencaController.CarregarDados;
 var
   aIni : TIniFile;
@@ -328,6 +364,77 @@ begin
     aIni.DisposeOf;
 
     DeleteFile(ExtractFilePath(ParamStr(0)) + '_temp.ini');
+  end;
+end;
+*}
+procedure TLicencaController.CarregarDados;
+var
+  aIni : TMemIniFile;
+  aDao : IModelDAOCustom;
+  aData ,
+  aUUID : String;
+begin
+  aIni := TMemIniFile.Create(EmptyStr); // Somente em memória: nunca chamar UpdateFile
+  try
+    // Recuperar arquivo criptografado da base de dados
+    FFile.BeginUpdate;
+    FFile.Clear;
+    FFile.Add('[Licenca]');
+
+    aDao := TModelDAOLicencaSystem.New;
+    aDao.Open;
+
+    while (not aDao.DataSet.Eof) do
+    begin
+      // Descriptografar dado
+      aData := TServiceEncript.Decript(aDao.DataSet.FieldByName('linha_controle').AsString, SYS_PASSWD_KEY);
+
+      if (Pos('Competencia=', aData) > 0) then
+        FLinhaCompetencia := aDao.DataSet.FieldByName('linha_controle').AsString;
+
+      if (Pos('DataBloqueio=', aData) > 0) then
+        FLinhaBloqueio := aDao.DataSet.FieldByName('linha_controle').AsString;
+
+      if (aData.Trim.ToUpper <> FFile.Strings[0].Trim.ToUpper) then
+        FFile.Add(NormalizarLinhaLicenca(aData));
+
+      aDao.DataSet.Next;
+    end;
+
+    FFile.EndUpdate;
+    aIni.SetStrings(FFile);
+
+    // Recuperar dados
+    aUUID := aIni.ReadString('Licenca', 'edUUID', TGUID.Empty.ToString);
+
+    FModel
+      .doc( aIni.ReadString('Licenca', 'doc',  '') )
+      .UUID( StringToGUID(aUUID) )
+      .Empresa( aIni.ReadString('Licenca', 'edEmpresa',  '') )
+      .NomeFantasia( aIni.ReadString('Licenca', 'edFantasia',  '') )
+      .CNPJ( aIni.ReadString('Licenca', 'edCGC',      '') )
+      .Email( aIni.ReadString('Licenca', 'edEmail', '') )
+      .Endereco( aIni.ReadString('Licenca', 'edEndereco', '') )
+      .Numero( aIni.ReadString('Licenca', 'edNumero', 'S/N') )
+      .Bairro( aIni.ReadString('Licenca', 'edBairro',   '') )
+      .Cidade( aIni.ReadString('Licenca', 'edCidade',   '') )
+      .UF( aIni.ReadString('Licenca', 'edUF',       '') )
+      .CEP( aIni.ReadString('Licenca', 'edCEP',      '') )
+      .Competencia( StrToIntDef(aIni.ReadString('Licenca', 'edCompetencia', FormatDateTime('yyyymm', Date + 30)), 0) )
+      .DataBloqueio( aIni.ReadDateTime('Licenca', 'edDataBloqueio', Date + 45) )
+      .UsarSGE( aIni.ReadBool('Licenca', 'chkSGE', False) )
+      .UsarSGI( aIni.ReadBool('Licenca', 'chkSGI', False) )
+      .UsarSGF( aIni.ReadBool('Licenca', 'chkSGF', False) )
+      .UsarSGO( aIni.ReadBool('Licenca', 'chkSGO', False) );
+
+    // Buscar dados atualizados da licença no FireBase RealTime através do "FModel.doc"
+    if (not FModel.Email.IsEmpty) and (not FModel.doc.IsEmpty) then
+      Autenticar;
+  finally
+    if Assigned(aDao) then
+      aDao.Close;
+
+    aIni.DisposeOf;
   end;
 end;
 
@@ -406,6 +513,12 @@ begin
   Result := FModel.Empresa;
 end;
 
+(*
+  IMR - 11/12/2026 :
+    Arquivo de licença descriptografado e lido em memória ("TMemIniFile"), sem o
+    arquivo temporário "_temp.ini" na pasta do executável.
+*)
+{*
 function TLicencaController.LicencaValida(aFileName: TFileName): Boolean;
 var
   aFile : TSTringList;
@@ -432,6 +545,38 @@ begin
       aFile.DisposeOf;
 
       DeleteFile(ExtractFilePath(ParamStr(0)) + '_temp.ini');
+    end;
+
+    Result := (FCnpjArquivo = Self.CNPJ);
+  end
+  else
+    Result := True;
+end;
+*}
+function TLicencaController.LicencaValida(aFileName: TFileName): Boolean;
+var
+  aFile : TSTringList;
+  aIni  : TMemIniFile;
+  I : Integer;
+begin
+  if FileExists(aFileName) then
+  begin
+    aFile := TSTringList.Create;
+    aIni  := TMemIniFile.Create(EmptyStr); // Somente em memória: nunca chamar UpdateFile
+    FCnpjArquivo := EmptyStr;
+    try
+      aFile.Clear;
+      aFile.LoadFromFile(aFileName);
+
+      for I := 0 to aFile.Count - 1 do
+        aFile.Strings[I] := NormalizarLinhaLicenca( TServiceEncript.Decript(aFile.Strings[I], SYS_PASSWD_KEY) );
+
+      aIni.SetStrings(aFile);
+
+      FCnpjArquivo := Trim(aIni.ReadString('Licenca', 'edCGC', EmptyStr));
+    finally
+      aIni.DisposeOf;
+      aFile.DisposeOf;
     end;
 
     Result := (FCnpjArquivo = Self.CNPJ);

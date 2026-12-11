@@ -14,7 +14,11 @@ Type
       class var _instance : IVersao;
     private
       FInfoVersao : TStringList;
+      FBufferVersao    : TBytes;
+      FIdiomaVersao    : String;
+      FVersaoCarregada : Boolean;
 
+      procedure CarregarInformacaoVersao;
       procedure SetCompanyName(const Value : String);
 
       function GetCompanyName : String;
@@ -109,6 +113,60 @@ begin
   Result := getPropertyValue(TPropertyValue.ivPRODUCT_VERSION);
 end;
 
+(*
+  IMR - 11/12/2026 :
+    Carrega uma única vez o bloco de informações de versão do executável
+    (GetFileVersionInfo) e o idioma/código de página, mantendo-os em memória para
+    as consultas de "getPropertyValue". Antes o bloco era lido do executável a
+    cada propriedade consultada.
+*)
+procedure TVersaoController.CarregarInformacaoVersao;
+type
+  PLandCodepage = ^TLandCodepage;
+  TLandCodepage = record
+    wLanguage,
+    wCodePage: word;
+  end;
+var
+  aHandle  ,
+  aTamanho ,
+  aTamanhoIdioma : Cardinal;
+  aIdioma  : Pointer;
+begin
+  if FVersaoCarregada then
+    Exit;
+
+  aTamanho := GetFileVersionInfoSize(PChar(ParamStr(0)), aHandle);
+
+  if (aTamanho = 0) then
+  begin
+    // Executável sem informações de versão: todas as propriedades retornam vazio
+    SetLength(FBufferVersao, 0);
+    FVersaoCarregada := True;
+    Exit;
+  end;
+
+  SetLength(FBufferVersao, aTamanho);
+  GetFileVersionInfo(PChar(ParamStr(0)), 0, aTamanho, @FBufferVersao[0]);
+
+  if not VerQueryValue(@FBufferVersao[0], '\VarFileInfo\Translation\', aIdioma, aTamanhoIdioma) then
+  begin
+    SetLength(FBufferVersao, 0);
+    RaiseLastOSError;
+  end;
+
+  FIdiomaVersao    := Format('%.4x%.4x', [PLandCodepage(aIdioma)^.wLanguage, PLandCodepage(aIdioma)^.wCodePage]);
+  FVersaoCarregada := True;
+end;
+
+(*
+  IMR - 11/12/2026 :
+    Consulta feita sobre o bloco de versão mantido em memória
+    ("CarregarInformacaoVersao"). Corrigida também a atribuição
+    "valorLido := PChar(Trim(valorLido))", que apontava para uma string
+    temporária já liberada.
+*)
+{*
 function TVersaoController.getPropertyValue(aPropertyValue : TPropertyValue): String;
 type
   PLandCodepage = ^TLandCodepage;
@@ -160,6 +218,22 @@ begin
     end;
 
   end;
+end;
+*}
+function TVersaoController.getPropertyValue(aPropertyValue : TPropertyValue): String;
+var
+  aValor : PChar;
+  aTamanhoValor : Cardinal;
+begin
+  Result := EmptyStr;
+
+  CarregarInformacaoVersao;
+
+  if (Length(FBufferVersao) = 0) then
+    Exit;
+
+  if VerQueryValue(@FBufferVersao[0], PChar('StringFileInfo\' + FIdiomaVersao + '\' + PROPERTY_VALUE_STR[aPropertyValue]), Pointer(aValor), aTamanhoValor) then
+    Result := Trim(String(aValor));
 end;
 
 function TVersaoController.GetVersion: String;
