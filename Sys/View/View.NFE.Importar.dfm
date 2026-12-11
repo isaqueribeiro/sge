@@ -3,15 +3,15 @@ inherited ViewNFEImportar: TViewNFEImportar
   BorderStyle = bsDialog
   BorderWidth = 4
   Caption = 'Importar NF-e'
-  ClientHeight = 624
-  ClientWidth = 912
-  ExplicitWidth = 936
-  ExplicitHeight = 671
+  ClientHeight = 623
+  ClientWidth = 908
+  ExplicitWidth = 932
+  ExplicitHeight = 670
   TextHeight = 13
   object Bevel1: TBevel
     Left = 0
     Top = 73
-    Width = 912
+    Width = 908
     Height = 4
     Align = alTop
     Shape = bsSpacer
@@ -21,7 +21,7 @@ inherited ViewNFEImportar: TViewNFEImportar
   object Bevel2: TBevel
     Left = 0
     Top = 153
-    Width = 912
+    Width = 908
     Height = 4
     Align = alTop
     Shape = bsSpacer
@@ -30,7 +30,7 @@ inherited ViewNFEImportar: TViewNFEImportar
   end
   object lblInforme: TLabel
     Left = 0
-    Top = 596
+    Top = 595
     Width = 216
     Height = 18
     Anchors = [akLeft, akBottom]
@@ -46,8 +46,8 @@ inherited ViewNFEImportar: TViewNFEImportar
   end
   object Bevel3: TBevel
     Left = 0
-    Top = 585
-    Width = 912
+    Top = 584
+    Width = 908
     Height = 4
     Align = alTop
     Shape = bsSpacer
@@ -57,7 +57,7 @@ inherited ViewNFEImportar: TViewNFEImportar
   object GrpBxEmpresa: TGroupBox
     Left = 0
     Top = 0
-    Width = 912
+    Width = 908
     Height = 73
     Align = alTop
     Caption = 'Dados do Destinat'#225'rio da NF-e'
@@ -70,7 +70,7 @@ inherited ViewNFEImportar: TViewNFEImportar
     TabOrder = 0
     ExplicitWidth = 920
     DesignSize = (
-      912
+      908
       73)
     object lblCNPJEmpresa: TLabel
       Left = 16
@@ -121,7 +121,7 @@ inherited ViewNFEImportar: TViewNFEImportar
     object dbRazaoSocialEmpresa: TDBEdit
       Left = 184
       Top = 40
-      Width = 704
+      Width = 700
       Height = 21
       TabStop = False
       Anchors = [akLeft, akTop, akRight]
@@ -142,7 +142,7 @@ inherited ViewNFEImportar: TViewNFEImportar
   object GrpBxManifesto: TGroupBox
     Left = 0
     Top = 77
-    Width = 912
+    Width = 908
     Height = 76
     Align = alTop
     Caption = 'Dados para Manifesto da NF-e'
@@ -155,7 +155,7 @@ inherited ViewNFEImportar: TViewNFEImportar
     TabOrder = 1
     ExplicitWidth = 920
     DesignSize = (
-      912
+      908
       76)
     object lblChaveNFe: TLabel
       Left = 16
@@ -174,7 +174,7 @@ inherited ViewNFEImportar: TViewNFEImportar
     object edChaveNFe: TEdit
       Left = 16
       Top = 40
-      Width = 773
+      Width = 769
       Height = 21
       Hint = 'Pressione F5 para recuperar a Chave da '#225'rea de transfer'#234'ncia.'
       Anchors = [akLeft, akTop, akRight]
@@ -192,7 +192,7 @@ inherited ViewNFEImportar: TViewNFEImportar
       ExplicitWidth = 789
     end
     object btnManifesto: TcxButton
-      Left = 795
+      Left = 791
       Top = 40
       Width = 93
       Height = 21
@@ -206,8 +206,8 @@ inherited ViewNFEImportar: TViewNFEImportar
     end
   end
   object btnConfirmar: TcxButton
-    Left = 616
-    Top = 591
+    Left = 612
+    Top = 590
     Width = 92
     Height = 33
     Anchors = [akRight, akBottom]
@@ -220,8 +220,8 @@ inherited ViewNFEImportar: TViewNFEImportar
     ExplicitTop = 593
   end
   object btFechar: TcxButton
-    Left = 812
-    Top = 591
+    Left = 808
+    Top = 590
     Width = 92
     Height = 33
     Anchors = [akRight, akBottom]
@@ -237,8 +237,8 @@ inherited ViewNFEImportar: TViewNFEImportar
   object GrpBxDadosNFe: TGroupBox
     Left = 0
     Top = 157
-    Width = 912
-    Height = 428
+    Width = 908
+    Height = 427
     Align = alTop
     Anchors = [akLeft, akTop, akRight, akBottom]
     Caption = 'Dados NF-e'
@@ -252,8 +252,8 @@ inherited ViewNFEImportar: TViewNFEImportar
     ExplicitWidth = 920
     ExplicitHeight = 430
     DesignSize = (
-      912
-      428)
+      908
+      427)
     object lblArquivoXML: TLabel
       Left = 16
       Top = 24
@@ -283,10 +283,11 @@ inherited ViewNFEImportar: TViewNFEImportar
       Properties.OnButtonClick = edArquivoXMLPropertiesButtonClick
       Properties.OnChange = edArquivoXMLPropertiesChange
       TabOrder = 0
-      Width = 872
+      ExplicitWidth = 872
+      Width = 868
     end
     object btnCarregarXML: TcxButton
-      Left = 795
+      Left = 791
       Top = 40
       Width = 93
       Height = 21
@@ -302,8 +303,8 @@ inherited ViewNFEImportar: TViewNFEImportar
     object pgcNFe: TPageControl
       Left = 16
       Top = 67
-      Width = 872
-      Height = 348
+      Width = 868
+      Height = 347
       ActivePage = tbsNFe
       Anchors = [akLeft, akTop, akRight, akBottom]
       TabOrder = 2
@@ -312,8 +313,8 @@ inherited ViewNFEImportar: TViewNFEImportar
       object tbsNFe: TTabSheet
         Caption = 'NFe'
         DesignSize = (
-          864
-          320)
+          860
+          319)
         object lblId: TLabel
           Left = 16
           Top = 16
@@ -323,7 +324,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           FocusControl = dbId
         end
         object lblChave: TLabel
-          Left = 509
+          Left = 505
           Top = 16
           Width = 35
           Height = 13
@@ -333,7 +334,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 431
         end
         object lblcUF: TLabel
-          Left = 731
+          Left = 727
           Top = 16
           Width = 17
           Height = 13
@@ -343,7 +344,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 567
         end
         object lblcNF: TLabel
-          Left = 763
+          Left = 759
           Top = 16
           Width = 67
           Height = 13
@@ -361,7 +362,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           FocusControl = dbNatOp
         end
         object lblMod_: TLabel
-          Left = 509
+          Left = 505
           Top = 56
           Width = 28
           Height = 13
@@ -371,7 +372,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 431
         end
         object lblSerie: TLabel
-          Left = 543
+          Left = 539
           Top = 56
           Width = 28
           Height = 13
@@ -381,7 +382,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 465
         end
         object lblNNF: TLabel
-          Left = 577
+          Left = 573
           Top = 56
           Width = 67
           Height = 13
@@ -391,7 +392,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 499
         end
         object lblDEmi: TLabel
-          Left = 731
+          Left = 727
           Top = 56
           Width = 83
           Height = 13
@@ -411,7 +412,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbId: TDBEdit
           Left = 16
           Top = 32
-          Width = 487
+          Width = 483
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -428,7 +429,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitWidth = 503
         end
         object dbChave: TDBEdit
-          Left = 509
+          Left = 505
           Top = 32
           Width = 216
           Height = 21
@@ -447,7 +448,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 525
         end
         object dbcUF: TDBEdit
-          Left = 731
+          Left = 727
           Top = 32
           Width = 26
           Height = 21
@@ -466,7 +467,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 747
         end
         object dbcNF: TDBEdit
-          Left = 763
+          Left = 759
           Top = 32
           Width = 82
           Height = 21
@@ -487,7 +488,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbNatOp: TDBEdit
           Left = 16
           Top = 72
-          Width = 487
+          Width = 483
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -504,7 +505,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitWidth = 503
         end
         object dbMod_: TDBEdit
-          Left = 509
+          Left = 505
           Top = 72
           Width = 28
           Height = 21
@@ -523,7 +524,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 525
         end
         object dbSerie: TDBEdit
-          Left = 543
+          Left = 539
           Top = 72
           Width = 28
           Height = 21
@@ -542,7 +543,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 559
         end
         object dbNNF: TDBEdit
-          Left = 577
+          Left = 573
           Top = 72
           Width = 148
           Height = 21
@@ -561,7 +562,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 593
         end
         object dbDEmi: TDBEdit
-          Left = 731
+          Left = 727
           Top = 72
           Width = 114
           Height = 21
@@ -582,7 +583,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbMensagemFiscal: TDBMemo
           Left = 16
           Top = 118
-          Width = 829
+          Width = 825
           Height = 107
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -603,8 +604,8 @@ inherited ViewNFEImportar: TViewNFEImportar
         Caption = 'Emitente'
         ImageIndex = 1
         DesignSize = (
-          864
-          320)
+          860
+          319)
         object lblCNPJ: TLabel
           Left = 119
           Top = 16
@@ -638,7 +639,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           FocusControl = dbXFant
         end
         object lblIE: TLabel
-          Left = 450
+          Left = 446
           Top = 56
           Width = 91
           Height = 13
@@ -654,7 +655,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 286
         end
         object lblIM: TLabel
-          Left = 571
+          Left = 567
           Top = 56
           Width = 93
           Height = 13
@@ -670,7 +671,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 407
         end
         object lblCRT: TLabel
-          Left = 692
+          Left = 688
           Top = 56
           Width = 24
           Height = 13
@@ -694,7 +695,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           FocusControl = dbXLgr
         end
         object lblNro: TLabel
-          Left = 571
+          Left = 567
           Top = 96
           Width = 21
           Height = 13
@@ -710,7 +711,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 407
         end
         object lblXCpl: TLabel
-          Left = 643
+          Left = 639
           Top = 96
           Width = 69
           Height = 13
@@ -734,7 +735,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           FocusControl = dbXBairro
         end
         object lblCMun: TLabel
-          Left = 571
+          Left = 567
           Top = 136
           Width = 47
           Height = 13
@@ -750,7 +751,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 407
         end
         object lblUF: TLabel
-          Left = 812
+          Left = 808
           Top = 136
           Width = 17
           Height = 13
@@ -766,7 +767,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 648
         end
         object lblCEP: TLabel
-          Left = 450
+          Left = 446
           Top = 136
           Width = 23
           Height = 13
@@ -809,7 +810,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbXNome: TDBEdit
           Left = 286
           Top = 32
-          Width = 559
+          Width = 555
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -828,7 +829,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbXFant: TDBEdit
           Left = 16
           Top = 72
-          Width = 428
+          Width = 424
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -845,7 +846,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitWidth = 444
         end
         object dbIE: TDBEdit
-          Left = 450
+          Left = 446
           Top = 72
           Width = 115
           Height = 21
@@ -864,7 +865,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 466
         end
         object dbIM: TDBEdit
-          Left = 571
+          Left = 567
           Top = 72
           Width = 115
           Height = 21
@@ -883,7 +884,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 587
         end
         object dbCRT: TDBEdit
-          Left = 692
+          Left = 688
           Top = 72
           Width = 41
           Height = 21
@@ -902,7 +903,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 708
         end
         object dbDESCR_CST: TDBEdit
-          Left = 739
+          Left = 735
           Top = 72
           Width = 106
           Height = 21
@@ -923,7 +924,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbXLgr: TDBEdit
           Left = 16
           Top = 112
-          Width = 549
+          Width = 545
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -940,7 +941,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitWidth = 565
         end
         object dbNro: TDBEdit
-          Left = 571
+          Left = 567
           Top = 112
           Width = 66
           Height = 21
@@ -959,7 +960,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 587
         end
         object dbXCpl: TDBEdit
-          Left = 643
+          Left = 639
           Top = 112
           Width = 202
           Height = 21
@@ -980,7 +981,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbXBairro: TDBEdit
           Left = 16
           Top = 152
-          Width = 428
+          Width = 424
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -997,7 +998,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitWidth = 444
         end
         object dbCMun: TDBEdit
-          Left = 571
+          Left = 567
           Top = 152
           Width = 66
           Height = 21
@@ -1016,7 +1017,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 587
         end
         object dbXMun: TDBEdit
-          Left = 643
+          Left = 639
           Top = 152
           Width = 163
           Height = 21
@@ -1035,7 +1036,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 659
         end
         object dbUF: TDBEdit
-          Left = 812
+          Left = 808
           Top = 152
           Width = 33
           Height = 21
@@ -1054,7 +1055,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 828
         end
         object dbCEP: TDBEdit
-          Left = 450
+          Left = 446
           Top = 152
           Width = 115
           Height = 21
@@ -1075,7 +1076,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbFone: TDBEdit
           Left = 16
           Top = 192
-          Width = 428
+          Width = 424
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1162,8 +1163,8 @@ inherited ViewNFEImportar: TViewNFEImportar
         Caption = 'Destinat'#225'rio'
         ImageIndex = 8
         DesignSize = (
-          864
-          320)
+          860
+          319)
         object lblCNPJCPF_Dest: TLabel
           Left = 16
           Top = 16
@@ -1189,7 +1190,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           FocusControl = dbXFant_Dest
         end
         object lblIE_Dest: TLabel
-          Left = 450
+          Left = 446
           Top = 56
           Width = 91
           Height = 13
@@ -1224,7 +1225,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbXNome_Dest: TDBEdit
           Left = 183
           Top = 32
-          Width = 662
+          Width = 658
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1243,7 +1244,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbXFant_Dest: TDBEdit
           Left = 16
           Top = 72
-          Width = 428
+          Width = 424
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1260,7 +1261,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitWidth = 444
         end
         object dbIE_Dest: TDBEdit
-          Left = 450
+          Left = 446
           Top = 72
           Width = 115
           Height = 21
@@ -1423,8 +1424,8 @@ inherited ViewNFEImportar: TViewNFEImportar
         Caption = 'Totais'
         ImageIndex = 4
         DesignSize = (
-          864
-          320)
+          860
+          319)
         object lblVBC: TLabel
           Left = 16
           Top = 16
@@ -1560,7 +1561,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbVBC: TDBEdit
           Left = 16
           Top = 32
-          Width = 125
+          Width = 121
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1579,7 +1580,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbVICMS: TDBEdit
           Left = 163
           Top = 32
-          Width = 125
+          Width = 121
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1598,7 +1599,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbVBCST: TDBEdit
           Left = 310
           Top = 32
-          Width = 125
+          Width = 121
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1617,7 +1618,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbVST: TDBEdit
           Left = 457
           Top = 32
-          Width = 125
+          Width = 121
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1636,7 +1637,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbVProd: TDBEdit
           Left = 604
           Top = 32
-          Width = 125
+          Width = 121
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1655,7 +1656,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbVFrete: TDBEdit
           Left = 16
           Top = 72
-          Width = 125
+          Width = 121
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1674,7 +1675,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbVSeg: TDBEdit
           Left = 163
           Top = 72
-          Width = 125
+          Width = 121
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1693,7 +1694,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbVDesc: TDBEdit
           Left = 310
           Top = 72
-          Width = 125
+          Width = 121
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1712,7 +1713,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbVII: TDBEdit
           Left = 457
           Top = 72
-          Width = 125
+          Width = 121
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1731,7 +1732,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbVIPI: TDBEdit
           Left = 604
           Top = 72
-          Width = 125
+          Width = 121
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1750,7 +1751,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbVPIS: TDBEdit
           Left = 16
           Top = 112
-          Width = 125
+          Width = 121
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1769,7 +1770,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbVCOFINS: TDBEdit
           Left = 163
           Top = 112
-          Width = 125
+          Width = 121
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1788,7 +1789,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbVOutro: TDBEdit
           Left = 310
           Top = 112
-          Width = 125
+          Width = 121
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1807,7 +1808,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbVTotTrib: TDBEdit
           Left = 457
           Top = 112
-          Width = 125
+          Width = 121
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1826,7 +1827,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbVNF: TDBEdit
           Left = 604
           Top = 112
-          Width = 125
+          Width = 121
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -1847,8 +1848,8 @@ inherited ViewNFEImportar: TViewNFEImportar
         Caption = 'Transporte'
         ImageIndex = 5
         DesignSize = (
-          864
-          320)
+          860
+          319)
         object Label1: TLabel
           Left = 16
           Top = 16
@@ -1874,7 +1875,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           FocusControl = dbXNome_Transp
         end
         object lblIE_Transp: TLabel
-          Left = 0
+          Left = -4
           Top = 56
           Width = 91
           Height = 13
@@ -1898,7 +1899,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           FocusControl = dbXEnder_Transp
         end
         object lblXMun_Transp: TLabel
-          Left = 571
+          Left = 567
           Top = 56
           Width = 47
           Height = 13
@@ -1914,7 +1915,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 587
         end
         object lblUF_Transp: TLabel
-          Left = 812
+          Left = 808
           Top = 56
           Width = 17
           Height = 13
@@ -2014,7 +2015,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbXNome_Transp: TDBEdit
           Left = 286
           Top = 32
-          Width = 559
+          Width = 555
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -2031,7 +2032,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitWidth = 575
         end
         object dbIE_Transp: TDBEdit
-          Left = 0
+          Left = -4
           Top = 72
           Width = 115
           Height = 21
@@ -2052,7 +2053,7 @@ inherited ViewNFEImportar: TViewNFEImportar
         object dbXEnder_Transp: TDBEdit
           Left = 137
           Top = 72
-          Width = 428
+          Width = 424
           Height = 21
           TabStop = False
           Anchors = [akLeft, akTop, akRight]
@@ -2069,7 +2070,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitWidth = 444
         end
         object dbXMun_Transp: TDBEdit
-          Left = 571
+          Left = 567
           Top = 72
           Width = 235
           Height = 21
@@ -2088,7 +2089,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           ExplicitLeft = 587
         end
         object dbUF_Transp: TDBEdit
-          Left = 812
+          Left = 808
           Top = 72
           Width = 33
           Height = 21
@@ -2119,7 +2120,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           BevelOuter = bvNone
           TabOrder = 0
           DesignSize = (
-            864
+            860
             73)
           object lblPagamento_Fat: TLabel
             Left = 16
@@ -2164,7 +2165,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           object dbPagamento_Fat: TDBEdit
             Left = 16
             Top = 32
-            Width = 182
+            Width = 162
             Height = 21
             TabStop = False
             Anchors = [akLeft, akTop, akRight]
@@ -2183,7 +2184,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           object dbnfat_Fat: TDBEdit
             Left = 244
             Top = 32
-            Width = 66
+            Width = 46
             Height = 21
             TabStop = False
             Anchors = [akLeft, akTop, akRight]
@@ -2202,7 +2203,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           object dbvOrig_Fat: TDBEdit
             Left = 356
             Top = 32
-            Width = 66
+            Width = 46
             Height = 21
             TabStop = False
             Anchors = [akLeft, akTop, akRight]
@@ -2221,7 +2222,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           object dbvDesc_Fat: TDBEdit
             Left = 468
             Top = 32
-            Width = 66
+            Width = 46
             Height = 21
             TabStop = False
             Anchors = [akLeft, akTop, akRight]
@@ -2240,7 +2241,7 @@ inherited ViewNFEImportar: TViewNFEImportar
           object dbvLiq_Fat: TDBEdit
             Left = 580
             Top = 32
-            Width = 66
+            Width = 46
             Height = 21
             TabStop = False
             Anchors = [akLeft, akTop, akRight]
@@ -2260,8 +2261,8 @@ inherited ViewNFEImportar: TViewNFEImportar
         object GrdDuplicatas: TcxGrid
           Left = 0
           Top = 73
-          Width = 864
-          Height = 247
+          Width = 860
+          Height = 246
           Align = alClient
           TabOrder = 1
           OnEnter = GrdProdutosEnter
@@ -2365,8 +2366,8 @@ inherited ViewNFEImportar: TViewNFEImportar
     end
   end
   object btnImprimir: TcxButton
-    Left = 714
-    Top = 591
+    Left = 710
+    Top = 590
     Width = 92
     Height = 33
     Hint = 'Visualizar/Imprimir DANFE'

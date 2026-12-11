@@ -1,30 +1,30 @@
 inherited ViewContrato: TViewContrato
   ActiveControl = dbCodigo
   Caption = 'Gest'#227'o de Contratos'
-  ClientHeight = 526
-  ClientWidth = 805
+  ClientHeight = 525
+  ClientWidth = 801
   ExplicitWidth = 817
   ExplicitHeight = 564
   TextHeight = 13
   inherited Bevel1: TBevel
-    Top = 522
-    Width = 805
+    Top = 521
+    Width = 801
     ExplicitTop = 487
     ExplicitWidth = 805
   end
   inherited Bevel3: TBevel
-    Top = 483
-    Width = 805
+    Top = 482
+    Width = 801
     ExplicitTop = 448
     ExplicitWidth = 805
   end
   inherited pgcGuias: TPageControl
-    Width = 805
-    Height = 483
+    Width = 801
+    Height = 482
     ActivePage = tbsCadastro
     OnChange = pgcGuiasChange
-    ExplicitWidth = 801
-    ExplicitHeight = 482
+    ExplicitWidth = 805
+    ExplicitHeight = 483
     inherited tbsTabela: TTabSheet
       ExplicitWidth = 797
       ExplicitHeight = 454
@@ -110,7 +110,6 @@ inherited ViewContrato: TViewContrato
             Left = 291
             Top = 25
             Width = 80
-            Height = 21
             Margins.Left = 10
             Margins.Top = 10
             Margins.Bottom = 14
@@ -126,7 +125,7 @@ inherited ViewContrato: TViewContrato
             Left = 12
             Top = 24
             Width = 49
-            Height = 23
+            Height = 13
             Margins.Left = 10
             Margins.Top = 9
             Margins.Bottom = 13
@@ -134,7 +133,6 @@ inherited ViewContrato: TViewContrato
             Caption = 'Emiss'#227'o:'
             FocusControl = e1Data
             Layout = tlCenter
-            ExplicitHeight = 13
           end
           inherited edtFiltrar: TEdit
             Left = 377
@@ -1586,8 +1584,8 @@ inherited ViewContrato: TViewContrato
     end
   end
   inherited tlbBotoes: TPanel
-    Top = 487
-    Width = 805
+    Top = 486
+    Width = 801
     ExplicitTop = 486
     ExplicitWidth = 801
     inherited bvlTool3: TBevel

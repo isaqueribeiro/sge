@@ -3,33 +3,33 @@ inherited ViewCotacaoCompra: TViewCotacaoCompra
   Top = 210
   ActiveControl = dbCodigo
   Caption = 'Controle de Cota'#231#245'es de Compra/Servi'#231'o'
-  ClientHeight = 684
-  ClientWidth = 1112
-  ExplicitWidth = 1128
-  ExplicitHeight = 723
+  ClientHeight = 683
+  ClientWidth = 1108
+  ExplicitWidth = 1124
+  ExplicitHeight = 722
   TextHeight = 13
   inherited Bevel1: TBevel
-    Top = 680
-    Width = 1112
+    Top = 679
+    Width = 1108
     ExplicitTop = 682
     ExplicitWidth = 1116
   end
   inherited Bevel3: TBevel
-    Top = 641
-    Width = 1112
+    Top = 640
+    Width = 1108
     ExplicitTop = 643
     ExplicitWidth = 1116
   end
   inherited pgcGuias: TPageControl
-    Width = 1112
-    Height = 641
+    Width = 1108
+    Height = 640
     ActivePage = tbsCadastro
     OnChange = pgcGuiasChange
-    ExplicitWidth = 1120
-    ExplicitHeight = 642
+    ExplicitWidth = 1112
+    ExplicitHeight = 641
     inherited tbsTabela: TTabSheet
-      ExplicitWidth = 1108
-      ExplicitHeight = 613
+      ExplicitWidth = 1104
+      ExplicitHeight = 612
       inherited Bevel4: TBevel
         Top = 539
         Width = 1108
@@ -446,25 +446,26 @@ inherited ViewCotacaoCompra: TViewCotacaoCompra
       end
     end
     inherited tbsCadastro: TTabSheet
-      ExplicitWidth = 1108
-      ExplicitHeight = 613
+      ExplicitWidth = 1104
+      ExplicitHeight = 612
       inherited Bevel8: TBevel
         Top = 309
-        Width = 1108
+        Width = 1104
         ExplicitTop = 309
         ExplicitWidth = 1108
       end
       object Bevel6: TBevel [1]
         Left = 0
-        Top = 443
-        Width = 1108
+        Top = 442
+        Width = 1104
         Height = 4
         Align = alBottom
         Shape = bsSpacer
         ExplicitTop = 444
+        ExplicitWidth = 1108
       end
       inherited GrpBxDadosNominais: TGroupBox
-        Width = 1108
+        Width = 1104
         Height = 193
         ExplicitWidth = 1104
         ExplicitHeight = 193
@@ -968,14 +969,12 @@ inherited ViewCotacaoCompra: TViewCotacaoCompra
       end
       object pgcMaisDados: TPageControl
         Left = 0
-        Top = 447
-        Width = 1108
+        Top = 446
+        Width = 1104
         Height = 166
         ActivePage = tbsFornecedor
         Align = alBottom
         TabOrder = 3
-        ExplicitTop = 446
-        ExplicitWidth = 1104
         object tbsDadoConsolidado: TTabSheet
           Caption = 'Dados Consolidados'
           ImageIndex = 1
@@ -1501,7 +1500,7 @@ inherited ViewCotacaoCompra: TViewCotacaoCompra
           object dbgFornecedor: TDBGrid
             Left = 78
             Top = 0
-            Width = 1018
+            Width = 1014
             Height = 138
             TabStop = False
             Align = alClient
@@ -1611,11 +1610,12 @@ inherited ViewCotacaoCompra: TViewCotacaoCompra
       object GrpBxDadosProduto: TGroupBox
         Left = 0
         Top = 193
-        Width = 1104
+        Width = 1100
         Height = 116
         Align = alTop
         Caption = 'Dados do produto/servi'#231'o'
         TabOrder = 1
+        ExplicitWidth = 1104
         object lblProduto: TLabel
           Left = 88
           Top = 24
@@ -2280,8 +2280,8 @@ inherited ViewCotacaoCompra: TViewCotacaoCompra
       object dbgProdutos: TDBGrid
         Left = 0
         Top = 313
-        Width = 1104
-        Height = 129
+        Width = 1100
+        Height = 128
         TabStop = False
         Align = alClient
         DataSource = DtSrcTabelaItens
@@ -2355,8 +2355,8 @@ inherited ViewCotacaoCompra: TViewCotacaoCompra
     end
   end
   inherited tlbBotoes: TPanel
-    Top = 645
-    Width = 1112
+    Top = 644
+    Width = 1108
     ExplicitTop = 645
     ExplicitWidth = 1112
     inherited bvlTool3: TBevel

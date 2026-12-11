@@ -3,30 +3,30 @@ inherited ViewProduto: TViewProduto
   Top = 220
   ActiveControl = dbCodigo
   Caption = 'Cadastro de Produtos/Servi'#231'os'
-  ClientHeight = 614
-  ClientWidth = 961
+  ClientHeight = 613
+  ClientWidth = 957
   ExplicitWidth = 973
   ExplicitHeight = 652
   TextHeight = 13
   inherited Bevel1: TBevel
-    Top = 610
-    Width = 961
+    Top = 609
+    Width = 957
     ExplicitTop = 606
     ExplicitWidth = 961
   end
   inherited Bevel3: TBevel
-    Top = 571
-    Width = 961
+    Top = 570
+    Width = 957
     ExplicitTop = 567
     ExplicitWidth = 961
   end
   inherited pgcGuias: TPageControl
-    Width = 961
-    Height = 571
+    Width = 957
+    Height = 570
     ActivePage = tbsCadastro
     OnChange = pgcGuiasChange
-    ExplicitWidth = 957
-    ExplicitHeight = 570
+    ExplicitWidth = 961
+    ExplicitHeight = 571
     inherited tbsTabela: TTabSheet
       ExplicitWidth = 953
       ExplicitHeight = 542
@@ -162,7 +162,7 @@ inherited ViewProduto: TViewProduto
       inherited pnlFiltros: TPanel
         Top = 472
         Width = 953
-        ExplicitTop = 470
+        ExplicitTop = 472
         ExplicitWidth = 953
         object lblProdutoPromocao: TLabel [0]
           Left = 2
@@ -252,7 +252,7 @@ inherited ViewProduto: TViewProduto
           Left = 379
           Width = 570
           Caption = 'Pesquisar    '
-          ExplicitLeft = 375
+          ExplicitLeft = 379
           ExplicitWidth = 570
           inherited lbltFiltrar: TLabel
             Width = 48
@@ -313,8 +313,8 @@ inherited ViewProduto: TViewProduto
       end
     end
     inherited tbsCadastro: TTabSheet
-      ExplicitWidth = 953
-      ExplicitHeight = 542
+      ExplicitWidth = 949
+      ExplicitHeight = 541
       inherited Bevel8: TBevel
         Top = 153
         Width = 953
@@ -2861,13 +2861,12 @@ inherited ViewProduto: TViewProduto
             object lblEspecificacao: TLabel
               Left = 2
               Top = 2
-              Width = 941
+              Width = 105
               Height = 13
               Align = alTop
               Caption = 'Especifica'#231#227'o textual:'
               FocusControl = dbEspecificacao
               Transparent = True
-              ExplicitWidth = 105
             end
             object Bevel9: TBevel
               Left = 2
@@ -2893,8 +2892,8 @@ inherited ViewProduto: TViewProduto
           Caption = 'Hist'#243'ricos'
           ImageIndex = 1
           DesignSize = (
-            945
-            277)
+            941
+            276)
           object lblSituacaoVeiculo: TLabel
             Left = 16
             Top = 8
@@ -2929,8 +2928,8 @@ inherited ViewProduto: TViewProduto
           object dbHistoricoSituacaoVeiculo: TDBMemo
             Left = 16
             Top = 64
-            Width = 913
-            Height = 198
+            Width = 909
+            Height = 197
             TabStop = False
             Anchors = [akLeft, akTop, akRight, akBottom]
             DataField = 'SITUACAO_HISTORICO_VEICULO'
@@ -2944,18 +2943,19 @@ inherited ViewProduto: TViewProduto
             ReadOnly = True
             ScrollBars = ssBoth
             TabOrder = 1
+            ExplicitWidth = 913
+            ExplicitHeight = 198
           end
         end
       end
       object GrpBxDadosEstoque: TGroupBox
         Left = 0
         Top = 157
-        Width = 953
+        Width = 949
         Height = 76
         Align = alTop
         Caption = 'Dados estoque'
         TabOrder = 1
-        ExplicitWidth = 949
         object lblEstoqueQtde: TLabel
           Left = 336
           Top = 24
@@ -3271,8 +3271,8 @@ inherited ViewProduto: TViewProduto
     end
   end
   inherited tlbBotoes: TPanel
-    Top = 575
-    Width = 961
+    Top = 574
+    Width = 957
     ExplicitTop = 574
     ExplicitWidth = 957
     inherited bvlTool3: TBevel

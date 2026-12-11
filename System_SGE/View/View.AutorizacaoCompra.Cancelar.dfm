@@ -4,15 +4,15 @@ inherited ViewAutorizacaoCompraCancelar: TViewAutorizacaoCompraCancelar
   BorderIcons = [biSystemMenu]
   BorderWidth = 4
   Caption = 'Cancelar Autoriza'#231#227'o de Compra/Servi'#231'o'
-  ClientHeight = 410
-  ClientWidth = 589
+  ClientHeight = 409
+  ClientWidth = 585
   ExplicitWidth = 609
   ExplicitHeight = 456
   TextHeight = 13
   object Bevel1: TBevel
     Left = 0
     Top = 121
-    Width = 589
+    Width = 585
     Height = 4
     Align = alTop
     Shape = bsSpacer
@@ -20,8 +20,8 @@ inherited ViewAutorizacaoCompraCancelar: TViewAutorizacaoCompraCancelar
   end
   object Bevel2: TBevel
     Left = 0
-    Top = 373
-    Width = 589
+    Top = 372
+    Width = 585
     Height = 4
     Align = alBottom
     Shape = bsSpacer
@@ -32,7 +32,7 @@ inherited ViewAutorizacaoCompraCancelar: TViewAutorizacaoCompraCancelar
   object GrpBxControle: TGroupBox
     Left = 0
     Top = 0
-    Width = 589
+    Width = 585
     Height = 121
     Align = alTop
     Caption = 'Controle da Autoriza'#231#227'o'
@@ -43,7 +43,6 @@ inherited ViewAutorizacaoCompraCancelar: TViewAutorizacaoCompraCancelar
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 0
-    ExplicitWidth = 585
     object lblCodigo: TLabel
       Left = 16
       Top = 24
@@ -176,8 +175,8 @@ inherited ViewAutorizacaoCompraCancelar: TViewAutorizacaoCompraCancelar
   object GrpBxTexto: TGroupBox
     Left = 0
     Top = 125
-    Width = 589
-    Height = 248
+    Width = 585
+    Height = 247
     Align = alClient
     Caption = 'Dados do Cancelamento'
     Font.Charset = ANSI_CHARSET
@@ -187,11 +186,9 @@ inherited ViewAutorizacaoCompraCancelar: TViewAutorizacaoCompraCancelar
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 1
-    ExplicitWidth = 585
-    ExplicitHeight = 247
     DesignSize = (
-      589
-      248)
+      585
+      247)
     object lblCancelUsuario: TLabel
       Left = 16
       Top = 24
@@ -237,8 +234,8 @@ inherited ViewAutorizacaoCompraCancelar: TViewAutorizacaoCompraCancelar
     object dbMotivo: TMemo
       Left = 16
       Top = 83
-      Width = 556
-      Height = 151
+      Width = 552
+      Height = 150
       Anchors = [akLeft, akTop, akRight, akBottom]
       Color = clWhite
       Font.Charset = ANSI_CHARSET
@@ -250,8 +247,6 @@ inherited ViewAutorizacaoCompraCancelar: TViewAutorizacaoCompraCancelar
       ParentFont = False
       ScrollBars = ssVertical
       TabOrder = 2
-      ExplicitWidth = 552
-      ExplicitHeight = 150
     end
     object dbCancelUsuario: TEdit
       Left = 16
@@ -290,14 +285,12 @@ inherited ViewAutorizacaoCompraCancelar: TViewAutorizacaoCompraCancelar
   end
   object pnlBotoes: TPanel
     Left = 0
-    Top = 377
-    Width = 589
+    Top = 376
+    Width = 585
     Height = 33
     Align = alBottom
     BevelOuter = bvNone
     TabOrder = 2
-    ExplicitTop = 376
-    ExplicitWidth = 585
     object lblInforme: TLabel
       AlignWithMargins = True
       Left = 3

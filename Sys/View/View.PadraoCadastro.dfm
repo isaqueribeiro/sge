@@ -4,8 +4,8 @@ object ViewPadraoCadastro: TViewPadraoCadastro
   ActiveControl = dbgDados
   BorderIcons = [biSystemMenu, biMinimize]
   Caption = 'Tabela Padr'#227'o de Cadastro'
-  ClientHeight = 400
-  ClientWidth = 731
+  ClientHeight = 399
+  ClientWidth = 727
   Color = clBtnFace
   Font.Charset = ANSI_CHARSET
   Font.Color = clWindowText
@@ -23,8 +23,8 @@ object ViewPadraoCadastro: TViewPadraoCadastro
   TextHeight = 13
   object Bevel1: TBevel
     Left = 0
-    Top = 396
-    Width = 731
+    Top = 395
+    Width = 727
     Height = 4
     Align = alBottom
     Shape = bsSpacer
@@ -33,8 +33,8 @@ object ViewPadraoCadastro: TViewPadraoCadastro
   end
   object Bevel3: TBevel
     Left = 0
-    Top = 357
-    Width = 731
+    Top = 356
+    Width = 727
     Height = 4
     Align = alBottom
     Shape = bsSpacer
@@ -44,22 +44,22 @@ object ViewPadraoCadastro: TViewPadraoCadastro
   object pgcGuias: TPageControl
     Left = 0
     Top = 0
-    Width = 731
-    Height = 357
+    Width = 727
+    Height = 356
     Cursor = crHandPoint
     ActivePage = tbsTabela
     Align = alClient
     Images = ImgList
     TabOrder = 0
-    ExplicitWidth = 727
-    ExplicitHeight = 356
+    ExplicitWidth = 723
+    ExplicitHeight = 355
     object tbsTabela: TTabSheet
       Caption = '&Lista'
       ImageIndex = 37
       object Bevel4: TBevel
         Left = 0
-        Top = 254
-        Width = 723
+        Top = 253
+        Width = 719
         Height = 4
         Align = alBottom
         Shape = bsSpacer
@@ -69,8 +69,8 @@ object ViewPadraoCadastro: TViewPadraoCadastro
       object dbgDados: TDBGrid
         Left = 0
         Top = 0
-        Width = 723
-        Height = 254
+        Width = 719
+        Height = 253
         Align = alClient
         DataSource = DtSrcTabela
         Font.Charset = ANSI_CHARSET
@@ -94,17 +94,17 @@ object ViewPadraoCadastro: TViewPadraoCadastro
       end
       object pnlFiltros: TPanel
         Left = 0
-        Top = 258
-        Width = 723
+        Top = 257
+        Width = 719
         Height = 70
         Align = alBottom
         BevelOuter = bvNone
         BorderWidth = 4
         TabOrder = 1
-        ExplicitTop = 257
-        ExplicitWidth = 719
+        ExplicitTop = 256
+        ExplicitWidth = 715
         object grpBxFiltro: TGroupBox
-          Left = 452
+          Left = 448
           Top = 4
           Width = 267
           Height = 62
@@ -117,7 +117,7 @@ object ViewPadraoCadastro: TViewPadraoCadastro
           Font.Style = [fsBold]
           ParentFont = False
           TabOrder = 0
-          ExplicitLeft = 448
+          ExplicitLeft = 444
           object lbltFiltrar: TLabel
             Left = 17
             Top = 27
@@ -255,15 +255,15 @@ object ViewPadraoCadastro: TViewPadraoCadastro
   end
   object tlbBotoes: TPanel
     Left = 0
-    Top = 361
-    Width = 731
+    Top = 360
+    Width = 727
     Height = 35
     Align = alBottom
     BevelOuter = bvNone
     ParentColor = True
     TabOrder = 1
-    ExplicitTop = 360
-    ExplicitWidth = 727
+    ExplicitTop = 359
+    ExplicitWidth = 723
     object Bevel2: TBevel
       Left = 0
       Top = 0
@@ -289,7 +289,7 @@ object ViewPadraoCadastro: TViewPadraoCadastro
       Shape = bsSpacer
     end
     object bvlTool3: TBevel
-      Left = 648
+      Left = 644
       Top = 0
       Width = 4
       Height = 35
@@ -298,7 +298,7 @@ object ViewPadraoCadastro: TViewPadraoCadastro
       ExplicitLeft = 652
     end
     object bvlTool4: TBevel
-      Left = 727
+      Left = 723
       Top = 0
       Width = 4
       Height = 35
@@ -408,7 +408,7 @@ object ViewPadraoCadastro: TViewPadraoCadastro
       OnClick = btbtnListaClick
     end
     object btbtnFechar: TcxButton
-      Left = 652
+      Left = 648
       Top = 0
       Width = 75
       Height = 35
@@ -422,11 +422,11 @@ object ViewPadraoCadastro: TViewPadraoCadastro
       ShowHint = True
       TabOrder = 7
       OnClick = btbtnFecharClick
-      ExplicitLeft = 648
+      ExplicitLeft = 644
     end
     object btbtnSelecionar: TcxButton
       Tag = 5
-      Left = 528
+      Left = 524
       Top = 0
       Width = 120
       Height = 35
@@ -441,7 +441,7 @@ object ViewPadraoCadastro: TViewPadraoCadastro
       TabOrder = 6
       Visible = False
       OnClick = btbtnSelecionarClick
-      ExplicitLeft = 524
+      ExplicitLeft = 520
     end
   end
   object DtSrcTabela: TDataSource

@@ -2,22 +2,23 @@ object frmPrinc: TfrmPrinc
   Left = 429
   Top = 206
   Caption = 'SGE | Sistema Integrado de Gest'#227'o Empresarial/Comercial'
-  ClientHeight = 640
-  ClientWidth = 1044
+  ClientHeight = 639
+  ClientWidth = 1040
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
   Font.Name = 'MS Sans Serif'
   Font.Style = []
+  Scaled = False
   OnActivate = FormActivate
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
   TextHeight = 13
   object SptDockReqAlmox: TSplitter
-    Left = 1040
+    Left = 1036
     Top = 155
-    Height = 485
+    Height = 484
     Align = alRight
     Color = clBtnFace
     ParentColor = False
@@ -28,20 +29,20 @@ object frmPrinc: TfrmPrinc
   object pnlMain: TPanel
     Left = 0
     Top = 155
-    Width = 1040
-    Height = 485
+    Width = 1036
+    Height = 484
     Align = alClient
     BevelOuter = bvLowered
     Color = clBlack
     TabOrder = 0
     DesignSize = (
-      1040
-      485)
+      1036
+      484)
     object imgFundo: TImage
       Left = 1
       Top = 1
-      Width = 1038
-      Height = 459
+      Width = 1034
+      Height = 458
       Align = alClient
       AutoSize = True
       Transparent = True
@@ -53,7 +54,7 @@ object frmPrinc: TfrmPrinc
     end
     object imgEmpresa: TImage
       Left = 8
-      Top = 349
+      Top = 348
       Width = 110
       Height = 110
       Anchors = [akLeft, akBottom]
@@ -4327,7 +4328,7 @@ object frmPrinc: TfrmPrinc
     end
     object ProductName: TLabel
       Left = 128
-      Top = 359
+      Top = 358
       Width = 138
       Height = 23
       Anchors = [akLeft, akBottom]
@@ -4345,7 +4346,7 @@ object frmPrinc: TfrmPrinc
     end
     object Copyright: TLabel
       Left = 128
-      Top = 396
+      Top = 395
       Width = 279
       Height = 26
       Anchors = [akLeft, akBottom]
@@ -4365,7 +4366,7 @@ object frmPrinc: TfrmPrinc
     end
     object FileDescription: TLabel
       Left = 128
-      Top = 381
+      Top = 380
       Width = 297
       Height = 13
       Anchors = [akLeft, akBottom]
@@ -4383,7 +4384,7 @@ object frmPrinc: TfrmPrinc
     end
     object Version: TLabel
       Left = 129
-      Top = 427
+      Top = 426
       Width = 72
       Height = 13
       Anchors = [akLeft, akBottom]
@@ -4400,7 +4401,7 @@ object frmPrinc: TfrmPrinc
       ExplicitTop = 457
     end
     object lblAberta: TLabel
-      Left = 773
+      Left = 769
       Top = 6
       Width = 261
       Height = 13
@@ -4420,8 +4421,8 @@ object frmPrinc: TfrmPrinc
     end
     object stbMain: TdxStatusBar
       Left = 1
-      Top = 460
-      Width = 1038
+      Top = 459
+      Width = 1034
       Height = 24
       Images = DMRecursos.ImgPrincipal16x16
       Panels = <
@@ -4448,8 +4449,8 @@ object frmPrinc: TfrmPrinc
       Font.Height = -11
       Font.Name = 'Tahoma'
       Font.Style = [fsBold]
-      ExplicitTop = 459
-      ExplicitWidth = 1034
+      ExplicitTop = 458
+      ExplicitWidth = 1030
     end
     object RbnBackstageView: TdxRibbonBackstageView
       Left = 23
@@ -4654,21 +4655,21 @@ object frmPrinc: TfrmPrinc
     end
   end
   object PnlDockReqAlmox: TPanel
-    Left = 1043
+    Left = 1039
     Top = 155
     Width = 1
-    Height = 485
+    Height = 484
     Align = alRight
     BevelOuter = bvNone
     DockSite = True
     TabOrder = 1
-    ExplicitLeft = 1039
-    ExplicitHeight = 484
+    ExplicitLeft = 1035
+    ExplicitHeight = 483
   end
   object Ribbon: TdxRibbon
     Left = 0
     Top = 0
-    Width = 1044
+    Width = 1040
     Height = 155
     ApplicationButton.Menu = RbnBackstageView
     BarManager = BrManager
@@ -4681,7 +4682,7 @@ object frmPrinc: TfrmPrinc
     TabOrder = 2
     TabStop = False
     OnApplicationMenuClick = RibbonApplicationMenuClick
-    ExplicitWidth = 1040
+    ExplicitWidth = 1036
     object RbnTabPrincipal: TdxRibbonTab
       Active = True
       Caption = 'Principal'

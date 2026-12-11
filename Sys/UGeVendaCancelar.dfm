@@ -5,37 +5,38 @@ inherited frmGeVendaCancelar: TfrmGeVendaCancelar
   BorderIcons = [biSystemMenu]
   BorderWidth = 4
   Caption = 'Cancelar Venda'
-  ClientHeight = 427
-  ClientWidth = 593
-  OldCreateOrder = True
-  ExplicitWidth = 617
-  ExplicitHeight = 474
+  ClientHeight = 426
+  ClientWidth = 589
+  ExplicitWidth = 613
+  ExplicitHeight = 473
   DesignSize = (
-    593
-    427)
-  PixelsPerInch = 96
+    589
+    426)
   TextHeight = 13
   object Bevel1: TBevel
     Left = 0
     Top = 121
-    Width = 593
+    Width = 589
     Height = 4
     Align = alTop
     Shape = bsSpacer
+    ExplicitWidth = 593
   end
   object Bevel2: TBevel
     Left = 0
-    Top = 389
-    Width = 593
+    Top = 388
+    Width = 589
     Height = 4
     Align = alTop
     Shape = bsSpacer
+    ExplicitTop = 389
+    ExplicitWidth = 593
   end
   object lblInforme: TLabel
-    Left = 0
+    Left = -1
     Top = 400
     Width = 216
-    Height = 18
+    Height = 17
     Anchors = [akTop, akBottom]
     Caption = 'Andamento do processo . . . . '
     Font.Charset = ANSI_CHARSET
@@ -44,11 +45,13 @@ inherited frmGeVendaCancelar: TfrmGeVendaCancelar
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
     ParentFont = False
+    ExplicitLeft = 0
+    ExplicitHeight = 18
   end
   object GrpBxControle: TGroupBox
     Left = 0
     Top = 0
-    Width = 593
+    Width = 589
     Height = 121
     Align = alTop
     Caption = 'Controle da Venda'
@@ -255,8 +258,8 @@ inherited frmGeVendaCancelar: TfrmGeVendaCancelar
   object GrpBxImposto: TGroupBox
     Left = 0
     Top = 125
-    Width = 593
-    Height = 264
+    Width = 589
+    Height = 263
     Align = alTop
     Anchors = [akLeft, akTop, akRight, akBottom]
     Caption = 'Dados do Cancelamento'
@@ -268,8 +271,8 @@ inherited frmGeVendaCancelar: TfrmGeVendaCancelar
     ParentFont = False
     TabOrder = 1
     DesignSize = (
-      593
-      264)
+      589
+      263)
     object lblCancelUsuario: TLabel
       Left = 16
       Top = 24
@@ -315,8 +318,8 @@ inherited frmGeVendaCancelar: TfrmGeVendaCancelar
     object dbMotivo: TMemo
       Left = 16
       Top = 80
-      Width = 561
-      Height = 168
+      Width = 553
+      Height = 167
       Anchors = [akLeft, akTop, akRight, akBottom]
       Color = clWhite
       Font.Charset = ANSI_CHARSET
@@ -366,8 +369,8 @@ inherited frmGeVendaCancelar: TfrmGeVendaCancelar
     end
   end
   object btnCancelar: TcxButton
-    Left = 405
-    Top = 394
+    Left = 397
+    Top = 393
     Width = 92
     Height = 33
     Anchors = [akRight, akBottom]
@@ -445,8 +448,8 @@ inherited frmGeVendaCancelar: TfrmGeVendaCancelar
     OnClick = btnCancelarClick
   end
   object btFechar: TcxButton
-    Left = 500
-    Top = 394
+    Left = 492
+    Top = 393
     Width = 92
     Height = 33
     Anchors = [akRight, akBottom]

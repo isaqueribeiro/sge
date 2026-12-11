@@ -3,29 +3,29 @@ inherited ViewIBPT: TViewIBPT
   Top = 212
   ActiveControl = dbCodigo
   Caption = 'Tabela de Tributa'#231#245'es IBPT'
-  ClientHeight = 470
-  ClientWidth = 839
+  ClientHeight = 469
+  ClientWidth = 835
   ExplicitWidth = 851
   ExplicitHeight = 508
   TextHeight = 13
   inherited Bevel1: TBevel
-    Top = 466
-    Width = 839
+    Top = 465
+    Width = 835
     ExplicitTop = 436
     ExplicitWidth = 743
   end
   inherited Bevel3: TBevel
-    Top = 427
-    Width = 839
+    Top = 426
+    Width = 835
     ExplicitTop = 397
     ExplicitWidth = 743
   end
   inherited pgcGuias: TPageControl
-    Width = 839
-    Height = 427
+    Width = 835
+    Height = 426
     ActivePage = tbsCadastro
-    ExplicitWidth = 835
-    ExplicitHeight = 426
+    ExplicitWidth = 839
+    ExplicitHeight = 427
     inherited tbsTabela: TTabSheet
       ExplicitWidth = 831
       ExplicitHeight = 398
@@ -449,8 +449,8 @@ inherited ViewIBPT: TViewIBPT
     end
   end
   inherited tlbBotoes: TPanel
-    Top = 431
-    Width = 839
+    Top = 430
+    Width = 835
     ExplicitTop = 430
     ExplicitWidth = 835
     inherited Bevel2: TBevel

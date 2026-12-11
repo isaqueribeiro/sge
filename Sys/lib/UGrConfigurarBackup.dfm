@@ -2,36 +2,34 @@ inherited frmGrConfigurarBackup: TfrmGrConfigurarBackup
   BorderStyle = bsDialog
   BorderWidth = 4
   Caption = 'Configurar / Gerar Backup'
-  ClientHeight = 295
-  ClientWidth = 541
+  ClientHeight = 294
+  ClientWidth = 537
   ExplicitWidth = 561
   ExplicitHeight = 341
   TextHeight = 13
   object PnlBotoes: TPanel
     Left = 0
-    Top = 249
-    Width = 541
+    Top = 248
+    Width = 537
     Height = 46
     Align = alBottom
     BevelOuter = bvNone
     BorderWidth = 4
     TabOrder = 0
-    ExplicitTop = 248
-    ExplicitWidth = 537
     DesignSize = (
-      541
+      537
       46)
     object Bevel3: TBevel
       Left = 4
       Top = 4
-      Width = 533
+      Width = 529
       Height = 4
       Align = alTop
       Shape = bsTopLine
       ExplicitWidth = 490
     end
     object btnSalvar: TcxButton
-      Left = 350
+      Left = 346
       Top = 8
       Width = 92
       Height = 33
@@ -108,10 +106,9 @@ inherited frmGrConfigurarBackup: TfrmGrConfigurarBackup
       OptionsImage.NumGlyphs = 2
       TabOrder = 0
       OnClick = btnSalvarClick
-      ExplicitLeft = 346
     end
     object btnCancelar: TcxButton
-      Left = 445
+      Left = 441
       Top = 8
       Width = 92
       Height = 33
@@ -189,27 +186,26 @@ inherited frmGrConfigurarBackup: TfrmGrConfigurarBackup
       OptionsImage.NumGlyphs = 2
       TabOrder = 1
       OnClick = btnCancelarClick
-      ExplicitLeft = 441
     end
   end
   object PgcGuias: TcxPageControl
     Left = 0
     Top = 0
-    Width = 541
-    Height = 249
+    Width = 537
+    Height = 248
     Align = alClient
     TabOrder = 1
     Properties.ActivePage = TbsVerbose
     Properties.CustomButtons.Buttons = <>
-    ExplicitWidth = 537
-    ExplicitHeight = 248
-    ClientRectBottom = 243
+    ClientRectBottom = 242
     ClientRectLeft = 3
-    ClientRectRight = 535
+    ClientRectRight = 531
     ClientRectTop = 26
     object TbsConfigurar: TcxTabSheet
       Caption = 'Configurar'
       ImageIndex = 0
+      ExplicitLeft = 0
+      ExplicitTop = 0
       ExplicitWidth = 528
       ExplicitHeight = 216
       object lblServidorBase: TLabel
@@ -294,6 +290,8 @@ inherited frmGrConfigurarBackup: TfrmGrConfigurarBackup
     object TbsVerbose: TcxTabSheet
       Caption = 'Verbose'
       ImageIndex = 1
+      ExplicitLeft = 0
+      ExplicitTop = 0
       ExplicitWidth = 528
       ExplicitHeight = 216
       object mmVerbose: TcxMemo
@@ -316,10 +314,8 @@ inherited frmGrConfigurarBackup: TfrmGrConfigurarBackup
         Style.TransparentBorder = True
         Style.IsFontAssigned = True
         TabOrder = 0
-        ExplicitWidth = 522
-        ExplicitHeight = 210
-        Height = 211
-        Width = 526
+        Height = 210
+        Width = 522
       end
     end
   end

@@ -5,35 +5,38 @@ inherited frmGeVendaGerarNFe: TfrmGeVendaGerarNFe
   BorderStyle = bsDialog
   BorderWidth = 4
   Caption = 'Gerar NF-e de Sa'#237'da'
-  ClientHeight = 410
-  ClientWidth = 596
+  ClientHeight = 409
+  ClientWidth = 592
   ExplicitWidth = 616
   ExplicitHeight = 456
   DesignSize = (
-    596
-    410)
+    592
+    409)
   TextHeight = 13
   object Bevel1: TBevel
     Left = 0
     Top = 73
-    Width = 596
+    Width = 592
     Height = 4
     Align = alTop
     Shape = bsSpacer
+    ExplicitWidth = 596
   end
   object Bevel2: TBevel
     Left = 0
-    Top = 372
-    Width = 596
+    Top = 371
+    Width = 592
     Height = 4
     Align = alTop
     Shape = bsSpacer
+    ExplicitTop = 372
+    ExplicitWidth = 596
   end
   object lblInforme: TLabel
-    Left = 0
+    Left = -1
     Top = 384
     Width = 401
-    Height = 25
+    Height = 24
     Anchors = [akTop, akBottom]
     AutoSize = False
     Caption = 'Gerando NF-e junto a SEFA. Aguarde . . . '
@@ -47,11 +50,13 @@ inherited frmGeVendaGerarNFe: TfrmGeVendaGerarNFe
     ParentFont = False
     Transparent = False
     Visible = False
+    ExplicitLeft = 0
+    ExplicitHeight = 25
   end
   object GrpBxControle: TGroupBox
     Left = 0
     Top = 0
-    Width = 596
+    Width = 592
     Height = 73
     Align = alTop
     Caption = 'Controle da Venda'
@@ -62,7 +67,6 @@ inherited frmGeVendaGerarNFe: TfrmGeVendaGerarNFe
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 0
-    ExplicitWidth = 592
     object lblCodigo: TLabel
       Left = 16
       Top = 24
@@ -286,8 +290,8 @@ inherited frmGeVendaGerarNFe: TfrmGeVendaGerarNFe
   object GrpBxImposto: TGroupBox
     Left = 0
     Top = 77
-    Width = 596
-    Height = 295
+    Width = 592
+    Height = 294
     Align = alTop
     Anchors = [akLeft, akTop, akRight, akBottom]
     Caption = 'C'#225'lculo do Imposto'
@@ -298,8 +302,6 @@ inherited frmGeVendaGerarNFe: TfrmGeVendaGerarNFe
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 1
-    ExplicitWidth = 592
-    ExplicitHeight = 294
     object lblBaseICMS: TLabel
       Left = 40
       Top = 32
@@ -795,8 +797,8 @@ inherited frmGeVendaGerarNFe: TfrmGeVendaGerarNFe
     end
   end
   object btnConfirmar: TcxButton
-    Left = 407
-    Top = 377
+    Left = 403
+    Top = 376
     Width = 92
     Height = 33
     Anchors = [akRight, akBottom]
@@ -872,12 +874,10 @@ inherited frmGeVendaGerarNFe: TfrmGeVendaGerarNFe
     OptionsImage.NumGlyphs = 2
     TabOrder = 2
     OnClick = btnConfirmarClick
-    ExplicitLeft = 403
-    ExplicitTop = 376
   end
   object btnCancelar: TcxButton
-    Left = 504
-    Top = 377
+    Left = 500
+    Top = 376
     Width = 92
     Height = 33
     Anchors = [akRight, akBottom]
@@ -954,8 +954,6 @@ inherited frmGeVendaGerarNFe: TfrmGeVendaGerarNFe
     OptionsImage.NumGlyphs = 2
     TabOrder = 3
     OnClick = btnCancelarClick
-    ExplicitLeft = 500
-    ExplicitTop = 376
   end
   object dtsVenda: TDataSource
     AutoEdit = False

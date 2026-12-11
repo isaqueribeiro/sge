@@ -10,11 +10,13 @@ inherited frmGeProdutoImpressao: TfrmGeProdutoImpressao
     Top = 346
     Width = 549
     ExplicitTop = 338
+    ExplicitWidth = 549
   end
   inherited Bevel3: TBevel
     Top = 307
     Width = 549
     ExplicitTop = 299
+    ExplicitWidth = 549
   end
   inherited pnlBanner: TPanel
     Height = 307
@@ -30,6 +32,7 @@ inherited frmGeProdutoImpressao: TfrmGeProdutoImpressao
     ExplicitHeight = 306
     inherited Bevel4: TBevel
       Width = 444
+      ExplicitWidth = 444
     end
     inherited GrpBxRelatorio: TGroupBox
       Width = 444
@@ -9804,7 +9807,7 @@ inherited frmGeProdutoImpressao: TfrmGeProdutoImpressao
     SQL.Strings = (
       'Select'
       '    p.*'
-      'from VW_PRODUTO_DEMANDA_ANUAL p')
+      'from VW_PRODUTO_DEMANDA_ANUAL p      ')
     Left = 40
     Top = 48
   end

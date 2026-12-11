@@ -3,32 +3,32 @@ inherited frmGeVenda: TfrmGeVenda
   Top = 212
   ActiveControl = nil
   Caption = 'Controle de Vendas'
-  ClientHeight = 685
-  ClientWidth = 1116
-  ExplicitWidth = 1128
-  ExplicitHeight = 723
+  ClientHeight = 683
+  ClientWidth = 1108
+  ExplicitWidth = 1124
+  ExplicitHeight = 722
   TextHeight = 13
   inherited Bevel1: TBevel
-    Top = 681
-    Width = 1116
+    Top = 679
+    Width = 1108
     ExplicitTop = 682
     ExplicitWidth = 1116
   end
   inherited Bevel3: TBevel
-    Top = 642
-    Width = 1116
+    Top = 640
+    Width = 1108
     ExplicitTop = 643
     ExplicitWidth = 1116
   end
   inherited pgcGuias: TPageControl
-    Width = 1116
-    Height = 642
+    Width = 1108
+    Height = 640
     OnChange = pgcGuiasChange
     ExplicitWidth = 1112
     ExplicitHeight = 641
     inherited tbsTabela: TTabSheet
-      ExplicitWidth = 1108
-      ExplicitHeight = 613
+      ExplicitWidth = 1104
+      ExplicitHeight = 612
       inherited Bevel4: TBevel
         Top = 539
         Width = 1108
@@ -381,7 +381,7 @@ inherited frmGeVenda: TfrmGeVenda
           end
         end
         object RdgStatusVenda: TRadioGroup
-          Left = 229
+          Left = 221
           Top = 4
           Width = 256
           Height = 62
@@ -398,37 +398,40 @@ inherited frmGeVenda: TfrmGeVenda
             'Cancelada')
           TabOrder = 0
           OnClick = RdgStatusVendaClick
+          ExplicitLeft = 229
         end
       end
     end
     inherited tbsCadastro: TTabSheet
-      ExplicitWidth = 1108
-      ExplicitHeight = 613
+      ExplicitWidth = 1100
+      ExplicitHeight = 611
       inherited Bevel8: TBevel
         Top = 234
-        Width = 1108
+        Width = 1104
         ExplicitTop = 233
         ExplicitWidth = 1108
       end
       object Bevel5: TBevel [1]
         Left = 0
         Top = 113
-        Width = 1108
+        Width = 1104
         Height = 4
         Align = alTop
         Shape = bsSpacer
+        ExplicitWidth = 1108
       end
       object Bevel6: TBevel [2]
         Left = 0
-        Top = 423
-        Width = 1108
+        Top = 422
+        Width = 1104
         Height = 4
         Align = alBottom
         Shape = bsSpacer
         ExplicitTop = 420
+        ExplicitWidth = 1108
       end
       inherited GrpBxDadosNominais: TGroupBox
-        Width = 1108
+        Width = 1104
         Height = 113
         Caption = 'Dados da venda'
         ExplicitWidth = 1104
@@ -1009,12 +1012,11 @@ inherited frmGeVenda: TfrmGeVenda
       object GrpBxDadosProduto: TGroupBox
         Left = 0
         Top = 117
-        Width = 1108
+        Width = 1104
         Height = 117
         Align = alTop
         Caption = 'Dados do produto'
         TabOrder = 1
-        ExplicitWidth = 1104
         object lblProduto: TLabel
           Left = 88
           Top = 24
@@ -1962,35 +1964,31 @@ inherited frmGeVenda: TfrmGeVenda
       end
       object pgcMaisDados: TPageControl
         Left = 0
-        Top = 427
-        Width = 1108
+        Top = 426
+        Width = 1104
         Height = 186
         ActivePage = tbsRecebimento
         Align = alBottom
         TabOrder = 3
-        ExplicitTop = 426
-        ExplicitWidth = 1104
         object tbsRecebimento: TTabSheet
           BorderWidth = 4
           Caption = 'Recebimento'
           object pnlObservacao: TPanel
             Left = 0
             Top = 0
-            Width = 520
+            Width = 516
             Height = 150
             Align = alClient
             BevelOuter = bvNone
             TabOrder = 0
-            ExplicitWidth = 516
             object lblObservacao: TLabel
               Left = 0
               Top = 0
-              Width = 520
+              Width = 67
               Height = 13
               Align = alTop
               Caption = '&Observa'#231#245'es:'
               FocusControl = dbObservacao
-              ExplicitWidth = 67
             end
             object Bevel14: TBevel
               Left = 516
@@ -2023,7 +2021,7 @@ inherited frmGeVenda: TfrmGeVenda
             end
           end
           object pnlFormaPagto: TPanel
-            Left = 520
+            Left = 516
             Top = 0
             Width = 572
             Height = 150
@@ -2036,7 +2034,6 @@ inherited frmGeVenda: TfrmGeVenda
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
-            ExplicitLeft = 516
             DesignSize = (
               572
               150)
@@ -2501,7 +2498,7 @@ inherited frmGeVenda: TfrmGeVenda
             object lblDadosEntrega: TLabel
               Left = 0
               Top = 0
-              Width = 1100
+              Width = 214
               Height = 13
               Align = alTop
               Caption = '&Dados gerais para entrega do(s) produto(s):'
@@ -2512,7 +2509,6 @@ inherited frmGeVenda: TfrmGeVenda
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentFont = False
-              ExplicitWidth = 214
             end
             object Bevel11: TBevel
               Left = 1096
@@ -2536,7 +2532,7 @@ inherited frmGeVenda: TfrmGeVenda
             object lblDicaDadosEntrega: TLabel
               Left = 0
               Top = 145
-              Width = 1100
+              Width = 801
               Height = 13
               Align = alBottom
               Caption = 
@@ -2550,7 +2546,6 @@ inherited frmGeVenda: TfrmGeVenda
               Font.Name = 'Tahoma'
               Font.Style = [fsBold]
               ParentFont = False
-              ExplicitWidth = 801
             end
             object dbDadosEntrega: TDBMemo
               Left = 0
@@ -2792,7 +2787,7 @@ inherited frmGeVenda: TfrmGeVenda
           Caption = 'Dados Transporte'
           ImageIndex = 2
           DesignSize = (
-            1100
+            1092
             158)
           object Bevel16: TBevel
             Left = 0
@@ -2981,7 +2976,7 @@ inherited frmGeVenda: TfrmGeVenda
           object dbgVolumes: TDBGrid
             Left = 589
             Top = 3
-            Width = 513
+            Width = 501
             Height = 153
             Anchors = [akLeft, akTop, akRight, akBottom]
             DataSource = dtsVendaVolume
@@ -3543,8 +3538,8 @@ inherited frmGeVenda: TfrmGeVenda
       object dbgProdutos: TDBGrid
         Left = 0
         Top = 238
-        Width = 1108
-        Height = 185
+        Width = 1100
+        Height = 183
         TabStop = False
         Align = alClient
         DataSource = DtSrcTabelaItens
@@ -3685,8 +3680,8 @@ inherited frmGeVenda: TfrmGeVenda
     end
   end
   inherited tlbBotoes: TPanel
-    Top = 646
-    Width = 1116
+    Top = 644
+    Width = 1108
     ExplicitTop = 645
     ExplicitWidth = 1112
     inherited bvlTool3: TBevel

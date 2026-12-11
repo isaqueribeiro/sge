@@ -4,8 +4,8 @@ object frmGrPadraoCadastro: TfrmGrPadraoCadastro
   ActiveControl = dbCodigo
   BorderIcons = [biSystemMenu, biMinimize]
   Caption = 'Tabela Padr'#227'o de Cadastro'
-  ClientHeight = 400
-  ClientWidth = 731
+  ClientHeight = 399
+  ClientWidth = 727
   Color = clBtnFace
   Font.Charset = ANSI_CHARSET
   Font.Color = clWindowText
@@ -22,8 +22,8 @@ object frmGrPadraoCadastro: TfrmGrPadraoCadastro
   TextHeight = 13
   object Bevel1: TBevel
     Left = 0
-    Top = 396
-    Width = 731
+    Top = 395
+    Width = 727
     Height = 4
     Align = alBottom
     Shape = bsSpacer
@@ -32,8 +32,8 @@ object frmGrPadraoCadastro: TfrmGrPadraoCadastro
   end
   object Bevel3: TBevel
     Left = 0
-    Top = 357
-    Width = 731
+    Top = 356
+    Width = 727
     Height = 4
     Align = alBottom
     Shape = bsSpacer
@@ -43,31 +43,32 @@ object frmGrPadraoCadastro: TfrmGrPadraoCadastro
   object pgcGuias: TPageControl
     Left = 0
     Top = 0
-    Width = 731
-    Height = 357
+    Width = 727
+    Height = 356
     ActivePage = tbsCadastro
     Align = alClient
     Images = ImgList
     TabOrder = 0
-    ExplicitWidth = 735
-    ExplicitHeight = 358
+    ExplicitWidth = 731
+    ExplicitHeight = 357
     object tbsTabela: TTabSheet
       Caption = '&Lista'
       ImageIndex = 37
       object Bevel4: TBevel
         Left = 0
-        Top = 263
-        Width = 727
+        Top = 262
+        Width = 723
         Height = 4
         Align = alBottom
         Shape = bsSpacer
         ExplicitTop = 264
+        ExplicitWidth = 727
       end
       object dbgDados: TDBGrid
         Left = 0
         Top = 0
-        Width = 727
-        Height = 263
+        Width = 723
+        Height = 262
         Align = alClient
         DataSource = DtSrcTabela
         Font.Charset = ANSI_CHARSET
@@ -91,15 +92,15 @@ object frmGrPadraoCadastro: TfrmGrPadraoCadastro
       end
       object pnlFiltros: TPanel
         Left = 0
-        Top = 267
-        Width = 727
+        Top = 266
+        Width = 723
         Height = 62
         Align = alBottom
         BevelOuter = bvNone
         BorderWidth = 4
         TabOrder = 1
         object grpBxFiltro: TGroupBox
-          Left = 471
+          Left = 467
           Top = 4
           Width = 252
           Height = 54
@@ -245,8 +246,8 @@ object frmGrPadraoCadastro: TfrmGrPadraoCadastro
   end
   object tlbBotoes: TPanel
     Left = 0
-    Top = 361
-    Width = 731
+    Top = 360
+    Width = 727
     Height = 35
     Align = alBottom
     BevelOuter = bvNone

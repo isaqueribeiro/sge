@@ -443,6 +443,7 @@
     <File Path="..\Sys\Controller\SGE.Controller.Usuario.pas"/>
     <File Path="..\Sys\Controller\SGE.Controller.Vendedor.pas"/>
     <File Path="..\Sys\Controller\SGE.Controller.Rotina.pas"/>
+    <File Path="..\Sys\Controller\SGE.Controller.OS.pas"/>
     <File Path="..\Sys\lib"/>
     <File Path="..\Sys\lib\FormFactoryU.pas"/>
     <File Path="..\Sys\lib\FuncoesFormulario.pas"/>
@@ -540,6 +541,7 @@
     <File Path="..\Sys\Model\DAO\SGE.Model.DAO.Usuario.pas"/>
     <File Path="..\Sys\Model\DAO\SGE.Model.DAO.Vendedor.pas"/>
     <File Path="..\Sys\Model\DAO\SGE.Model.DAO.Rotina.pas"/>
+    <File Path="..\Sys\Model\DAO\SGE.Model.DAO.OS.pas"/>
     <File Path="..\Sys\Model\Entidade"/>
     <File Path="..\Sys\Model\Entidade\Model.Entidade.ConfiguracaoAPI.pas"/>
     <File Path="..\Sys\Model\Entidade\Model.Entidade.ConfiguracaoINI.pas"/>
@@ -705,6 +707,8 @@
     <File Path="..\Sys\View\View.Perfil.dfm"/>
     <File Path="..\Sys\View\View.Perfil.Copiar.pas"/>
     <File Path="..\Sys\View\View.Perfil.Copiar.dfm"/>
+    <File Path="..\Sys\View\View.OS.pas"/>
+    <File Path="..\Sys\View\View.OS.dfm"/>
     <File Path="..\Sys\UConstantesDGE.pas"/>
     <File Path="..\Sys\UDMBusiness.pas"/>
     <File Path="..\Sys\UDMBusiness.dfm"/>
@@ -744,8 +748,6 @@
     <File Path="..\Sys\UGeGerarBoletos.dfm"/>
     <File Path="..\Sys\UGeInutilizarNumeroNFe.pas"/>
     <File Path="..\Sys\UGeInutilizarNumeroNFe.dfm"/>
-    <File Path="..\Sys\UGeOS.pas"/>
-    <File Path="..\Sys\UGeOS.dfm"/>
     <File Path="..\Sys\UGeOSCancelar.pas"/>
     <File Path="..\Sys\UGeOSCancelar.dfm"/>
     <File Path="..\Sys\UGeOSConfirmaTitulos.pas"/>

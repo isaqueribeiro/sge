@@ -3,30 +3,30 @@ inherited ViewUsuario: TViewUsuario
   Top = 207
   ActiveControl = nil
   Caption = 'Tabela de Usu'#225'rios'
-  ClientHeight = 456
-  ClientWidth = 751
+  ClientHeight = 455
+  ClientWidth = 747
   ExplicitWidth = 763
   ExplicitHeight = 494
   TextHeight = 13
   inherited Bevel1: TBevel
-    Top = 452
-    Width = 751
+    Top = 451
+    Width = 747
     ExplicitTop = 453
     ExplicitWidth = 751
   end
   inherited Bevel3: TBevel
-    Top = 413
-    Width = 751
+    Top = 412
+    Width = 747
     ExplicitTop = 414
     ExplicitWidth = 751
   end
   inherited pgcGuias: TPageControl
-    Width = 751
-    Height = 413
+    Width = 747
+    Height = 412
     ActivePage = tbsCadastro
     OnChange = pgcGuiasChange
-    ExplicitWidth = 747
-    ExplicitHeight = 412
+    ExplicitWidth = 751
+    ExplicitHeight = 413
     inherited tbsTabela: TTabSheet
       ExplicitWidth = 743
       ExplicitHeight = 384
@@ -535,8 +535,8 @@ inherited ViewUsuario: TViewUsuario
     end
   end
   inherited tlbBotoes: TPanel
-    Top = 417
-    Width = 751
+    Top = 416
+    Width = 747
     ExplicitTop = 416
     ExplicitWidth = 747
     inherited bvlTool3: TBevel

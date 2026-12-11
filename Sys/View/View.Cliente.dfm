@@ -3,32 +3,32 @@ inherited ViewCliente: TViewCliente
   Top = 237
   ActiveControl = nil
   Caption = 'Cadastro de Clientes'
-  ClientHeight = 579
-  ClientWidth = 844
+  ClientHeight = 578
+  ClientWidth = 840
   OnClose = FormClose
   OnDestroy = FormDestroy
   ExplicitWidth = 856
   ExplicitHeight = 617
   TextHeight = 13
   inherited Bevel1: TBevel
-    Top = 575
-    Width = 844
+    Top = 574
+    Width = 840
     ExplicitTop = 494
     ExplicitWidth = 844
   end
   inherited Bevel3: TBevel
-    Top = 536
-    Width = 844
+    Top = 535
+    Width = 840
     ExplicitTop = 455
     ExplicitWidth = 844
   end
   inherited pgcGuias: TPageControl
-    Width = 844
-    Height = 536
+    Width = 840
+    Height = 535
     ActivePage = tbsCadastro
     OnChange = pgcGuiasChange
-    ExplicitWidth = 840
-    ExplicitHeight = 535
+    ExplicitWidth = 844
+    ExplicitHeight = 536
     inherited tbsTabela: TTabSheet
       ExplicitWidth = 836
       ExplicitHeight = 507
@@ -143,16 +143,17 @@ inherited ViewCliente: TViewCliente
         object Panel1: TPanel
           Left = 4
           Top = 4
-          Width = 452
+          Width = 448
           Height = 62
           Align = alClient
           BevelOuter = bvNone
           TabOrder = 1
+          ExplicitWidth = 452
           object lblRegistroDesativado: TLabel
             AlignWithMargins = True
             Left = 3
             Top = 46
-            Width = 446
+            Width = 127
             Height = 13
             Align = alBottom
             Caption = '* Clientes desativados'
@@ -164,14 +165,13 @@ inherited ViewCliente: TViewCliente
             ParentFont = False
             Transparent = True
             Visible = False
-            ExplicitWidth = 127
           end
           object lblMotivoBloqueio: TLabel
             AlignWithMargins = True
             Left = 3
             Top = 3
-            Width = 446
-            Height = 37
+            Width = 116
+            Height = 13
             Align = alClient
             Caption = 'Motivo do bloqueio...'
             Font.Charset = ANSI_CHARSET
@@ -183,15 +183,13 @@ inherited ViewCliente: TViewCliente
             Transparent = True
             Visible = False
             WordWrap = True
-            ExplicitWidth = 116
-            ExplicitHeight = 13
           end
         end
       end
     end
     inherited tbsCadastro: TTabSheet
-      ExplicitWidth = 836
-      ExplicitHeight = 507
+      ExplicitWidth = 832
+      ExplicitHeight = 506
       inherited Bevel8: TBevel
         Top = 151
         Width = 836
@@ -2316,8 +2314,8 @@ inherited ViewCliente: TViewCliente
           Caption = '&5. Compras'
           ImageIndex = 1
           DesignSize = (
-            828
-            204)
+            824
+            203)
           object lblValorLimiteCompra: TLabel
             Left = 9
             Top = 8
@@ -2356,7 +2354,7 @@ inherited ViewCliente: TViewCliente
           end
           object lblTituloEmAberto: TLabel
             Left = 8
-            Top = 181
+            Top = 180
             Width = 110
             Height = 13
             Anchors = [akLeft, akBottom]
@@ -2371,7 +2369,7 @@ inherited ViewCliente: TViewCliente
           end
           object lblTituloPagando: TLabel
             Left = 8
-            Top = 165
+            Top = 164
             Width = 122
             Height = 13
             Anchors = [akLeft, akBottom]
@@ -2437,12 +2435,14 @@ inherited ViewCliente: TViewCliente
           object pnlTitulos: TPanel
             Left = 172
             Top = 0
-            Width = 656
-            Height = 204
+            Width = 652
+            Height = 203
             Align = alRight
             Anchors = [akLeft, akTop, akRight, akBottom]
             BevelOuter = bvNone
             TabOrder = 4
+            ExplicitWidth = 656
+            ExplicitHeight = 204
             object dbgTitulos: TDBGrid
               Left = 0
               Top = 0
@@ -2752,8 +2752,8 @@ inherited ViewCliente: TViewCliente
       object dbgEstoqueSatelite: TDBGrid
         Left = 0
         Top = 66
-        Width = 836
-        Height = 406
+        Width = 832
+        Height = 405
         Align = alClient
         DataSource = DtsEstoqueSatelite
         Font.Charset = ANSI_CHARSET
@@ -2862,13 +2862,15 @@ inherited ViewCliente: TViewCliente
       end
       object pnlControleRequisicao: TPanel
         Left = 0
-        Top = 476
-        Width = 836
+        Top = 475
+        Width = 832
         Height = 31
         Align = alBottom
         BevelOuter = bvNone
         TabOrder = 2
         Visible = False
+        ExplicitTop = 476
+        ExplicitWidth = 836
         object BtnRequisicoes: TcxButton
           Left = 1
           Top = 0
@@ -2952,8 +2954,8 @@ inherited ViewCliente: TViewCliente
     end
   end
   inherited tlbBotoes: TPanel
-    Top = 540
-    Width = 844
+    Top = 539
+    Width = 840
     ExplicitTop = 539
     ExplicitWidth = 840
     inherited bvlTool3: TBevel

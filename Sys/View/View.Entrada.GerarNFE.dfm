@@ -5,8 +5,8 @@ inherited ViewEntradaEstoqueGerarNFE: TViewEntradaEstoqueGerarNFE
   BorderStyle = bsDialog
   BorderWidth = 4
   Caption = 'Gerar NF-e de Entrada'
-  ClientHeight = 410
-  ClientWidth = 596
+  ClientHeight = 409
+  ClientWidth = 592
   OnKeyPress = FormKeyPress
   ExplicitWidth = 616
   ExplicitHeight = 456
@@ -14,24 +14,26 @@ inherited ViewEntradaEstoqueGerarNFE: TViewEntradaEstoqueGerarNFE
   object Bevel1: TBevel
     Left = 0
     Top = 73
-    Width = 596
+    Width = 592
     Height = 4
     Align = alTop
     Shape = bsSpacer
+    ExplicitWidth = 596
   end
   object Bevel2: TBevel
     Left = 0
-    Top = 371
-    Width = 596
+    Top = 370
+    Width = 592
     Height = 4
     Align = alBottom
     Shape = bsSpacer
     ExplicitTop = 372
+    ExplicitWidth = 596
   end
   object GrpBxControle: TGroupBox
     Left = 0
     Top = 0
-    Width = 596
+    Width = 592
     Height = 73
     Align = alTop
     Caption = 'Controle da Compra'
@@ -42,7 +44,6 @@ inherited ViewEntradaEstoqueGerarNFE: TViewEntradaEstoqueGerarNFE
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 0
-    ExplicitWidth = 592
     object lblCodigo: TLabel
       Left = 16
       Top = 24
@@ -239,8 +240,8 @@ inherited ViewEntradaEstoqueGerarNFE: TViewEntradaEstoqueGerarNFE
   object GrpBxImposto: TGroupBox
     Left = 0
     Top = 77
-    Width = 596
-    Height = 294
+    Width = 592
+    Height = 293
     Align = alClient
     Caption = 'C'#225'lculo do Imposto'
     Font.Charset = ANSI_CHARSET
@@ -250,8 +251,6 @@ inherited ViewEntradaEstoqueGerarNFE: TViewEntradaEstoqueGerarNFE
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 1
-    ExplicitWidth = 592
-    ExplicitHeight = 293
     object lblBaseICMS: TLabel
       Left = 40
       Top = 32
@@ -749,8 +748,8 @@ inherited ViewEntradaEstoqueGerarNFE: TViewEntradaEstoqueGerarNFE
   object btnBotoes: TPanel
     AlignWithMargins = True
     Left = 0
-    Top = 375
-    Width = 596
+    Top = 374
+    Width = 592
     Height = 32
     Margins.Left = 0
     Margins.Top = 0
@@ -758,8 +757,6 @@ inherited ViewEntradaEstoqueGerarNFE: TViewEntradaEstoqueGerarNFE
     Align = alBottom
     BevelOuter = bvNone
     TabOrder = 2
-    ExplicitTop = 374
-    ExplicitWidth = 592
     object lblInforme: TLabel
       Left = 0
       Top = 0

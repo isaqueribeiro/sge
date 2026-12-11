@@ -2,15 +2,15 @@ inherited ViewIBPTImportar: TViewIBPTImportar
   BorderStyle = bsDialog
   BorderWidth = 4
   Caption = 'Tabela de Tributa'#231#245'es IBPT, Importar!'
-  ClientHeight = 432
-  ClientWidth = 537
+  ClientHeight = 431
+  ClientWidth = 533
   ExplicitWidth = 557
   ExplicitHeight = 478
   TextHeight = 13
   object Bevel8: TBevel
     Left = 0
     Top = 113
-    Width = 537
+    Width = 533
     Height = 4
     Align = alTop
     Shape = bsSpacer
@@ -21,7 +21,7 @@ inherited ViewIBPTImportar: TViewIBPTImportar
   object Bevel1: TBevel
     Left = 0
     Top = 230
-    Width = 537
+    Width = 533
     Height = 4
     Align = alTop
     Shape = bsSpacer
@@ -30,8 +30,8 @@ inherited ViewIBPTImportar: TViewIBPTImportar
   end
   object Bevel2: TBevel
     Left = 0
-    Top = 395
-    Width = 537
+    Top = 394
+    Width = 533
     Height = 4
     Align = alBottom
     Shape = bsSpacer
@@ -40,14 +40,12 @@ inherited ViewIBPTImportar: TViewIBPTImportar
   end
   object pnlConfirmacao: TPanel
     Left = 0
-    Top = 399
-    Width = 537
+    Top = 398
+    Width = 533
     Height = 33
     Align = alBottom
     BevelOuter = bvNone
     TabOrder = 2
-    ExplicitTop = 398
-    ExplicitWidth = 533
     object bvlConfirmacao: TBevel
       Left = 450
       Top = 0
@@ -89,12 +87,11 @@ inherited ViewIBPTImportar: TViewIBPTImportar
   object GrpBxDownload: TGroupBox
     Left = 0
     Top = 0
-    Width = 537
+    Width = 533
     Height = 113
     Align = alTop
     Caption = 'Download'
     TabOrder = 0
-    ExplicitWidth = 533
     object lblURL: TLabel
       Left = 12
       Top = 24
@@ -144,14 +141,13 @@ inherited ViewIBPTImportar: TViewIBPTImportar
   object GrpBxImportacao: TGroupBox
     Left = 0
     Top = 117
-    Width = 537
+    Width = 533
     Height = 113
     Align = alTop
     Caption = 'Importa'#231#227'o'
     TabOrder = 1
-    ExplicitWidth = 533
     DesignSize = (
-      537
+      533
       113)
     object lblArquivo: TLabel
       Left = 12
@@ -182,11 +178,10 @@ inherited ViewIBPTImportar: TViewIBPTImportar
     object edArquivo: TEdit
       Left = 12
       Top = 43
-      Width = 511
+      Width = 507
       Height = 21
       Anchors = [akLeft, akTop, akRight]
       TabOrder = 0
-      ExplicitWidth = 507
     end
     object btnImportar: TcxButton
       Left = 444
@@ -203,13 +198,11 @@ inherited ViewIBPTImportar: TViewIBPTImportar
   object GroupBox1: TGroupBox
     Left = 0
     Top = 234
-    Width = 537
-    Height = 161
+    Width = 533
+    Height = 160
     Align = alClient
     Caption = 'Dados da tabela'
     TabOrder = 3
-    ExplicitWidth = 533
-    ExplicitHeight = 160
     object lblVigencia: TLabel
       Left = 122
       Top = 68

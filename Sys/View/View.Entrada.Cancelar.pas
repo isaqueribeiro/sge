@@ -42,7 +42,9 @@ uses
   dxSkinsCore,
 
   UGrPadrao,
-  SGE.Controller.Interfaces, dxSkinsDefaultPainters;
+  SGE.Controller.Interfaces, dxSkinsDefaultPainters, dxSkinBasic, dxSkinMcSkin, dxSkinOffice2007Green,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier, dxSkinWXI;
 
 type
   TViewEntradaEstoqueCancelar = class(TfrmGrPadrao)

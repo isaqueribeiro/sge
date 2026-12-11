@@ -3,32 +3,32 @@ inherited ViewFornecedor: TViewFornecedor
   Top = 219
   ActiveControl = dbCodigo
   Caption = 'Cadastro de Fornecedores'
-  ClientHeight = 562
-  ClientWidth = 844
+  ClientHeight = 561
+  ClientWidth = 840
   OnClose = FormClose
   OnDestroy = FormDestroy
   ExplicitWidth = 856
   ExplicitHeight = 600
   TextHeight = 13
   inherited Bevel1: TBevel
-    Top = 558
-    Width = 844
+    Top = 557
+    Width = 840
     ExplicitTop = 497
     ExplicitWidth = 844
   end
   inherited Bevel3: TBevel
-    Top = 519
-    Width = 844
+    Top = 518
+    Width = 840
     ExplicitTop = 458
     ExplicitWidth = 844
   end
   inherited pgcGuias: TPageControl
-    Width = 844
-    Height = 519
+    Width = 840
+    Height = 518
     ActivePage = tbsCadastro
     OnChange = pgcGuiasChange
-    ExplicitWidth = 840
-    ExplicitHeight = 456
+    ExplicitWidth = 844
+    ExplicitHeight = 519
     inherited tbsTabela: TTabSheet
       ExplicitWidth = 836
       ExplicitHeight = 490
@@ -1400,8 +1400,8 @@ inherited ViewFornecedor: TViewFornecedor
     end
   end
   inherited tlbBotoes: TPanel
-    Top = 523
-    Width = 844
+    Top = 522
+    Width = 840
     ExplicitTop = 460
     ExplicitWidth = 840
     inherited bvlTool3: TBevel
