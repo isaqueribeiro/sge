@@ -128,3 +128,24 @@ Fluxo:
 
 - Compilado com sucesso em 10/12/2026.
 - **Sem commit.** Alterações apenas em `Sys/UDMNFe.pas`.
+
+## 4. Envio pendente sem recibo (11/12/2026)
+
+**Problema.** As telas e as consultas de pendência usavam `LOTE_NFE_RECIBO` para saber se a NF-e foi enviada ou está pendente. No envio síncrono a SEFAZ não devolve recibo, então a guia "Informações de Envio NF-e" sumiu, "Limpar LOG" nunca habilitava e um envio sem resposta não ficava pendente. Pior: a nova tentativa gerava outro `cNF` (outra chave) com o mesmo número, e se a primeira tivesse sido autorizada a SEFAZ rejeitaria (539).
+
+**Solução aplicada (compilada em 11/12/2026):**
+
+| Onde | O que mudou |
+|---|---|
+| `UDMNFe.pas`: `GuardarLoteNFeVenda` / `GuardarLoteNFeEntrada` | Novo parâmetro opcional `Chave`, gravado em `VERIFICADOR_NFE`. Com lote 0, a chave é limpa se a venda/compra ainda não tem nota (`NFE` / `NF`) |
+| `UDMNFe.pas`: `GerarNFeOnLineACBr` / `GerarNFeEntradaOnLineACBr` | Lote e chave (`NotasFiscais[0].NumID`) gravados **antes** do `Enviar`. No `except`: rejeição (cStat ≥ 200, exceto 204) ou nota não recebida (consulta da chave = 217) retiram lote e chave; sem resposta, ficam e a mensagem avisa que o envio está pendente |
+| `UDMNFe.pas`: novas funções | `EnvioNFeIniciado(lote, nota)` = lote > 0 ou nota > 0. `EnvioNFePendente(lote, nota)` = lote > 0 e nota = 0. `VerificarEnvioPendenteNFe(empresa, chave, ...)` consulta a chave na SEFAZ e devolve `TResultadoEnvioPendente` |
+| `UDMNFe.pas`: `VerificarEnvioPendenteNFe` | Localiza `<chave>-nfe.xml` (em `PathNFe` e subpastas) e consulta. Autorizada ou denegada: grava o XML com protocolo e avança o contador `NFE_NUMERO` (só se for maior). 217: `repNaoRecebida`. Sem resposta, XML não localizado ou outro cStat: `repIndefinido` |
+| `UDMNFe.dfm`: `fdQryEmissaoNFePendente` e `SGE.Controller.XML_NFeEnviada.ListaNFePendente` | Sem `lote_nfe_recibo is not null`; nova coluna `Chave`. O aviso de `EmissaoNFE_Pendente` mostra o recibo, ou a chave quando não houver recibo |
+| `UGeVenda.pas` e `View/View.Entrada.pas` | Guia e "Limpar LOG" pelos critérios acima. Ao gerar a NF-e: com recibo, `BuscarRetornoReciboNFe` (como antes); sem recibo e pendente, `VerificarEnvioPendenteNFe`: autorizada/denegada → registra em `TBNFE_ENVIADA` como no fluxo do recibo (lote = `LOTE_NFE_NUMERO`, recibo vazio); não recebida → limpa a pendência e gera normalmente; indefinido → aviso e sai. Documento referenciado (devolução) só é pedido sem envio pendente. "Copiar recibo" mostra a chave quando não há recibo. "Limpar LOG" também limpa `VERIFICADOR_NFE` |
+| `UGeVenda.pas`: cancelamento | Bloqueio por envio pendente pelo lote; mensagem orienta a gerar a NF-e novamente para verificar pela chave |
+| `SGE.Controller.Entrada.LimparLoteEmissaoNFe` | Também limpa `VERIFICADOR_NFE` quando a compra não tem nota |
+
+**Codificação:** `UDMNFe.pas` segue UTF-8 com BOM e CRLF; os demais `.pas` foram gravados em cp1252 com CRLF; `UDMNFe.dfm` em ASCII com CRLF.
+
+**Conferido na cópia local do J.R. Comércio (só leitura):** a consulta de pendência sem a condição do recibo não traz nenhuma venda ou compra nova; `VERIFICADOR_NFE` tem 250 caracteres nas duas tabelas.
