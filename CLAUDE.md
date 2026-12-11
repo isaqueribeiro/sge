@@ -19,6 +19,7 @@ Ao abrir um novo assunto, crie `doc/_contexto/AAAA-MM_Assunto/` com `README.md` 
 - Mantenha o histórico no cabeçalho da rotina, no padrão já existente (`XXX - dd/mm/aaaa :` seguido da descrição).
 - Commit apenas quando pedido. Branch principal: `master`. Remoto: GitHub.
 - O usuário compila no Delphi; não há build por linha de comando configurado aqui. Informe sempre que uma alteração não foi compilada.
+- **Refatoração em andamento:** as telas antigas `Sys/UGe*.pas` estão sendo substituídas aos poucos pelas novas em `Sys/View/` (MVC). Quando houver as duas versões de uma tela, corrija apenas a de `Sys/View/`, salvo pedido contrário. Unit já confirmada em descontinuação: `Sys/UGeEntradaEstoqueGerarNFe.pas` (substituída por `Sys/View/View.Entrada.GerarNFE.pas`).
 
 ## Ambiente
 

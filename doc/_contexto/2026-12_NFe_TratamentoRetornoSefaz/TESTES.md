@@ -30,10 +30,12 @@ Sempre que possível, testar em **homologação** (`tpAmb = 2`).
 | 10 | NFC-e com serviço indisponível | Sem rede no caixa | Aviso "Serviço de NFC-e da SEFAZ indisponível", **sem** a tela crua de timeout; a venda segue sem NFC-e (comportamento atual do PDV) | |
 | 11 | NFC-e rejeitada | Produto com NCM inválido | Mensagem tratada, sem "List index out of bounds" | |
 | 12 | Nota denegada (se ocorrer) | Difícil de provocar; observar em produção | `Denegada = True` quando `GetPermititNFeDenegada`; numeração avança; protocolo preenchido | |
+| 13 | Serviço indisponível ao gerar NF-e | Sem rede ao clicar em gerar, nas telas de venda (`UGeVendaGerarNFe`) e de entrada (`View.Entrada.GerarNFE`) | Aviso "Serviço Inoperante!" com o motivo 4 e o "Detalhe do erro", **sem** a tela crua de timeout | |
+| 14 | Serviço indisponível na manifestação | Sem rede ao manifestar uma chave na importação (`View.NFE.Importar`) | Mesmo aviso do cenário 13; não manifesta nem baixa o XML | |
 
 ## Pontos para observar
 
-- **Mensagem de timeout do StatusServico** (`NfeStatusServico4`, erro 12002) na tela de NF-e: ainda pode aparecer, porque o `StatusServico` em `UGeVendaGerarNFe.pas` (≈ linha 330) **não foi alterado** (ver `PENDENCIAS.md`). Se aparecer, anotar se foi na primeira tentativa ou após uma rejeição.
+- **Mensagem de timeout do StatusServico** (`NfeStatusServico4`, erro 12002): as telas de venda, de entrada (`View`) e de importação (`View`) agora estão protegidas. Se a tela crua ainda aparecer, anotar em qual tela e se foi na primeira tentativa ou após uma rejeição. As telas antigas `UGeEntradaEstoqueGerarNFe` e `UGeImportarNFE` **não** foram alteradas.
 - **Nota 649 / rejeição 232:** consultar o CNPJ 05.105.127/0001-99 no SINTEGRA-PA ou em `https://dfe-portal.svrs.rs.gov.br/Nfe/Ccc` e verificar se possui IE ativa.
 - **INI das estações:** conferir a chave `VersaoNFe` (a NFC-e agora usa `ve400` fixo, mas outras telas ainda leem esse valor).
 - **Entrada denegada:** confirmar se o novo comportamento (retornar `True` com `Denegada` quando a empresa permite) é o desejado.

@@ -4,12 +4,14 @@ Itens levantados durante a análise e **ainda não aplicados**. Avaliar após os
 
 ## Prioridade alta
 
-1. **Commit das alterações em `Sys/UDMNFe.pas`.** Fazer depois da validação no cliente.
-2. **`StatusServico` sem proteção na tela de NF-e de saída.** `Sys/UGeVendaGerarNFe.pas`, ≈ linha 330:
-   ```pascal
-   if not DMNFe.ACBrNFe.WebServices.StatusServico.Executar then
-   ```
-   Uma falha de comunicação gera exceção (não retorna `False`), e aparece a mensagem crua de timeout em vez do aviso "Serviço Inoperante!". Envolver em `try/except`. Verificar também as telas de entrada (`UGeEntradaEstoqueGerarNFe.pas`, `View/View.Entrada.GerarNFE.pas`).
+1. **Commit das alterações** em `Sys/UDMNFe.pas`, `Sys/UGeVendaGerarNFe.pas`, `Sys/View/View.Entrada.GerarNFE.pas` e `Sys/View/View.NFE.Importar.pas`. Fazer depois da validação no cliente.
+2. **`StatusServico` sem proteção** (uma falha de comunicação gera exceção, não retorna `False`, e aparece a mensagem crua de timeout em vez do aviso "Serviço Inoperante!"):
+   - ✅ `Sys/UGeVendaGerarNFe.pas` (venda): protegido com `try/except` em 10/12/2026 e compilado.
+   - ✅ `Sys/View/View.Entrada.GerarNFE.pas` (entrada): protegido com `try/except` em 10/12/2026 e compilado.
+   - ⏭️ `Sys/UGeEntradaEstoqueGerarNFe.pas`: **não alterar**. Unit em descontinuação (substituída por `View/View.Entrada.GerarNFE.pas`).
+   - ✅ `Sys/View/View.NFE.Importar.pas` (`btnManifestoClick`, manifestação do destinatário): protegido com `try/except` em 10/12/2026 e compilado.
+   - ⏭️ `Sys/UGeImportarNFE.pas` (≈ linha 513): mesmo problema, **não alterado** (tela antiga; a correção foi feita só na `View`).
+   - ✅ `System_PDV/UPrinc.pas` (≈ linha 620): já protegido.
 3. **Timeout do ACBr.** `LerConfiguracao` não define `ACBrNFe.Configuracoes.WebServices.TimeOut`; vale o padrão de **5000 ms**. Sugestão: 30000 (ou tornar configurável no INI).
 
 ## Prioridade média
