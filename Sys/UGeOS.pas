@@ -755,8 +755,17 @@ uses
   
 *)
 
+(*
+  IMR - 11/12/2026 :
+    O data module "DMNFSe" (impressão de OS, orçamento e cupom) deixou de ser
+    criado na abertura do SGI e passa a ser criado aqui, na primeira vez em que a
+    tela de OS é aberta. Esta tela é a única que o utiliza.
+*)
 procedure TfrmGeOS.FormCreate(Sender: TObject);
 begin
+  if not Assigned(DMNFSe) then
+    DMNFSe := TDMNFSe.Create(Application);
+
   sGeneratorName := 'GEN_OS_' + FormatFloat('0000', YearOf(GetDateDB));
   CriarGenerator(sGeneratorName, 0);
 

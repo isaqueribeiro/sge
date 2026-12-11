@@ -147,6 +147,56 @@ Em 11/12/2026, 13:36, o DFM foi salvo pela IDE com **`Scaled = False`** (e `View
 | S3 | `InstalarFonteWindows`: trocar a busca em `Screen.Fonts` por `AddFontResourceEx(..., FR_PRIVATE)` direto quando o arquivo existir | Evita a enumeração de fontes | Baixo |
 | S4 | Faixa listrada desenhada no `OnPaint` em vez de ~45 `TShape` (parte do item 8) | Pequeno no tempo; resolve V1 | Médio (visual dos 4 sistemas) |
 
+## 5.3 Análise da inicialização do SGI (`System_SGI/SGI.dpr`, 11/12/2026)
+
+```
+SplashShow(Application);
+Application.CreateForm(TDMRecursos, DMRecursos);
+Application.CreateForm(TDMBusiness, DMBusiness);
+Application.CreateForm(TDMNFe, DMNFe);
+Application.CreateForm(TDMNFSe, DMNFSe);
+Application.CreateForm(TDMDados, DMDados);
+SplashFree;
+if ExecutarLogin() then
+  Application.CreateForm(TfrmPrinc, frmPrinc);
+```
+
+### O que o SGI já ganha só por recompilar (units compartilhadas, commit `2815b210`)
+
+| Item | Onde |
+|---|---|
+| 1 – sem `Sleep(500)` | `UDMRecursos.SplashShow` |
+| 4 – competências com uma contagem | `UDMBusiness` |
+| 5 – licença em memória | `Controller.Licenca` |
+| 7 – versão em memória e mensagens no splash | `Controller.Versao`, `View.PadraoAbertura` |
+| 0/S0 – medição do splash e do `DMBusiness` | `UDMRecursos`, `UDMBusiness`. Mas o `.dpr` do SGI não tem as chamadas, e como `ExecutarLogin` não encerra mais o registro, cada logoff/login grava mais uma linha |
+
+### O que é próprio do `.dpr` do SGI
+
+| DM | Situação | Uso antes do login |
+|---|---|---|
+| `TDMRecursos` | Igual ao SGE (8 image lists, 484 imagens) | **Nenhum**: `View.Login.dfm`, `View.Abertura.dfm`, `UDMNFSe.dfm` e `SGE.Model.Dados.dfm` do SGI não referenciam `DMRecursos` |
+| `TDMBusiness` | Igual ao SGE | Necessário |
+| `TDMNFe` | Igual ao SGE (maior custo) | Bloqueado até o commit da NF-e |
+| `TDMNFSe` | `UDMNFSe.dfm` de 160 KB: 3 `TfrxReport` (OS, orçamento, cupom pooler) + 10 queries/datasets; sem `OnCreate` | **Nenhum.** Única referência ao global `DMNFSe.` em todo o código: `Sys/UGeOS.pas` ≈ 4395 (`ImprimirCupomNaoFiscalOS`). `UGeOS` só faz parte do SGI |
+| `TDMDados` | `SGE.Model.Dados`: só `TFDConnection` (não conectada, parâmetros fixos do DFM), drivers, transação e script. Criação barata | **Nenhum, e na prática sem uso**: só `TModelConexaoDataSet` o referencia, e `TModelConexaoFactory.DataSet` / `TControllerConexao` não são chamados em lugar nenhum. O SGE e o SGO já vivem sem ele |
+
+### Observação visual
+
+O SGI já resolve o V2 (descrição invisível): `View.Login.FormCreate` e `View.Abertura.FormCreate` do SGI fazem `lblSystemDescription.Font.Color := lblSystemName.Font.Color` quando não há círculos. É a mesma correção a levar para o SGE.
+
+### Proposta para o SGI
+
+| Pri. | Item | Arquivos | Ganho | Risco |
+|---|---|---|---|---|
+| G1 | Medição no `SGI.dpr`, igual ao SGE (incluindo `TempoInicializacao('TfrmPrinc criado', True)`, que também elimina as linhas extras no logoff/login) | `SGI.dpr` | Saber onde está o tempo no SGI | Muito baixo |
+| G2 | `TDMRecursos` depois do login e fonte Bauhaus antes do splash (S1) | `SGI.dpr` | ~0,45–0,9 s antes do login (o custo passa para depois do "Entrar") | Baixo (pré-login conferido) |
+| G3 | Tirar `TDMDados` do auto-create | `SGI.dpr` | Pequeno | Baixo (sem uso efetivo); manter a unit no `uses` |
+| G4 | `TDMNFSe` sob demanda: tirar do auto-create e, em `UGeOS` antes de `DMNFSe.ImprimirCupomNaoFiscalOS`, criar se `not Assigned(DMNFSe)` | `SGI.dpr`, `Sys/UGeOS.pas` | Criação de 3 relatórios FastReport e ~10 datasets | Baixo/médio: única referência ao global conferida; testar a impressão de cupom da OS |
+| G5 | `TDMNFe` sob demanda | — | Maior ganho | Alto; mesmo bloqueio do item 9 |
+
+Arquivos do SGI hoje sem alteração local (só `System_SGI/View/View.CotacaoCompra.dfm` está modificado, salvo pela IDE). `SGI.dpr` em cp1252 com CRLF.
+
 ## 6. O que foi alterado
 
 **11/12/2026 — itens 0, 1 e 2.** Sem commit e **não compilado** (compilar no Delphi). Codificação cp1252 e CRLF preservados.
@@ -196,6 +246,15 @@ Conferido antes de mover o `TDMRecursos`: nenhum DFM criado antes do login (`UDM
 | `Sys/View/View.PadraoAbertura.pas` | `SetMensagem` cria (uma vez) um `TLabel` em tempo de execução, alinhado embaixo logo acima de `lblVersion`, com a mesma fonte, e mostra a mensagem com `Update` imediato. **Continua chamando `LoadInformation`**: o splash é criado antes da licença ser carregada, e é essa chamada que preenche "Licenciado para ..." depois do `DMBusiness` (agora barata) |
 
 Efeito: as mensagens "Conectando-se à base de dados...", "Atualizando base de dados..." e "Carregando parâmetros para emissão de NF-e..." passam a aparecer no splash dos 4 sistemas. Conferir a posição visualmente (não sobrepor a faixa inferior nem o logo).
+
+**11/12/2026 — SGI, itens G1 a G4 (seção 5.3).** Compilado e commitado.
+
+| Item | Arquivo | Alteração |
+|---|---|---|
+| G1 | `System_SGI/SGI.dpr` | Mesmas medições do SGE (`SGI: início` … `TfrmPrinc criado`, que encerra o registro) |
+| G2 | `System_SGI/SGI.dpr` | Fonte Bauhaus antes do `SplashShow`; `TDMRecursos` criado dentro do `if ExecutarLogin()`, antes do `TfrmPrinc` |
+| G3 | `System_SGI/SGI.dpr` | `CreateForm(TDMDados)` comentado (unit mantida no `uses`) |
+| G4 | `System_SGI/SGI.dpr`, `Sys/UGeOS.pas` | `CreateForm(TDMNFSe)` comentado; `TfrmGeOS.FormCreate` cria `DMNFSe := TDMNFSe.Create(Application)` se ainda não existir. Todos os usos do global (`with DMNFe, DMNFSe` em `nmImprimirOrcamentoClick` e `nmImprimirOSClick`, e `ImprimirCupomNaoFiscalOS` no faturamento) são métodos do `TfrmGeOS`; nenhum DFM referencia `DMNFSe` |
 
 Efeito colateral do S0 em PDV, SGI e SGO: como `ExecutarLogin` não encerra mais o registro e esses `.dpr` não foram instrumentados, cada logoff/login nesses sistemas grava mais uma linha "Tela de login criada" no log. Inofensivo; some quando a medição for retirada.
 

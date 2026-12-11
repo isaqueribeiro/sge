@@ -371,22 +371,47 @@ uses
 {$R *.res}
 
 begin
+  // IMR - 11/12/2026 : Registro do tempo de cada etapa da abertura em "_log\inicializacao_AAAA-MM.log"
+  TempoInicializacao('SGI: início');
+
   FileINI := TIniFile.Create( ExtractFilePath(ParamStr(0)) + 'Conexao.ini' );
+  TempoInicializacao('Conexao.ini');
 
   Application.Initialize;
   Application.Title := 'SGI | Sistema Integrado de Gestão Industrial';
+  TempoInicializacao('Application.Initialize');
+
+  // IMR - 11/12/2026 : Fonte do splash e do login instalada antes de criá-los
+  //   (antes era instalada só no TDMRecursos.DataModuleCreate, depois do splash).
+  InstalarFonteWindows(SYS_BAUHS93, SYS_BAUHS93_DESCRIPTION);
+  TempoInicializacao('Fonte Bauhaus 93');
 
   SplashShow(Application);
+  TempoInicializacao('Splash: Update');
 
-  Application.CreateForm(TDMRecursos, DMRecursos);
+  // IMR - 11/12/2026 : TDMRecursos (image lists) criado só depois do login, logo
+  //   antes da tela principal: nada antes do login usa o data module.
+  //Application.CreateForm(TDMRecursos, DMRecursos);
   Application.CreateForm(TDMBusiness, DMBusiness);
+  TempoInicializacao('TDMBusiness criado');
   Application.CreateForm(TDMNFe, DMNFe);
-  Application.CreateForm(TDMNFSe, DMNFSe);
-  Application.CreateForm(TDMDados, DMDados);
+  TempoInicializacao('TDMNFe criado');
+  // IMR - 11/12/2026 : TDMNFSe criado sob demanda pela tela de OS (TfrmGeOS.FormCreate),
+  //   única que o usa. TDMDados removido: só é referenciado por TModelConexaoDataSet,
+  //   que não é usado.
+  //Application.CreateForm(TDMNFSe, DMNFSe);
+  //Application.CreateForm(TDMDados, DMDados);
   SplashFree;
+  TempoInicializacao('SplashFree');
 
   if ExecutarLogin() then
+  begin
+    TempoInicializacao('Login confirmado (inclui digitação)');
+    Application.CreateForm(TDMRecursos, DMRecursos);
+    TempoInicializacao('TDMRecursos criado');
     Application.CreateForm(TfrmPrinc, frmPrinc);
+    TempoInicializacao('TfrmPrinc criado', True);
+  end;
 
   Application.Run;
 end.

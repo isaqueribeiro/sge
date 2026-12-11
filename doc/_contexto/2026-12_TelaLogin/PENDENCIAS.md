@@ -16,6 +16,11 @@ A numeração segue a proposta do `README.md`, seção 5. Itens 0, 1 e 2 aplicad
 - [ ] Tela "Sobre" (`ShowAbout`, mesmo `View.Abertura`): descrição em branco sobre a faixa listrada e "Comerciall"; a mesma descrição com erro aparece no rodapé da tela principal (texto vem da versão/personalização). Tratar junto com V2/V3.
 - [ ] **`Scaled = False` em `View.PadraoAbertura.dfm`** (salvo pela IDE em 11/12/2026, 13:36, fora destas alterações): confirmar com o usuário se é intencional; afeta splash e login dos 4 sistemas.
 
+- [x] **Inicialização do SGI** analisada em 11/12/2026 (`README.md`, seção 5.3). **G1–G4 aplicados** em 11/12/2026 (`SGI.dpr`, `UGeOS.pas`), compilados e commitados; G5 bloqueado como o item 9.
+- [ ] Testar no SGI: ✅ abertura até a tela principal (log, 15:13). Faltam logoff/login e a tela de OS — imprimir orçamento, imprimir OS e faturar com cupom não fiscal automático.
+- [ ] **Tela "Ordens de Serviços" (SGI) não abre: "Database not assigned"** (print do usuário, 11/12/2026, 15:17). **Defeito anterior, sem relação com G4**: `TfrmGeOS` (`Sys/UGeOS.*`) ainda usa IBX — `IbDtstTabela` herdado e mais 7 `TIBDataSet` (`cdsOSEquipamentos`, `cdsOSFormaPagto`, `cdsOSServicos`, `cdsOSProdutos`, `cdsOSTecnicos`, `qryTitulos`, `cdsOSEventos`) — sem `Database` no DFM, e a atribuição `IbDtstTabela.Database := DMBusiness.ibdtbsBusiness` está comentada em `Sys/lib/UGrPadraoCadastro.pas` (≈ 228); o `DMBusiness` não tem mais componente IBX. O `DMNFSe` (só FireDAC) é criado antes e não gera esse erro. A tela precisa ser migrada para FireDAC (ou para uma `View` nova). Enquanto isso, o teste do G4 (impressões da OS) fica pendente.
+- [ ] Levar para o SGE a correção do V2 que o SGI já tem (`lblSystemDescription.Font.Color := lblSystemName.Font.Color` no `FormCreate` do login e da abertura).
+
 ## Aguardando decisão do usuário
 
 - [x] **0** Medição com `TStopwatch` → `_log\inicializacao_AAAA-MM.log`. Compilado e executado em 11/12/2026; primeira medição em `TESTES.md`. Falta medir fora da IDE e no cliente.

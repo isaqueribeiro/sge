@@ -78,6 +78,24 @@ Compilação conferida (`.dcu` com `CarregarInformacaoVersao` e `FLblMensagem`).
 
 Print do usuário do splash: "Licenciado para DEMONSTRAÇÃO" (nome padrão antes da carga da licença) e **sem mensagem**. É o estado esperado nos primeiros ~2,7 s; durante o `TDMNFe` deveria aparecer "Licenciado para J. R. COMÉRCIO" e "Carregando parâmetros para emissão de NF-e...". **Confirmado** pelo usuário (segundo print): o splash passou a "Licenciado para J. R. COMÉRCIO" e mostrou "Conectando-se à base de dados...". Porém a mensagem ficou **entre** a versão e o copyright. Ajustado em 11/12/2026 (`Top := 0` e `Parent` antes do `Align := alBottom`, para empilhar acima de `lblVersion`). Compilado e **confirmado** pelo usuário: "Carregando parâmetros para emissão de NF-e..." aparece acima da linha de versão. Falta conferir o splash no PDV, SGI e SGO.
 
+### SGI: primeira medição com G1–G4 (11/12/2026, 15:13, base "dimensao")
+
+Compilado e executado até a tela principal (prints do usuário: splash com mensagem, login, tela principal com ícones, "Sobre"). Nenhum `TDMNFSe`/`TDMDados` na abertura.
+
+| Etapa | ms |
+|---|---:|
+| Conexao.ini + Application.Initialize | 108 |
+| Fonte Bauhaus 93 | 10 |
+| Splash (criado 154 + Show 242 + Update 167) | 563 |
+| DMBusiness (todas as etapas; competências 42 ms) | 974 |
+| **TDMNFe** | **4.150** (69% até o login) |
+| SplashFree + tela de login | 247 |
+| **Até a tela de login** | **6.052** |
+| TDMRecursos (depois do login) | 367 |
+| TfrmPrinc | 1.428 |
+
+Falta testar no SGI: logoff/login e a tela de OS (imprimir orçamento, imprimir OS, faturar com cupom automático), que agora cria o `DMNFSe`.
+
 ### Tabela para as próximas medições
 
 | Etapa | Antes (ms) | Depois (ms) |
