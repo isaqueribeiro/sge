@@ -14,7 +14,7 @@ A numeração segue a proposta do `README.md`, seção 5. Itens 0, 1 e 2 aplicad
 - [ ] Testar S1: ✅ login e tela principal com ícones (11/12/2026, 14:23). Faltam logoff/login pelo menu e telas com image lists (cadastros, vendas).
 - [ ] **`TfrmPrinc` leva ~2,1 s para ser criado** depois do login (`TESTES.md`, quarta medição). Analisar.
 - [ ] Tela "Sobre" (`ShowAbout`, mesmo `View.Abertura`): descrição em branco sobre a faixa listrada e "Comerciall"; a mesma descrição com erro aparece no rodapé da tela principal (texto vem da versão/personalização). Tratar junto com V2/V3.
-- [ ] **`Scaled = False` em `View.PadraoAbertura.dfm`** (salvo pela IDE em 11/12/2026, 13:36, fora destas alterações): confirmar com o usuário se é intencional; afeta splash e login dos 4 sistemas.
+- [x] **`Scaled = False` em `View.PadraoAbertura.dfm`** (e em `System_SGI/UPrinc.dfm`; `View.Login.dfm` sem `PixelsPerInch`): **mantido por decisão do usuário** em 11/12/2026 e commitado. Splash e login não escalam com a escala do Windows acima de 100% (4 sistemas).
 
 - [x] **Inicialização do SGI** analisada em 11/12/2026 (`README.md`, seção 5.3). **G1–G4 aplicados** em 11/12/2026 (`SGI.dpr`, `UGeOS.pas`), compilados e commitados; G5 bloqueado como o item 9.
 - [ ] Testar no SGI: ✅ abertura até a tela principal (log, 15:13). Faltam logoff/login e a tela de OS — imprimir orçamento, imprimir OS e faturar com cupom não fiscal automático.
@@ -27,7 +27,7 @@ A numeração segue a proposta do `README.md`, seção 5. Itens 0, 1 e 2 aplicad
 - [x] **1** Remover `Sleep(500)` do `SplashShow`. Compilado e executado em 11/12/2026.
 - [x] **2** Tirar os DMs de impressão do SGI do auto-create do SGE. Compilado e executado em 11/12/2026; falta testar a impressão de cotação/solicitação no SGE.
 - [x] **Commit** dos itens 0–2, 4, 5, 7, S0 e S1 em 11/12/2026, separado da correção de NF-e. **Não incluído:** `Sys/View/View.PadraoAbertura.dfm` (`Scaled = False` salvo pela IDE) e `System_SGE/View/View.Login.dfm` (sem `PixelsPerInch`), aguardando decisão do usuário.
-- [ ] **3** CST PIS/COFINS sob demanda — escolher entre (a) upgrade, (b) contar e gravar só se faltar, (c) `EXECUTE BLOCK` com um commit. **Bloqueado** até o commit da correção de NF-e (`Sys/UDMNFe.*`).
+- [ ] **3** CST PIS/COFINS sob demanda — escolher entre (a) upgrade, (b) contar e gravar só se faltar, (c) `EXECUTE BLOCK` com um commit. Era bloqueado pela correção de NF-e, **commitada em 11/12/2026** (`a08bd848`): pode ser retomado.
 - [x] **4** Competências: uma consulta; `EXECUTE BLOCK` com um commit só se faltar alguma (`GerarCompetenciasPeriodo`). Aplicado em 11/12/2026; falta compilar, medir e testar o cenário 12 do `TESTES.md`.
 - [x] **5** Licença em memória (`TMemIniFile`), sem `_temp.ini`, em `Controller.Licenca.pas` (`CarregarDados` e `LicencaValida`). Compilado e executado em 11/12/2026 com licença válida, sem `_temp.ini`; faltam os outros casos do cenário 14 (vencida, sem licença, carregar arquivo novo) e o 15.
 - [ ] **5.1** `TDMBusiness.NovaLicencaDisponivel` (`UDMBusiness.pas` ≈ 5399, chamada pelo `UPrinc` do SGE, SGI e SGO depois do login) ainda grava `_temp.ini`. Além disso, se o arquivo de licença do INI não existir, o `finally` testa `Assigned(ini)`/`Assigned(Arquivo)` com variáveis locais **não inicializadas** (pode gerar violação de acesso). Proposta: mesma troca por `TMemIniFile` e inicializar as variáveis com `nil`. Fora do caminho até o login; não alterado.

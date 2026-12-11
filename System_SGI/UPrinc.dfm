@@ -12,6 +12,7 @@ object frmPrinc: TfrmPrinc
   Font.Name = 'MS Sans Serif'
   Font.Style = []
   Position = poDesktopCenter
+  Scaled = False
   OnActivate = FormActivate
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate

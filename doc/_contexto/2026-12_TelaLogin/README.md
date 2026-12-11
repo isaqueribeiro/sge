@@ -135,7 +135,7 @@ Entre a linha "SGE: início" e "SplashShow" estão: `TIniFile.Create('Conexao.in
 
 ### Observação: alteração do usuário em `View.PadraoAbertura.dfm`
 
-Em 11/12/2026, 13:36, o DFM foi salvo pela IDE com **`Scaled = False`** (e `View.Login.dfm` sem `PixelsPerInch`). Com isso o splash e o login **não escalam** em monitores com escala acima de 100%: tudo fica no tamanho de 96 DPI (menor, mas sem desalinhar a faixa). Vale para SGE, PDV, SGI e SGO. Confirmar se foi intencional (tentativa de corrigir V1).
+Em 11/12/2026, 13:36, o DFM foi salvo pela IDE com **`Scaled = False`** (e `View.Login.dfm` sem `PixelsPerInch`). Com isso o splash e o login **não escalam** em monitores com escala acima de 100%: tudo fica no tamanho de 96 DPI (menor, mas sem desalinhar a faixa). Vale para SGE, PDV, SGI e SGO. **Decisão do usuário (11/12/2026): manter.** Commitado junto com `System_SGI/UPrinc.dfm`, que recebeu a mesma alteração.
 
 ### Proposta
 

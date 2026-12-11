@@ -12,6 +12,7 @@ object FrmPadraoAbertura: TFrmPadraoAbertura
   Font.Name = 'Tahoma'
   Font.Style = []
   Position = poDesktopCenter
+  Scaled = False
   OnCreate = FormCreate
   OnKeyDown = FormKeyDown
   OnShow = FormShow
@@ -49,8 +50,6 @@ object FrmPadraoAbertura: TFrmPadraoAbertura
     Font.Style = [fsBold]
     ParentFont = False
     WordWrap = True
-    ExplicitLeft = 33
-    ExplicitTop = 337
     ExplicitWidth = 498
   end
   object lblVersion: TLabel
@@ -71,8 +70,6 @@ object FrmPadraoAbertura: TFrmPadraoAbertura
     Font.Name = 'Tahoma'
     Font.Style = []
     ParentFont = False
-    ExplicitLeft = 33
-    ExplicitTop = 321
     ExplicitWidth = 314
   end
   object btnFechar: TSpeedButton
