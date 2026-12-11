@@ -3,17 +3,17 @@ unit UGrAtualizarSistemas;
 interface
 
 uses
-  blcksock,
   Winapi.ShellAPI,
-  ACBrDownloadClass,
+  // IMR - 11/12/2026 : Download pelo THTTPClient (HTTPS nativo do Windows), no lugar do TACBrDownload
+  System.Net.HttpClient,
+  System.Net.URLClient,
 
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, ACBrBase, ACBrDownload, Vcl.ComCtrls, Vcl.Buttons,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.ComCtrls, Vcl.Buttons,
   Vcl.ExtCtrls, dxGDIPlusClasses;
 
 type
   TFrmAtualizarSistemas = class(TForm)
-    ACBrDownload: TACBrDownload;
     PrgBrDownloads: TProgressBar;
     lConnectionInfo: TLabel;
     bDownload: TBitBtn;
@@ -27,20 +27,20 @@ type
     mmInforme: TMemo;
     ImgCompany: TImage;
     procedure FormCreate(Sender: TObject);
-    procedure ACBrDownloadHookMonitor(Sender: TObject; const BytesToDownload, BytesDownloaded: Integer;
-      const AverageSpeed: Double; const Hour, Min, Sec: Word);
-    procedure ACBrDownloadHookStatus(Sender: TObject; Reason: THookSocketReason; const BytesToDownload,
-      BytesDownloaded: Integer);
     procedure bDownloadClick(Sender: TObject);
     procedure bPauseClick(Sender: TObject);
     procedure bStopClick(Sender: TObject);
-    procedure ACBrDownloadAfterDownload(Sender: TObject);
   private
     { Private declarations }
     aSistemasAgil     ,
     aArquivosInfoHTTP ,
     aListaArquivosURL : TStringList;
     FPastaBackup : String;
+    FErrosDescompactacao : String;
+    FErrosDownload : String;
+    FArquivoAtual  : String;
+    FCancelar      : Boolean;
+    FUltimaTela    : Cardinal;
 
     procedure GerarListaSistemasAgil;
     procedure BaixarVersaoInfo;
@@ -54,6 +54,11 @@ type
     procedure BaixarArquivos;
     procedure BaixandoArquivos;
     procedure ArquivosBaixados(Sender: TObject);
+    procedure ObterPastasSchemas(const aPastas : TStrings);
+    procedure DescompactarArquivo(const aFileName : TFileName);
+    procedure ReceberDados(const Sender: TObject; AContentLength: Int64; AReadCount: Int64; var AAbort: Boolean);
+
+    function BaixarHTTP(const aUrl, aArquivo : String; out aErro : String) : Boolean;
 
     function ExisteConexaoComInternet : Boolean;
     function ObterDiretorioExecutavel : String;
@@ -79,6 +84,9 @@ implementation
 
 uses
     WinInet
+  , System.IniFiles
+  , System.StrUtils
+  , System.Zip
   , UConstantesDGE
   , UFuncoes;
 
@@ -129,7 +137,8 @@ var
   aSistemaParaAtualizar : String;
   I : Integer;
 begin
-  aSistemaParaAtualizar := Trim(ParamStr(1)) + '.exe';
+  //aSistemaParaAtualizar := Trim(ParamStr(1)) + '.exe';
+  aSistemaParaAtualizar := ObterDiretorioExecutavel + Trim(ParamStr(1)) + '.exe'; // IMR - 11/12/2026 : Pasta do executável, não a pasta de trabalho
 
   aSistemasAgil.Clear;
 
@@ -283,13 +292,15 @@ function TFrmAtualizarSistemas.PrecisaAtualizarSistema: Boolean;
 var
   aSistema : String;
 begin
-  aSistema := Trim(ParamStr(1)) + '.exe';
+  //aSistema := Trim(ParamStr(1)) + '.exe';
+  aSistema := ObterDiretorioExecutavel + Trim(ParamStr(1)) + '.exe'; // IMR - 11/12/2026 : Pasta do executável, não a pasta de trabalho
   if not FileExists(aSistema) then
     Result := False
    else
     Result := GetExeVersionID(aSistema) < ObterIdVersaoHTTP(ObterVersaoHTTP(aSistema));
 end;
 
+{*
 procedure TFrmAtualizarSistemas.ACBrDownloadAfterDownload(Sender: TObject);
 var
   aFileOLD ,
@@ -376,7 +387,118 @@ begin
     end;
   end);
 end;
+*}
 
+function TFrmAtualizarSistemas.BaixarHTTP(const aUrl, aArquivo: String; out aErro: String): Boolean;
+(*
+  IMR - 11/12/2026 :
+    Substitui o TACBrDownload (Synapse). O THTTPClient usa o WinHTTP do Windows: HTTPS sem as DLLs do
+    OpenSSL, redirecionamentos (301/302) e proxy do Windows.
+    O conteúdo é gravado em "<arquivo>.part" e só substitui o arquivo final quando o servidor responde
+    200 com o tamanho informado. Em caso de falha retorna False e descreve o erro em aErro; o arquivo
+    existente não é alterado.
+    Executado nas threads de download (BaixandoVersaoInfo e BaixandoArquivos).
+*)
+var
+  aHTTP     : THTTPClient;
+  aResposta : IHTTPResponse;
+  aStream   : TFileStream;
+  aTemp     : String;
+  aTamanho  : Int64;
+begin
+  Result   := False;
+  aErro    := EmptyStr;
+  aTemp    := aArquivo + '.part';
+  aTamanho := 0;
+
+  aHTTP := THTTPClient.Create;
+  try
+    try
+      aHTTP.HandleRedirects   := True;
+      aHTTP.ConnectionTimeout := 30000;  // 30 segundos
+      aHTTP.ResponseTimeout   := 300000; // 5 minutos
+      aHTTP.OnReceiveData     := ReceberDados;
+
+      if FileExists(aTemp) then
+        DeleteFile(aTemp);
+
+      aStream := TFileStream.Create(aTemp, fmCreate);
+      try
+        aResposta := aHTTP.Get(aUrl, aStream);
+        aTamanho  := aStream.Size;
+      finally
+        aStream.Free;
+      end;
+
+      if FCancelar then
+        aErro := 'Download cancelado.'
+      else
+      if (aResposta.StatusCode <> 200) then
+        aErro := Format('O servidor respondeu %d - %s.', [aResposta.StatusCode, aResposta.StatusText])
+      else
+      if (aResposta.ContentLength > 0) and (aResposta.ContentLength <> aTamanho) then
+        aErro := Format('Download incompleto (%d de %d bytes).', [aTamanho, aResposta.ContentLength])
+      else
+      if FileExists(aArquivo) and (not DeleteFile(aArquivo)) then
+        aErro := 'Não foi possível substituir o arquivo (arquivo em uso?).'
+      else
+      if not RenameFile(aTemp, aArquivo) then
+        aErro := 'Não foi possível gravar o arquivo.'
+      else
+        Result := True;
+    except
+      On E : Exception do
+        if FCancelar then
+          aErro := 'Download cancelado.'
+        else
+          aErro := E.Message;
+    end;
+  finally
+    aHTTP.Free;
+
+    if FileExists(aTemp) then
+      DeleteFile(aTemp);
+  end;
+end;
+
+procedure TFrmAtualizarSistemas.ReceberDados(const Sender: TObject; AContentLength: Int64; AReadCount: Int64;
+  var AAbort: Boolean);
+(*
+  IMR - 11/12/2026 :
+    Progresso do THTTPClient (substitui ACBrDownloadHookMonitor/ACBrDownloadHookStatus). Executado na
+    thread de download: a tela é atualizada por TThread.Synchronize, no máximo a cada 200 ms.
+*)
+var
+  aAgora : Cardinal;
+  aTotal ,
+  aLido  : Int64;
+begin
+  AAbort := FCancelar;
+
+  aAgora := TThread.GetTickCount;
+  if ((aAgora - FUltimaTela) < 200) and ((AContentLength <= 0) or (AReadCount < AContentLength)) then
+    Exit;
+
+  FUltimaTela := aAgora;
+  aTotal := AContentLength;
+  aLido  := AReadCount;
+
+  TThread.Synchronize(nil, procedure
+  begin
+    LblFileDownload.Caption := FArquivoAtual;
+
+    if (aTotal > 0) then
+    begin
+      PrgBrDownloads.Max      := 100;
+      PrgBrDownloads.Position := Trunc(aLido * 100 / aTotal);
+    end;
+
+    lConnectionInfo.Caption := FormatFloat('###,###,##0', aLido / 1024) + ' / ' +
+                               FormatFloat('###,###,##0', aTotal / 1024) + ' KB';
+  end);
+end;
+
+{*
 procedure TFrmAtualizarSistemas.MontarListaURL;
 var
   I : Integer;
@@ -396,6 +518,39 @@ begin
   finally
     aListaArquivosURL.EndUpdate;
     PrgBrArquivos.Max := I; //Pred(aListaArquivosURL.Count);
+  end;
+end;
+*}
+
+procedure TFrmAtualizarSistemas.MontarListaURL;
+(*
+  IMR - 11/12/2026 :
+    O máximo da barra de arquivos passa a ser a quantidade de URLs (antes usava a variável do laço
+    após o laço) e a lista de cada .inf é liberada.
+*)
+var
+  I : Integer;
+  aListaURL : TStringList;
+begin
+  aListaArquivosURL := TStringList.Create;
+  try
+    aListaArquivosURL.BeginUpdate;
+    aListaArquivosURL.Clear;
+
+    for I := 0 to Pred(ArquivosInfoHTTP.Count) do
+    begin
+      aListaURL := ObterListaURLArquivosHTTP(ArquivosInfoHTTP.Strings[I]);
+      try
+        if (aListaURL.Count > 0) then
+          aListaArquivosURL.AddStrings( aListaURL );
+      finally
+        aListaURL.Free;
+      end;
+    end;
+  finally
+    aListaArquivosURL.EndUpdate;
+    PrgBrArquivos.Max      := aListaArquivosURL.Count;
+    PrgBrArquivos.Position := 0;
   end;
 end;
 
@@ -453,6 +608,7 @@ begin
   aThread.Start;
 end;
 
+{*
 procedure TFrmAtualizarSistemas.BaixandoArquivos;
 var
   I : Integer;
@@ -475,6 +631,9 @@ begin
     ACBrDownload.DownloadDest    := '.\';
 
     ACBrDownload.StartDownload;
+
+    // IMR - 11/12/2026 : Pacotes *.zip baixados são descompactados automaticamente
+    DescompactarArquivo(ExpandFileName('.\' + aFile));
 
     TThread.Synchronize(TThread.Current, procedure
     begin
@@ -499,6 +658,11 @@ begin
       if (PrgBrArquivos.Position = PrgBrArquivos.Max) then
         Application.MessageBox('Arquivos de sistema atualizados como sucesso', 'Atualizar Sistemas Ágil', MB_ICONINFORMATION);
 
+      // IMR - 11/12/2026 : Falhas na descompactação de pacotes não interrompem a atualização
+      if (FErrosDescompactacao <> EmptyStr) then
+        Application.MessageBox(PChar('Não foi possível descompactar o(s) pacote(s) abaixo:' + #13#13 + FErrosDescompactacao),
+          'Atualizar Sistemas Ágil', MB_ICONWARNING);
+
       aSistema := Trim(ParamStr(1));
       if (aSistema <> EmptyStr) then
       begin
@@ -508,6 +672,169 @@ begin
         Application.Terminate;
       end;
     end;
+  end;
+end;
+*}
+
+procedure TFrmAtualizarSistemas.BaixandoArquivos;
+(*
+  IMR - 11/12/2026 :
+    - Download pelo THTTPClient (BaixarHTTP), gravado na pasta do executável (antes, na pasta de trabalho);
+    - Arquivos "*._dll" são gravados diretamente como "*.dll" (antes a renomeação falhava quando a DLL já
+      existia e o arquivo baixado era excluído, ou seja, a DLL nunca era atualizada);
+    - Falhas de download são registradas em FErrosDownload e informadas ao final; o arquivo atual é mantido;
+    - Pacotes *.zip baixados são descompactados automaticamente (DescompactarArquivo).
+*)
+var
+  I : Integer;
+  aURL     ,
+  aFile    ,
+  aDestino ,
+  aErro    : String;
+begin
+  for I := 0 to Pred(ListaArquivosURL.Count) do
+  begin
+    if FCancelar then
+      Break;
+
+    aURL  := Trim(ListaArquivosURL.Strings[I]);
+    aFile := Copy(aURL, LastDelimiter('/', aURL) + 1, MaxInt);
+
+    // Artifício para os servidores que bloqueiam a publicação de *.dll
+    if SameText(ExtractFileExt(aFile), '._dll') then
+      aFile := ChangeFileExt(aFile, '.dll');
+
+    aDestino      := ObterDiretorioExecutavel + aFile;
+    FArquivoAtual := aFile;
+
+    BackupArquivo(FPastaBackup, aDestino);
+
+    if BaixarHTTP(aURL, aDestino, aErro) then
+      DescompactarArquivo(aDestino)
+    else
+      FErrosDownload := FErrosDownload + aFile + ': ' + aErro + #13;
+
+    TThread.Synchronize(nil, procedure
+    begin
+      PrgBrArquivos.Position := I + 1;
+    end);
+  end;
+end;
+
+procedure TFrmAtualizarSistemas.ArquivosBaixados(Sender: TObject);
+(*
+  IMR - 11/12/2026 :
+    A mensagem de sucesso só aparece quando todos os arquivos foram baixados; caso contrário, lista os
+    arquivos com falha. O sistema é reaberto pelo caminho completo, com a pasta do executável como pasta
+    de trabalho.
+*)
+var
+  aSistema : String;
+begin
+  bDownload.Enabled := True;
+  PrgBrDownloads.Position := PrgBrDownloads.Max;
+
+  if (Sender is TThread) then
+  begin
+    if Assigned(TThread(Sender).FatalException) then
+      Application.MessageBox(PChar('Erro ao tentar baixar arquivos.' + #13 + Exception(TThread(Sender).FatalException).Message), 'Erro!', MB_ICONERROR)
+    else
+    begin
+      if FCancelar then
+        Application.MessageBox('Atualização cancelada. Os arquivos não baixados foram mantidos.', 'Atualizar Sistemas Ágil', MB_ICONWARNING)
+      else
+      if (FErrosDownload = EmptyStr) then
+        Application.MessageBox('Arquivos de sistema atualizados como sucesso', 'Atualizar Sistemas Ágil', MB_ICONINFORMATION)
+      else
+        Application.MessageBox(PChar('Não foi possível baixar o(s) arquivo(s) abaixo. As versões atuais foram mantidas.' + #13#13 +
+          FErrosDownload + #13 + 'Favor comunicar ao suporte.'), 'Atualizar Sistemas Ágil', MB_ICONWARNING);
+
+      // Falhas na descompactação de pacotes não interrompem a atualização
+      if (FErrosDescompactacao <> EmptyStr) then
+        Application.MessageBox(PChar('Não foi possível descompactar o(s) pacote(s) abaixo:' + #13#13 + FErrosDescompactacao),
+          'Atualizar Sistemas Ágil', MB_ICONWARNING);
+
+      aSistema := Trim(ParamStr(1));
+      if (aSistema <> EmptyStr) then
+      begin
+        aSistema := ObterDiretorioExecutavel + aSistema + '.exe';
+
+        ShellExecute(0, 'Open', PChar(aSistema), '', PChar(ObterDiretorioExecutavel), SW_NORMAL);
+        Application.Terminate;
+      end;
+    end;
+  end;
+end;
+
+procedure TFrmAtualizarSistemas.ObterPastasSchemas(const aPastas: TStrings);
+(*
+  IMR - 11/12/2026 :
+    Lista as pastas de schemas da NF-e configuradas no INI do sistema (chave "PathSchemas" das seções
+    "Geral" e "<CNPJ>_Geral"). Sem configuração, usa a pasta "Schemas" do diretório do executável.
+*)
+var
+  aIni    : TIniFile;
+  aSecoes : TStringList;
+  aSecao  ,
+  aPasta  : String;
+begin
+  aIni    := TIniFile.Create(ObterDiretorioExecutavel + FILE_SETTINGS_INI);
+  aSecoes := TStringList.Create;
+  try
+    aIni.ReadSections(aSecoes);
+
+    for aSecao in aSecoes do
+      if EndsText(INI_SECAO_GERAL, aSecao) then
+      begin
+        aPasta := Trim(aIni.ReadString(aSecao, 'PathSchemas', EmptyStr));
+        if (aPasta <> EmptyStr) and (aPastas.IndexOf(IncludeTrailingPathDelimiter(aPasta)) < 0) then
+          aPastas.Add(IncludeTrailingPathDelimiter(aPasta));
+      end;
+
+    if (aPastas.Count = 0) then
+      aPastas.Add(ObterDiretorioExecutavel + 'Schemas\');
+  finally
+    aSecoes.Free;
+    aIni.Free;
+  end;
+end;
+
+procedure TFrmAtualizarSistemas.DescompactarArquivo(const aFileName: TFileName);
+(*
+  IMR - 11/12/2026 :
+    Descompacta pacotes *.zip baixados na atualização e exclui o pacote em seguida.
+    - Pacotes "Schemas*.zip" : descompactados em cada pasta de schemas da NF-e configurada (ObterPastasSchemas);
+    - Demais pacotes         : descompactados no diretório do executável.
+    O conteúdo do pacote deve estar na raiz do arquivo zip (sem subpastas).
+*)
+var
+  aPastas : TStringList;
+  aPasta  : String;
+begin
+  if (not SameText(ExtractFileExt(aFileName), '.zip')) or (not FileExists(aFileName)) then
+    Exit;
+
+  aPastas := TStringList.Create;
+  try
+    try
+      if StartsText('Schemas', ExtractFileName(aFileName)) then
+        ObterPastasSchemas(aPastas)
+      else
+        aPastas.Add(ObterDiretorioExecutavel);
+
+      for aPasta in aPastas do
+      begin
+        ForceDirectories(aPasta);
+        TZipFile.ExtractZipFile(aFileName, aPasta);
+      end;
+
+      DeleteFile(aFileName);
+    except
+      On E : Exception do
+        FErrosDescompactacao := FErrosDescompactacao + ExtractFileName(aFileName) + ': ' + E.Message + #13;
+    end;
+  finally
+    aPastas.Free;
   end;
 end;
 
@@ -542,12 +869,17 @@ begin
   aThread.Start;
 end;
 
+{*
 procedure TFrmAtualizarSistemas.BaixandoVersaoInfo;
 var
   aSistema    ,
   aVersaoInfo : String;
   I : Integer;
 begin
+(*
+  IMR - 11/12/2026 :
+    Servidor de atualização alterado para gestaoagil.online, acessado por HTTPS.
+*)
   for I := 0 to SistemasAgil.Count - 1 do
   begin
     aSistema := SistemasAgil.Strings[I];
@@ -557,11 +889,52 @@ begin
       aVersaoInfo := StringReplace(aSistema, '.exe', '_Upgrade.inf', [rfReplaceAll]);
 
       //ACBrDownload.DownloadUrl     := DOWNLOAD_URL_AGIL_SOFTWARES_UPGRADE + ExtractFileName(aVersaoInfo);
-      ACBrDownload.DownloadUrl     := DOWNLOAD_URL_GERASYS_TI_DRH_UPGRADE + ExtractFileName(aVersaoInfo);
+      //ACBrDownload.DownloadUrl     := DOWNLOAD_URL_GERASYS_TI_DRH_UPGRADE + ExtractFileName(aVersaoInfo);
+      ACBrDownload.DownloadUrl     := 'https://' + DOWNLOAD_URL_GESTAO_AGIL_UPGRADE + ExtractFileName(aVersaoInfo);
       ACBrDownload.DownloadNomeArq := 'VersaoHTTP_' + ChangeFileExt(ExtractFileName(aSistema), '.inf');
       ACBrDownload.DownloadDest    := '.\';
 
       ACBrDownload.StartDownload;
+    end;
+  end;
+end;
+*}
+
+procedure TFrmAtualizarSistemas.BaixandoVersaoInfo;
+(*
+  IMR - 11/12/2026 :
+    Servidor de atualização alterado para gestaoagil.online, acessado por HTTPS.
+    Download pelo THTTPClient (BaixarHTTP), gravado na pasta do executável. Quando o arquivo de versão
+    de um sistema não pode ser baixado, a cópia local antiga é excluída (para não ser usada) e a falha
+    é registrada em FErrosDownload.
+*)
+var
+  aSistema     ,
+  aVersaoInfo  ,
+  aArquivoInfo ,
+  aErro        : String;
+  I : Integer;
+begin
+  for I := 0 to SistemasAgil.Count - 1 do
+  begin
+    if FCancelar then
+      Break;
+
+    aSistema := SistemasAgil.Strings[I];
+
+    if FileExists(aSistema) then
+    begin
+      aVersaoInfo   := StringReplace(ExtractFileName(aSistema), '.exe', '_Upgrade.inf', [rfIgnoreCase]);
+      aArquivoInfo  := ObterDiretorioExecutavel + 'VersaoHTTP_' + ChangeFileExt(ExtractFileName(aSistema), '.inf');
+      FArquivoAtual := aVersaoInfo;
+
+      if not BaixarHTTP('https://' + DOWNLOAD_URL_GESTAO_AGIL_UPGRADE + aVersaoInfo, aArquivoInfo, aErro) then
+      begin
+        if FileExists(aArquivoInfo) then
+          DeleteFile(aArquivoInfo);
+
+        FErrosDownload := FErrosDownload + aVersaoInfo + ': ' + aErro + #13;
+      end;
     end;
   end;
 end;
@@ -629,6 +1002,10 @@ begin
     aPastaBkp := ExtractFilePath(ParamStr(0)) + 'files_bkp\' + FormatDateTime('yymmdd"_"hh"h"mm', Now) + '\';
     ForceDirectories(aPastaBkp);
     FPastaBackup := aPastaBkp;
+    FErrosDescompactacao := EmptyStr;
+    FErrosDownload := EmptyStr; // IMR - 11/12/2026
+    FCancelar      := False;
+    FUltimaTela    := 0;
 
     aArquivosInfoHTTP.Clear;
     BaixarVersaoInfo;
@@ -637,12 +1014,14 @@ end;
 
 procedure TFrmAtualizarSistemas.bPauseClick(Sender: TObject);
 begin
-  ACBrDownload.DownloadStatus := TDownloadStatus.stPause;
+  //ACBrDownload.DownloadStatus := TDownloadStatus.stPause;
+  ; // IMR - 11/12/2026 : O THTTPClient não tem pausa (botão já fica oculto em FormCreate)
 end;
 
 procedure TFrmAtualizarSistemas.bStopClick(Sender: TObject);
 begin
-  ACBrDownload.DownloadStatus := TDownloadStatus.stStop;
+  //ACBrDownload.DownloadStatus := TDownloadStatus.stStop;
+  FCancelar := True; // IMR - 11/12/2026 : Interrompe o download atual e os seguintes
 end;
 
 function TFrmAtualizarSistemas.ExisteConexaoComInternet : Boolean;

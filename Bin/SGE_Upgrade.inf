@@ -1,5 +1,5 @@
 #############################################################
-#    Gerado por AGIL SOFTWARES em : 11/06/2026 17:00:00     #
+#    Gerado por AGIL SOFTWARES em : 11/12/2026 18:59:13     #
 #############################################################
 
 #message={Novos recursos disponíveis nesta versão:
@@ -11,40 +11,41 @@
 - Ajustes na geração de Recibos.
 - Outros ajustes na otimização de processos.}
 
-#url1=http://www.drhtransparencia.com.br/agil/downloads/cce_informe.rtf
-#url2=http://www.drhtransparencia.com.br/agil/upgrade/SGE.exe
-#url3=http://www.drhtransparencia.com.br/agil/upgrade/lib/SiUSBXp._dll
-#url4=http://www.drhtransparencia.com.br/agil/upgrade/lib/mp2032._dll
-#url5=http://www.drhtransparencia.com.br/agil/upgrade/lib/LciLR3USB.cat
-#url6=http://www.drhtransparencia.com.br/agil/upgrade/lib/LciLR3USB.inf
-#url7=http://www.drhtransparencia.com.br/agil/upgrade/lib/MP2032.chm
-#url8=http://www.drhtransparencia.com.br/agil/upgrade/lib/BAUHS93.TTF
-#url9=http://www.drhtransparencia.com.br/agil/upgrade/db/01002300.sql
-#url10=http://www.drhtransparencia.com.br/agil/upgrade/db/01002400.sql
-#url11=http://www.drhtransparencia.com.br/agil/upgrade/db/01002500.sql
-#url12=http://www.drhtransparencia.com.br/agil/upgrade/db/01002600.sql
-#url13=http://www.drhtransparencia.com.br/agil/upgrade/db/01002700.sql
-#url14=http://www.drhtransparencia.com.br/agil/upgrade/db/01002800.sql
-#url15=http://www.drhtransparencia.com.br/agil/upgrade/db/01002900.sql
-#url16=http://www.drhtransparencia.com.br/agil/upgrade/db/01002903.sql
-#url17=http://www.drhtransparencia.com.br/agil/upgrade/db/01003000.sql
-#url18=http://www.drhtransparencia.com.br/agil/upgrade/db/01003100.sql
-#url19=http://www.drhtransparencia.com.br/agil/upgrade/db/01003107.sql
-#url20=http://www.drhtransparencia.com.br/agil/upgrade/db/01003200.sql
-#url21=http://www.drhtransparencia.com.br/agil/upgrade/db/01003201.sql
-#url22=http://www.drhtransparencia.com.br/agil/upgrade/db/01003202.sql
-#url23=http://www.drhtransparencia.com.br/agil/upgrade/db/01003203.sql
-#url24=http://www.drhtransparencia.com.br/agil/upgrade/db/01003204.sql
-#url25=http://www.drhtransparencia.com.br/agil/upgrade/db/01003205.sql
-#url26=http://www.drhtransparencia.com.br/agil/upgrade/db/01003300.sql
-#url27=http://www.drhtransparencia.com.br/agil/upgrade/db/01003303.sql
-#url28=http://www.drhtransparencia.com.br/agil/upgrade/db/01003304.sql
-#url29=http://www.drhtransparencia.com.br/agil/upgrade/db/01003305.sql
-#url30=http://www.drhtransparencia.com.br/agil/upgrade/db/01003400.sql
-#url31=http://www.drhtransparencia.com.br/agil/upgrade/db/01003500.sql
-#url32=http://www.drhtransparencia.com.br/agil/upgrade/db/01003505.sql
-#url33=http://www.drhtransparencia.com.br/agil/upgrade/db/01003600.sql
+#url1=https://gestaoagil.online/agil/downloads/cce_informe.rtf
+#url2=https://gestaoagil.online/agil/downloads/Schemas_NFe_v400_2026_1.zip
+#url3=https://gestaoagil.online/agil/upgrade/SGE.exe
+#url4=https://gestaoagil.online/agil/upgrade/lib/SiUSBXp._dll
+#url5=https://gestaoagil.online/agil/upgrade/lib/mp2032._dll
+#url6=https://gestaoagil.online/agil/upgrade/lib/LciLR3USB.cat
+#url7=https://gestaoagil.online/agil/upgrade/lib/LciLR3USB.inf
+#url8=https://gestaoagil.online/agil/upgrade/lib/MP2032.chm
+#url9=https://gestaoagil.online/agil/upgrade/lib/BAUHS93.TTF
+#url10=https://gestaoagil.online/agil/upgrade/db/01002300.sql
+#url11=https://gestaoagil.online/agil/upgrade/db/01002400.sql
+#url12=https://gestaoagil.online/agil/upgrade/db/01002500.sql
+#url13=https://gestaoagil.online/agil/upgrade/db/01002600.sql
+#url14=https://gestaoagil.online/agil/upgrade/db/01002700.sql
+#url15=https://gestaoagil.online/agil/upgrade/db/01002800.sql
+#url16=https://gestaoagil.online/agil/upgrade/db/01002900.sql
+#url17=https://gestaoagil.online/agil/upgrade/db/01002903.sql
+#url18=https://gestaoagil.online/agil/upgrade/db/01003000.sql
+#url19=https://gestaoagil.online/agil/upgrade/db/01003100.sql
+#url20=https://gestaoagil.online/agil/upgrade/db/01003107.sql
+#url21=https://gestaoagil.online/agil/upgrade/db/01003200.sql
+#url22=https://gestaoagil.online/agil/upgrade/db/01003201.sql
+#url23=https://gestaoagil.online/agil/upgrade/db/01003202.sql
+#url24=https://gestaoagil.online/agil/upgrade/db/01003203.sql
+#url25=https://gestaoagil.online/agil/upgrade/db/01003204.sql
+#url26=https://gestaoagil.online/agil/upgrade/db/01003205.sql
+#url27=https://gestaoagil.online/agil/upgrade/db/01003300.sql
+#url28=https://gestaoagil.online/agil/upgrade/db/01003303.sql
+#url29=https://gestaoagil.online/agil/upgrade/db/01003304.sql
+#url30=https://gestaoagil.online/agil/upgrade/db/01003305.sql
+#url31=https://gestaoagil.online/agil/upgrade/db/01003400.sql
+#url32=https://gestaoagil.online/agil/upgrade/db/01003500.sql
+#url33=https://gestaoagil.online/agil/upgrade/db/01003505.sql
+#url34=https://gestaoagil.online/agil/upgrade/db/01003600.sql
 
 #method=0 (self-upgrade)
 
-#version=1.0.36.3
+#version=1.0.36.6

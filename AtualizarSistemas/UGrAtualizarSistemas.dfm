@@ -512,15 +512,4 @@ object FrmAtualizarSistemas: TFrmAtualizarSistemas
     ExplicitWidth = 379
     ExplicitHeight = 217
   end
-  object ACBrDownload: TACBrDownload
-    SizeRecvBuffer = 0
-    Proxy.ProxyTimeout = 90000
-    FTP.FtpTimeout = 300000
-    Protocolo = protHTTP
-    OnAfterDownload = ACBrDownloadAfterDownload
-    OnHookStatus = ACBrDownloadHookStatus
-    OnHookMonitor = ACBrDownloadHookMonitor
-    Left = 488
-    Top = 16
-  end
 end

@@ -84,6 +84,7 @@ type
   private
     { Private declarations }
     function GravarRegistros : Boolean;
+    function BaixarTabelaHTTP(const aUrl : String; const aTabela : TStringList; out aErro : String) : Boolean;
   public
     { Public declarations }
     procedure RegistrarRotinaSistema; override;
@@ -106,6 +107,8 @@ implementation
 {$R *.dfm}
 
 uses
+  System.Net.HttpClient, // IMR - 11/12/2026 : Download da tabela pelo THTTPClient (HTTPS nativo do Windows)
+  System.Net.URLClient,
   UConstantesDGE, UDMRecursos, UDMBusiness;
 
 function ImportarTabelaIBPT(const AOnwer : TComponent) : Boolean;
@@ -139,9 +142,61 @@ begin
       ModalResult := mrOk;
 end;
 
+function TfrmGeTabelaIBPTImportar.BaixarTabelaHTTP(const aUrl: String; const aTabela: TStringList; out aErro: String): Boolean;
+(*
+  IMR - 11/12/2026 :
+    Baixa a tabela IBPT (.csv) pelo THTTPClient, que usa o WinHTTP do Windows: HTTPS sem as DLLs do
+    OpenSSL, redirecionamentos (301/302) e proxy do Windows. O conteúdo é lido como ANSI, ou como UTF-8
+    quando o servidor informa esse charset (mesmo critério do ACBrIBPT.DownloadTabela).
+*)
+var
+  aHTTP     : THTTPClient;
+  aResposta : IHTTPResponse;
+  aConteudo : TMemoryStream;
+begin
+  Result := False;
+  aErro  := EmptyStr;
+
+  aHTTP     := THTTPClient.Create;
+  aConteudo := TMemoryStream.Create;
+  try
+    try
+      aHTTP.HandleRedirects   := True;
+      aHTTP.ConnectionTimeout := 30000;  // 30 segundos
+      aHTTP.ResponseTimeout   := 300000; // 5 minutos
+
+      aResposta := aHTTP.Get(aUrl, aConteudo);
+
+      if (aResposta.StatusCode <> 200) then
+        aErro := Format('O servidor respondeu %d - %s.'#13'%s', [aResposta.StatusCode, aResposta.StatusText, aUrl])
+      else
+      begin
+        aConteudo.Position := 0;
+
+        if SameText(aResposta.ContentCharSet, 'utf-8') then
+          aTabela.LoadFromStream(aConteudo, TEncoding.UTF8)
+        else
+          aTabela.LoadFromStream(aConteudo, TEncoding.ANSI);
+
+        Result := (aTabela.Count > 0);
+        if not Result then
+          aErro := 'O arquivo baixado está vazio.'#13 + aUrl;
+      end;
+    except
+      On E : Exception do
+        aErro := E.Message + #13 + aUrl;
+    end;
+  finally
+    aConteudo.Free;
+    aHTTP.Free;
+  end;
+end;
+
 procedure TfrmGeTabelaIBPTImportar.btnDownloadClick(Sender: TObject);
 var
-  sArquivo : String;
+  sArquivo ,
+  sErro    : String;
+  aTabela  : TStringList;
 begin
   if Trim(edURL.Text) = EmptyStr then
   begin
@@ -168,9 +223,29 @@ begin
       btnDownload.Enabled := False;
       Application.ProcessMessages;
 
-      ACBrIBPT.URLDownload := Trim(edURL.Text);
-      if ACBrIBPT.DownloadTabela then
-        btnImportar.Click;
+      (*
+        IMR - 11/12/2026 :
+          Download pelo THTTPClient (BaixarTabelaHTTP), no lugar do ACBrIBPT.DownloadTabela (Synapse), que
+          para HTTPS exige as DLLs do OpenSSL. A tabela baixada é carregada por ACBrIBPT.AbrirTabela.
+      *)
+      //ACBrIBPT.URLDownload := Trim(edURL.Text);
+      //if ACBrIBPT.DownloadTabela then
+      //  btnImportar.Click;
+      aTabela := TStringList.Create;
+      try
+        if not BaixarTabelaHTTP(Trim(edURL.Text), aTabela, sErro) then
+          ShowWarning('Não foi possível baixar a tabela IBPT.' + #13#13 + sErro)
+        else
+        if ACBrIBPT.AbrirTabela(aTabela) then
+          btnImportar.Click
+        else
+        begin
+          ACBrIBPT.Arquivo.Clear;
+          ShowWarning('O arquivo baixado não contém registros da tabela IBPT.' + #13#13 + Trim(edURL.Text));
+        end;
+      finally
+        aTabela.Free;
+      end;
     end;
   finally
     Screen.Cursor := crDefault;
@@ -263,17 +338,27 @@ begin
 end;
 
 procedure TfrmGeTabelaIBPTImportar.FormCreate(Sender: TObject);
+var
+  iServidorAgil : Integer;
 begin
+(*
+  IMR - 11/12/2026 :
+    Servidor drhtransparencia.com.br substituído por gestaoagil.online (HTTPS),
+    que passa a ser a opção padrão de download da tabela IBPT.
+    Removida a opção do servidor homeautomacao.com (desativado).
+*)
   inherited;
   with edURL do
   begin
     Items.Clear;
     Items.Add(Format(DOWNLOAD_URL_GOOGLE_DRIVE,  [DOWNLOAD_IDFILE_TABELA_IBPT]));
-    Items.Add(DOWNLOAD_URL_HOME_AUTOMACAO_DOWNLOAD + DOWNLOAD_NMFILE_TABELA_IBPT);
-    Items.Add(DOWNLOAD_URL_GERASYS_TI_DRH_DOWNLOAD + DOWNLOAD_NMFILE_TABELA_IBPT);
+    //Items.Add(DOWNLOAD_URL_HOME_AUTOMACAO_DOWNLOAD + DOWNLOAD_NMFILE_TABELA_IBPT);
+    //Items.Add(DOWNLOAD_URL_GERASYS_TI_DRH_DOWNLOAD + DOWNLOAD_NMFILE_TABELA_IBPT);
+    iServidorAgil := Items.Add('https://' + DOWNLOAD_URL_GESTAO_AGIL_DOWNLOAD + DOWNLOAD_NMFILE_TABELA_IBPT);
     Items.Add(Format(DOWNLOAD_URL_COMPANY,       [DOWNLOAD_NMFILE_TABELA_IBPT]));
 
-    ItemIndex := Items.Count - 1;
+    //ItemIndex := Items.Count - 1;
+    ItemIndex := iServidorAgil;
   end;
 end;
 

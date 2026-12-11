@@ -3,11 +3,10 @@ unit View.AutoUpgrade;
 interface
 
 uses
-  blcksock,
   Winapi.ShellAPI,
-  ACBrBase,
-  ACBrDownload,
-  ACBrDownloadClass,
+  // IMR - 11/12/2026 : Download pelo THTTPClient (HTTPS nativo do Windows), no lugar do TACBrDownload
+  System.Net.HttpClient,
+  System.Net.URLClient,
 
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, System.IOUtils,
   Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs, // auHTTP, auAutoUpgrader,
@@ -24,7 +23,6 @@ type
     btnVerificarUpgrade: TButton;
     prgBrAtualizacao: TProgressBar;
     imgUpgrade: TImage;
-    ACBrDownload: TACBrDownload;
     procedure btnVerificarUpgradeClick(Sender: TObject);
     procedure AutoUpgraderProProgress(Sender: TObject; const FileURL: string;
       FileSize, BytesRead, ElapsedTime, EstimatedTimeLeft: Integer;
@@ -38,19 +36,18 @@ type
     procedure AutoUpgraderProEndUpgrade(Sender: TObject; var RestartImediately: Boolean);
     procedure lblURLInfoClick(Sender: TObject);
     procedure lblURLAppClick(Sender: TObject);
-    procedure ACBrDownloadHookStatus(Sender: TObject; Reason: THookSocketReason; const BytesToDownload,
-      BytesDownloaded: Integer);
-    procedure ACBrDownloadHookMonitor(Sender: TObject; const BytesToDownload, BytesDownloaded: Integer;
-      const AverageSpeed: Double; const Hour, Min, Sec: Word);
-    procedure ACBrDownloadAfterDownload(Sender: TObject);
   private
     { Private declarations }
     aFileInfoVersion : TFileName;
     ArquivosBaixados : TStringList;
+    FErroDownload    : String;
     procedure LabelTransparente;
     procedure GerarUpgrade;
 
-    procedure BaixarInfo;
+    procedure ReceberDados(const Sender: TObject; AContentLength: Int64; AReadCount: Int64; var AAbort: Boolean);
+    procedure ExecutarAtualizador;
+    function BaixarHTTP(const aUrl, aArquivo : String) : Boolean;
+    function BaixarInfo : Boolean;
     procedure BaixarArquivo(const aUrl, aFileName : String);
     procedure BaixarAtualizacao;
 
@@ -93,10 +90,11 @@ begin
 
       with FrmAutoUpgrade do
       begin
-        BaixarInfo;
-        if gVersaoApp.VersionID < ObterIdVersaoHTTP(ObterVersaoHTTP) then
-          if ShowConfirmation(Caption, ObterMessageHTTP + #13#13 + 'Deseja atualizar agora o sistema?') then
-            BaixarAtualizacao;
+        // IMR - 11/12/2026 : Sem o arquivo de versão do servidor não há o que comparar
+        if BaixarInfo then
+          if gVersaoApp.VersionID < ObterIdVersaoHTTP(ObterVersaoHTTP) then
+            if ShowConfirmation(Caption, ObterMessageHTTP + #13#13 + 'Deseja atualizar agora o sistema?') then
+              BaixarAtualizacao;
       end;
 
     except
@@ -219,6 +217,7 @@ begin
   prgBrAtualizacao.Position := PercentsDone;
 end;
 
+{*
 procedure TFrmAutoUpgrade.BaixarArquivo(const aUrl, aFileName: String);
 begin
   ACBrDownload.DownloadUrl     := aUrl;
@@ -243,8 +242,13 @@ end;
 
 procedure TFrmAutoUpgrade.BaixarAtualizacao;
 begin
+(*
+  IMR - 11/12/2026 :
+    Servidor de atualização alterado para gestaoagil.online, acessado por HTTPS.
+*)
   //ACBrDownload.DownloadUrl     := 'http://' + DOWNLOAD_URL_AGIL_SOFTWARES_UPGRADE + 'AtualizarSistemasAgil.exe';
-  ACBrDownload.DownloadUrl     := 'http://' + DOWNLOAD_URL_GERASYS_TI_DRH_UPGRADE + 'AtualizarSistemasAgil.exe';
+  //ACBrDownload.DownloadUrl     := 'http://' + DOWNLOAD_URL_GERASYS_TI_DRH_UPGRADE + 'AtualizarSistemasAgil.exe';
+  ACBrDownload.DownloadUrl     := 'https://' + DOWNLOAD_URL_GESTAO_AGIL_UPGRADE + 'AtualizarSistemasAgil.exe';
   ACBrDownload.DownloadNomeArq := UPGRADE_AGIL;
   ACBrDownload.DownloadDest    := '.\';
 
@@ -253,10 +257,57 @@ begin
 
   ACBrDownload.StartDownload;
 end;
+*}
+
+procedure TFrmAutoUpgrade.BaixarArquivo(const aUrl, aFileName: String);
+(*
+  IMR - 11/12/2026 :
+    Download pelo THTTPClient (BaixarHTTP), gravado na pasta do executável.
+*)
+var
+  aArquivo : String;
+begin
+  aArquivo := ExtractFilePath(ParamStr(0)) + aFileName + '_v' + ObterVersaoHTTP + Copy(aUrl, Length(aUrl) - 3, 4);
+
+  if not BaixarHTTP(aUrl, aArquivo) then
+    ShowWarning(Self.Caption, 'Não foi possível baixar o arquivo.' + #13#13 + FErroDownload);
+end;
+
+function TFrmAutoUpgrade.BaixarInfo : Boolean;
+(*
+  IMR - 11/12/2026 :
+    Download pelo THTTPClient (BaixarHTTP), gravado na pasta do executável. Retorna False quando o
+    arquivo de versão não pôde ser baixado; nesse caso a cópia local antiga é excluída, para que não
+    seja usada na comparação de versões.
+*)
+begin
+  aFileInfoVersion := ExtractFilePath(ParamStr(0)) + 'VersaoHTTP_' + gPersonalizaEmpresa.InternalName + '.inf';
+
+  Result := BaixarHTTP(lblURLInfo.Caption, aFileInfoVersion);
+
+  if (not Result) and FileExists(aFileInfoVersion) then
+    DeleteFile(aFileInfoVersion);
+end;
+
+procedure TFrmAutoUpgrade.BaixarAtualizacao;
+(*
+  IMR - 11/12/2026 :
+    Servidor de atualização alterado para gestaoagil.online, acessado por HTTPS.
+    Download pelo THTTPClient (BaixarHTTP); o atualizador só é executado se o download for concluído.
+*)
+begin
+  if BaixarHTTP('https://' + DOWNLOAD_URL_GESTAO_AGIL_UPGRADE + 'AtualizarSistemasAgil.exe', ExtractFilePath(ParamStr(0)) + UPGRADE_AGIL) then
+    ExecutarAtualizador
+  else
+    ShowWarning(Self.Caption, 'Não foi possível baixar o atualizador do sistema.' + #13#13 + FErroDownload);
+end;
 
 procedure TFrmAutoUpgrade.btnVerificarUpgradeClick(Sender: TObject);
 begin
-  BaixarInfo;
+  // IMR - 11/12/2026 : Informar a falha em vez de concluir que não há versão nova
+  if not BaixarInfo then
+    ShowWarning(Self.Caption, 'Não foi possível verificar se há atualização disponível.' + #13#13 + FErroDownload)
+  else
   if gVersaoApp.VersionID >= ObterIdVersaoHTTP(ObterVersaoHTTP) then
   begin
     lblProgresso.Caption := 'Nenhuma versão nova disponível!';
@@ -284,9 +335,15 @@ const
 //  URL_INF = 'http://' + DOWNLOAD_URL_AGIL_SOFTWARES_UPGRADE + '%s_Upgrade.inf';
 //  URL_EXE = 'http://' + DOWNLOAD_URL_HOME_AUTOMACAO_UPGRADE + '%s.exe';
 //  URL_INF = 'http://' + DOWNLOAD_URL_HOME_AUTOMACAO_UPGRADE + '%s_Upgrade.inf';
-  URL_EXE = 'http://' + DOWNLOAD_URL_GERASYS_TI_DRH_UPGRADE + '%s.exe';
-  URL_INF = 'http://' + DOWNLOAD_URL_GERASYS_TI_DRH_UPGRADE + '%s_Upgrade.inf';
+//  URL_EXE = 'http://' + DOWNLOAD_URL_GERASYS_TI_DRH_UPGRADE + '%s.exe';
+//  URL_INF = 'http://' + DOWNLOAD_URL_GERASYS_TI_DRH_UPGRADE + '%s_Upgrade.inf';
+  URL_EXE = 'https://' + DOWNLOAD_URL_GESTAO_AGIL_UPGRADE + '%s.exe';
+  URL_INF = 'https://' + DOWNLOAD_URL_GESTAO_AGIL_UPGRADE + '%s_Upgrade.inf';
 begin
+(*
+  IMR - 11/12/2026 :
+    Servidor de atualização alterado para gestaoagil.online, acessado por HTTPS.
+*)
   sAppName := gPersonalizaEmpresa.InternalName;
 
   lblURLApp.Caption  := Format(URL_EXE, [sAppName]);
@@ -323,8 +380,11 @@ end;
 
 procedure TFrmAutoUpgrade.lblURLAppClick(Sender: TObject);
 begin
-  BaixarInfo;
-  BaixarArquivo(TLabel(Sender).Caption, TLabel(Sender).Hint);
+  // IMR - 11/12/2026 : BaixarInfo passou a indicar falha no download
+  if BaixarInfo then
+    BaixarArquivo(TLabel(Sender).Caption, TLabel(Sender).Hint)
+  else
+    ShowWarning(Self.Caption, 'Não foi possível obter a versão disponível.' + #13#13 + FErroDownload);
 end;
 
 procedure TFrmAutoUpgrade.lblURLInfoClick(Sender: TObject);
@@ -420,6 +480,7 @@ begin
   Result := aRetorno;
 end;
 
+{*
 procedure TFrmAutoUpgrade.ACBrDownloadAfterDownload(Sender: TObject);
 var
   aProcesso,
@@ -496,6 +557,134 @@ begin
        lblURLApp.Enabled := True;
      end;
   end;
+end;
+*}
+
+function TFrmAutoUpgrade.BaixarHTTP(const aUrl, aArquivo: String): Boolean;
+(*
+  IMR - 11/12/2026 :
+    Substitui o TACBrDownload (Synapse). O THTTPClient usa o WinHTTP do Windows: HTTPS sem as DLLs do
+    OpenSSL, redirecionamentos (301/302) e proxy do Windows. O conteúdo é gravado em "<arquivo>.part"
+    e só substitui o arquivo final quando o servidor responde 200 com o tamanho informado. Em caso de
+    falha retorna False e descreve o erro em FErroDownload.
+    Pode ser chamado fora da thread principal (AtivarUpgradeAutomatico roda em TTask): nesse caso a
+    tela não é atualizada.
+*)
+var
+  aHTTP       : THTTPClient;
+  aResposta   : IHTTPResponse;
+  aStream     : TFileStream;
+  aTemp       : String;
+  aTamanho    : Int64;
+  aMainThread : Boolean;
+begin
+  Result        := False;
+  aTamanho      := 0;
+  FErroDownload := EmptyStr;
+  aTemp         := aArquivo + '.part';
+  aMainThread   := (TThread.CurrentThread.ThreadID = MainThreadID);
+
+  if aMainThread then
+  begin
+    prgBrAtualizacao.Position   := 0;
+    btnVerificarUpgrade.Enabled := False;
+    lblURLApp.Enabled           := False;
+    lblProgresso.Caption        := 'Baixando ' + ExtractFileName(aArquivo) + '...';
+    Self.Update;
+  end;
+
+  aHTTP := THTTPClient.Create;
+  try
+    try
+      aHTTP.HandleRedirects   := True;
+      aHTTP.ConnectionTimeout := 30000;  // 30 segundos
+      aHTTP.ResponseTimeout   := 300000; // 5 minutos
+      if aMainThread then
+        aHTTP.OnReceiveData := ReceberDados;
+
+      if FileExists(aTemp) then
+        DeleteFile(aTemp);
+
+      aStream := TFileStream.Create(aTemp, fmCreate);
+      try
+        aResposta := aHTTP.Get(aUrl, aStream);
+        aTamanho  := aStream.Size;
+      finally
+        aStream.Free;
+      end;
+
+      if (aResposta.StatusCode <> 200) then
+        FErroDownload := Format('O servidor respondeu %d - %s.'#13'%s', [aResposta.StatusCode, aResposta.StatusText, aUrl])
+      else
+      if (aResposta.ContentLength > 0) and (aResposta.ContentLength <> aTamanho) then
+        FErroDownload := Format('Download incompleto (%d de %d bytes).'#13'%s', [aTamanho, aResposta.ContentLength, aUrl])
+      else
+      if FileExists(aArquivo) and (not DeleteFile(aArquivo)) then
+        FErroDownload := Format('Não foi possível substituir o arquivo "%s" (arquivo em uso?).', [aArquivo])
+      else
+      if not RenameFile(aTemp, aArquivo) then
+        FErroDownload := Format('Não foi possível gravar o arquivo "%s".', [aArquivo])
+      else
+        Result := True;
+    except
+      On E : Exception do
+        FErroDownload := E.Message + #13 + aUrl;
+    end;
+  finally
+    aHTTP.Free;
+
+    if FileExists(aTemp) then
+      DeleteFile(aTemp);
+
+    if aMainThread then
+    begin
+      btnVerificarUpgrade.Enabled := True;
+      lblURLApp.Enabled           := True;
+
+      if Result then
+        lblProgresso.Caption := 'Download Finalizado - Arquivo: ' + ExtractFileName(aArquivo)
+      else
+        lblProgresso.Caption := 'Falha no download - Arquivo: ' + ExtractFileName(aArquivo);
+    end;
+  end;
+end;
+
+procedure TFrmAutoUpgrade.ReceberDados(const Sender: TObject; AContentLength: Int64; AReadCount: Int64;
+  var AAbort: Boolean);
+begin
+  // IMR - 11/12/2026 : Progresso do THTTPClient (ligado só na thread principal, ver BaixarHTTP)
+  if (AContentLength > 0) then
+  begin
+    prgBrAtualizacao.Max      := 100;
+    prgBrAtualizacao.Position := Trunc(AReadCount * 100 / AContentLength);
+  end;
+
+  lblProgresso.Caption := FormatFloat('###,###,##0', AReadCount / 1024) + ' / ' +
+                          FormatFloat('###,###,##0', AContentLength / 1024) + ' KB';
+  Self.Update;
+end;
+
+procedure TFrmAutoUpgrade.ExecutarAtualizador;
+(*
+  IMR - 11/12/2026 :
+    Antes em ACBrDownloadAfterDownload. O atualizador passa a ser iniciado com a pasta do executável
+    como pasta de trabalho.
+*)
+var
+  aProcesso,
+  aComando : String;
+begin
+  aComando := ExtractFilePath(ParamStr(0)) + UPGRADE_AGIL;
+  ShowInformation('Atualização Agil', 'Esta aplicação será fechada para que o processo de atualização seja iniciado.');
+
+  ShellExecute(0, 'Open', PChar(aComando), PChar(gPersonalizaEmpresa.InternalName), PChar(ExtractFilePath(ParamStr(0))), SW_NORMAL);
+
+  Application.Terminate;
+
+  // Remover processo da memória do Windows
+  aProcesso := ParamStr(0);
+  aProcesso := StringReplace(aProcesso, ExtractFilePath(aProcesso), '', [rfReplaceAll]);
+  KillTask(aProcesso);
 end;
 
 initialization

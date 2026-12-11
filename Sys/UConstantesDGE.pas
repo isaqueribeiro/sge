@@ -768,17 +768,16 @@ const
 
   DOWNLOAD_URL_COMPANY        = 'www.agilsoftwares.com.br/downloads/%s';
   DOWNLOAD_URL_AGIL_SOFTWARES = 'www.agilsoftwares.com.br';
-  DOWNLOAD_URL_HOME_AUTOMACAO = 'www.homeautomacao.com/suporte/agil/';
-  DOWNLOAD_URL_GERASYS_TI_DRH = 'www.drhtransparencia.com.br/agil/';
+  // IMR - 11/12/2026 : Removidas DOWNLOAD_URL_HOME_AUTOMACAO e DOWNLOAD_URL_GERASYS_TI_DRH (e derivadas).
+  //                     A URL base de atualização e downloads passa a ser DOWNLOAD_URL_GESTAO_AGIL (somente HTTPS).
+  DOWNLOAD_URL_GESTAO_AGIL    = 'gestaoagil.online/agil/';
   DOWNLOAD_URL_GOOGLE_DRIVE   = 'https://drive.google.com/uc?export=download&id=%s';
   DOWNLOAD_URL_REMOTE_ACCESS  = 'https://get.teamviewer.com/n9zva8a';
 
   DOWNLOAD_URL_AGIL_SOFTWARES_UPGRADE  = DOWNLOAD_URL_AGIL_SOFTWARES + '/upgrade/';
   DOWNLOAD_URL_AGIL_SOFTWARES_DOWNLOAD = DOWNLOAD_URL_AGIL_SOFTWARES + '/downloads/';
-  DOWNLOAD_URL_HOME_AUTOMACAO_UPGRADE  = DOWNLOAD_URL_HOME_AUTOMACAO + 'upgrade/';
-  DOWNLOAD_URL_HOME_AUTOMACAO_DOWNLOAD = DOWNLOAD_URL_HOME_AUTOMACAO + 'downloads/';
-  DOWNLOAD_URL_GERASYS_TI_DRH_UPGRADE  = DOWNLOAD_URL_GERASYS_TI_DRH + 'upgrade/';
-  DOWNLOAD_URL_GERASYS_TI_DRH_DOWNLOAD = DOWNLOAD_URL_GERASYS_TI_DRH + 'downloads/';
+  DOWNLOAD_URL_GESTAO_AGIL_UPGRADE     = DOWNLOAD_URL_GESTAO_AGIL + 'upgrade/';
+  DOWNLOAD_URL_GESTAO_AGIL_DOWNLOAD    = DOWNLOAD_URL_GESTAO_AGIL + 'downloads/';
 
   DOWNLOAD_IDFILE_TABELA_IBPT = '1K_uBpvMQa27VaXdyRaQIJDb9yU7wms8k';
   DOWNLOAD_NMFILE_TABELA_IBPT = 'TabelaIBPT_PA2026.01.csv';

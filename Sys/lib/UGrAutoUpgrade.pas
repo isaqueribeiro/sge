@@ -4,6 +4,7 @@ interface
 
 uses
   blcksock,
+  ssl_openssl, // IMR - 11/12/2026 : Suporte a HTTPS no Synapse (TACBrDownload)
   Winapi.ShellAPI,
   ACBrBase,
   ACBrDownload,
@@ -218,7 +219,8 @@ end;
 procedure TfrmGeAutoUpgrade.BaixarAtualizacao;
 begin
   //ACBrDownload.DownloadUrl     := 'http://' + DOWNLOAD_URL_AGIL_SOFTWARES_UPGRADE + 'AtualizarSistemasAgil.exe';
-  ACBrDownload.DownloadUrl     := 'http://' + DOWNLOAD_URL_GERASYS_TI_DRH_UPGRADE + 'AtualizarSistemasAgil.exe';
+  //ACBrDownload.DownloadUrl     := 'http://' + DOWNLOAD_URL_GERASYS_TI_DRH_UPGRADE + 'AtualizarSistemasAgil.exe';
+  ACBrDownload.DownloadUrl     := 'https://' + DOWNLOAD_URL_GESTAO_AGIL_UPGRADE + 'AtualizarSistemasAgil.exe'; // IMR - 11/12/2026
   ACBrDownload.DownloadNomeArq := UPGRADE_AGIL;
   ACBrDownload.DownloadDest    := '.\';
 
@@ -258,8 +260,10 @@ const
 //  URL_INF = 'http://' + DOWNLOAD_URL_AGIL_SOFTWARES_UPGRADE + '%s_Upgrade.inf';
 //  URL_EXE = 'http://' + DOWNLOAD_URL_HOME_AUTOMACAO_UPGRADE + '%s.exe';
 //  URL_INF = 'http://' + DOWNLOAD_URL_HOME_AUTOMACAO_UPGRADE + '%s_Upgrade.inf';
-  URL_EXE = 'http://' + DOWNLOAD_URL_GERASYS_TI_DRH_UPGRADE + '%s.exe';
-  URL_INF = 'http://' + DOWNLOAD_URL_GERASYS_TI_DRH_UPGRADE + '%s_Upgrade.inf';
+//  URL_EXE = 'http://' + DOWNLOAD_URL_GERASYS_TI_DRH_UPGRADE + '%s.exe';
+//  URL_INF = 'http://' + DOWNLOAD_URL_GERASYS_TI_DRH_UPGRADE + '%s_Upgrade.inf';
+  URL_EXE = 'https://' + DOWNLOAD_URL_GESTAO_AGIL_UPGRADE + '%s.exe';        // IMR - 11/12/2026
+  URL_INF = 'https://' + DOWNLOAD_URL_GESTAO_AGIL_UPGRADE + '%s_Upgrade.inf'; // IMR - 11/12/2026
 begin
   sAppName := GetInternalName;
 

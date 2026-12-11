@@ -1,5 +1,5 @@
 #############################################################
-#    Gerado por AGIL SOFTWARES em : 16/06/2021 13:54:00     #
+#    Gerado por AGIL SOFTWARES em : 11/12/2026 19:05:36     #
 #############################################################
 
 #message={Novos recursos disponíveis nesta versão:
@@ -7,24 +7,25 @@
 - Manifesto e baixa de notas fiscais recebidas
 - Outros ajustes na otimização de processos.}
 
-#url1=http://www.drhtransparencia.com.br/agil/downloads/cce_informe.rtf
-#url2=http://www.drhtransparencia.com.br/agil/upgrade/SGO.exe
-#url3=http://www.drhtransparencia.com.br/agil/upgrade/lib/SiUSBXp._dll
-#url4=http://www.drhtransparencia.com.br/agil/upgrade/lib/mp2032._dll
-#url5=http://www.drhtransparencia.com.br/agil/upgrade/lib/LciLR3USB.cat
-#url6=http://www.drhtransparencia.com.br/agil/upgrade/lib/LciLR3USB.inf
-#url7=http://www.drhtransparencia.com.br/agil/upgrade/lib/MP2032.chm
-#url8=http://www.drhtransparencia.com.br/agil/upgrade/lib/BAUHS93.TTF
-#url9=http://www.drhtransparencia.com.br/agil/upgrade/db/01002300.sql
-#url10=http://www.drhtransparencia.com.br/agil/upgrade/db/01002400.sql
-#url11=http://www.drhtransparencia.com.br/agil/upgrade/db/01002500.sql
-#url12=http://www.drhtransparencia.com.br/agil/upgrade/db/01002600.sql
-#url13=http://www.drhtransparencia.com.br/agil/upgrade/db/01002700.sql
-#url14=http://www.drhtransparencia.com.br/agil/upgrade/db/01002800.sql
-#url15=http://www.drhtransparencia.com.br/agil/upgrade/db/01002900.sql
-#url16=http://www.drhtransparencia.com.br/agil/upgrade/db/01002903.sql
-#url17=http://www.drhtransparencia.com.br/agil/upgrade/db/01003000.sql
-#url18=http://www.drhtransparencia.com.br/agil/upgrade/db/01003100.sql
+#url1=https://gestaoagil.online/agil/downloads/cce_informe.rtf
+#url2=https://gestaoagil.online/agil/downloads/Schemas_NFe_v400_2026_1.zip
+#url3=https://gestaoagil.online/agil/upgrade/SGO.exe
+#url4=https://gestaoagil.online/agil/upgrade/lib/SiUSBXp._dll
+#url5=https://gestaoagil.online/agil/upgrade/lib/mp2032._dll
+#url6=https://gestaoagil.online/agil/upgrade/lib/LciLR3USB.cat
+#url7=https://gestaoagil.online/agil/upgrade/lib/LciLR3USB.inf
+#url8=https://gestaoagil.online/agil/upgrade/lib/MP2032.chm
+#url9=https://gestaoagil.online/agil/upgrade/lib/BAUHS93.TTF
+#url10=https://gestaoagil.online/agil/upgrade/db/01002300.sql
+#url11=https://gestaoagil.online/agil/upgrade/db/01002400.sql
+#url12=https://gestaoagil.online/agil/upgrade/db/01002500.sql
+#url13=https://gestaoagil.online/agil/upgrade/db/01002600.sql
+#url14=https://gestaoagil.online/agil/upgrade/db/01002700.sql
+#url15=https://gestaoagil.online/agil/upgrade/db/01002800.sql
+#url16=https://gestaoagil.online/agil/upgrade/db/01002900.sql
+#url17=https://gestaoagil.online/agil/upgrade/db/01002903.sql
+#url18=https://gestaoagil.online/agil/upgrade/db/01003000.sql
+#url19=https://gestaoagil.online/agil/upgrade/db/01003100.sql
 
 #method=0 (self-upgrade)
 

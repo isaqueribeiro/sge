@@ -62,7 +62,7 @@ object FrmAutoUpgrade: TFrmAutoUpgrade
     Width = 324
     Height = 13
     Cursor = crHandPoint
-    Caption = 'http://www.homeautomacao.com/suporte/itransito/DigitoSeven.exe'
+    Caption = 'https://gestaoagil.online/agil/upgrade/SGE.exe'
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clNavy
     Font.Height = -12
@@ -79,7 +79,7 @@ object FrmAutoUpgrade: TFrmAutoUpgrade
     Width = 314
     Height = 13
     Cursor = crHandPoint
-    Caption = 'http://www.homeautomacao.com/suporte/itransito/digitoseven.inf'
+    Caption = 'https://gestaoagil.online/agil/upgrade/SGE_Upgrade.inf'
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clNavy
     Font.Height = -12
@@ -165,16 +165,5 @@ object FrmAutoUpgrade: TFrmAutoUpgrade
     Height = 13
     Align = alBottom
     TabOrder = 1
-  end
-  object ACBrDownload: TACBrDownload
-    SizeRecvBuffer = 0
-    Proxy.ProxyTimeout = 90000
-    FTP.FtpTimeout = 300000
-    Protocolo = protHTTP
-    OnAfterDownload = ACBrDownloadAfterDownload
-    OnHookStatus = ACBrDownloadHookStatus
-    OnHookMonitor = ACBrDownloadHookMonitor
-    Left = 392
-    Top = 96
   end
 end
