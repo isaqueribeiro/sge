@@ -2,6 +2,8 @@
 
 ## Antes de liberar
 
+> **SGO e PDV (16/12/2026):** por decisão do usuário, os itens de SGO e PDV (compilação, `.inf` no servidor com `#version=1.0.31.5`, `SGE_PDV.exe` ausente no servidor) ficam pendentes até o fim da refatoração desses projetos. Enquanto isso, estações com SGO ou PDV podem ver uma "versão nova" na verificação automática que não se instala (executáveis publicados em 1.0.31.4).
+
 - [x] 16/12/2026: `SGE`, `SGI` e `AtualizarSistemasAgil` compilados sem erros e executados normalmente (informado pelo usuário). O `AtualizarSistemasAgil.exe` novo (1.368.064 bytes) foi publicado em 16/12/2026 17:57. **Falta compilar `SGO` e `SGE_PDV`.**
 - [x] Linhas `#url=` dos `.inf` versionados em `Bin/` (`SGE_Upgrade.inf`, `SGI_Upgrade.inf`, `SGO_Upgrade.inf`, `SGE_PDV_Upgrade.inf`) trocadas para `https://gestaoagil.online/agil/...` (11/12/2026). Os `Bin/VersaoHTTP_*.inf` são só cópias locais baixadas pelo sistema (ignoradas no git) e não precisam ser editados.
 - [x] 16/12/2026: `SGE_Upgrade.inf` e `SGI_Upgrade.inf` publicados (iguais aos do repositório, com `._sql`).
