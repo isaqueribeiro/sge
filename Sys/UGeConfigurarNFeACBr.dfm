@@ -6,8 +6,9 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
   Caption = 'Configurar NF-e / NFC-e (ACBr)'
   ClientHeight = 636
   ClientWidth = 379
-  ExplicitWidth = 403
-  ExplicitHeight = 683
+  Scaled = False
+  ExplicitWidth = 399
+  ExplicitHeight = 682
   DesignSize = (
     379
     636)
@@ -100,7 +101,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
       FF000000FF000000FF000000FF000000FF000000FF00}
     OptionsImage.NumGlyphs = 2
     TabOrder = 2
-    ExplicitTop = 554
+    ExplicitTop = 599
   end
   object btnSalvar: TcxButton
     Left = 204
@@ -180,7 +181,8 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
     OptionsImage.NumGlyphs = 2
     TabOrder = 0
     OnClick = btnSalvarClick
-    ExplicitTop = 554
+    ExplicitLeft = 200
+    ExplicitTop = 599
   end
   object btnCancelar: TcxButton
     Left = 292
@@ -261,7 +263,8 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
     OptionsImage.NumGlyphs = 2
     TabOrder = 1
     OnClick = btnCancelarClick
-    ExplicitTop = 554
+    ExplicitLeft = 288
+    ExplicitTop = 599
   end
   object pgcGuiasGerais: TPageControl
     Left = 0
@@ -271,20 +274,21 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
     ActivePage = TbsConfiguracoes
     Align = alClient
     TabOrder = 3
-    ExplicitHeight = 551
+    ExplicitWidth = 375
+    ExplicitHeight = 596
     object TbsConfiguracoes: TTabSheet
       Caption = 'Configura'#231#245'es'
       object pgcGuiasConfiguracoes: TPageControl
         Left = 0
         Top = 0
-        Width = 375
-        Height = 570
+        Width = 371
+        Height = 569
         ActivePage = TbsGeral
         Align = alClient
         MultiLine = True
         TabOrder = 0
-        ExplicitWidth = 371
-        ExplicitHeight = 523
+        ExplicitWidth = 367
+        ExplicitHeight = 568
         object TbsGeral: TTabSheet
           BorderWidth = 4
           Caption = 'Geral'
@@ -293,17 +297,18 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
             AlignWithMargins = True
             Left = 3
             Top = 3
-            Width = 353
-            Height = 469
+            Width = 349
+            Height = 468
             Align = alClient
             Caption = 'Geral'
             TabOrder = 0
-            ExplicitHeight = 423
+            ExplicitWidth = 345
+            ExplicitHeight = 467
             DesignSize = (
               349
               468)
             object sbtnPathSalvar: TSpeedButton
-              Left = 314
+              Left = 310
               Top = 366
               Width = 23
               Height = 24
@@ -339,7 +344,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               ExplicitWidth = 201
             end
             object spPathSchemas: TSpeedButton
-              Left = 314
+              Left = 310
               Top = 409
               Width = 23
               Height = 24
@@ -439,8 +444,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               Margins.Right = 36
               Align = alTop
               TabOrder = 11
-              ExplicitTop = 346
-              ExplicitWidth = 303
+              ExplicitWidth = 295
             end
             object ckSalvar: TCheckBox
               AlignWithMargins = True
@@ -459,8 +463,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               Font.Style = []
               ParentFont = False
               TabOrder = 10
-              ExplicitTop = 325
-              ExplicitWidth = 269
+              ExplicitWidth = 261
             end
             object edPathSchemas: TEdit
               AlignWithMargins = True
@@ -473,8 +476,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               Margins.Right = 36
               Align = alTop
               TabOrder = 12
-              ExplicitTop = 389
-              ExplicitWidth = 303
+              ExplicitWidth = 295
             end
             object cbFormaEmissao: TComboBox
               AlignWithMargins = True
@@ -488,6 +490,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               Align = alTop
               Style = csDropDownList
               TabOrder = 3
+              ExplicitWidth = 321
             end
             object cbVersaoDF: TComboBox
               AlignWithMargins = True
@@ -502,6 +505,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               Style = csDropDownList
               Enabled = False
               TabOrder = 4
+              ExplicitWidth = 321
             end
             object ckRetirarAcentos: TCheckBox
               AlignWithMargins = True
@@ -515,8 +519,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               Caption = 'Retirar Acentos dos XMLs enviados'
               Enabled = False
               TabOrder = 9
-              ExplicitTop = 302
-              ExplicitWidth = 269
+              ExplicitWidth = 261
             end
             object edIdToken: TEdit
               AlignWithMargins = True
@@ -530,7 +533,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               Align = alTop
               Enabled = False
               TabOrder = 5
-              ExplicitWidth = 329
+              ExplicitWidth = 321
             end
             object edToken: TEdit
               AlignWithMargins = True
@@ -544,7 +547,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               Align = alTop
               Enabled = False
               TabOrder = 6
-              ExplicitWidth = 329
+              ExplicitWidth = 321
             end
             object ckEmitirNFCe: TCheckBox
               AlignWithMargins = True
@@ -564,7 +567,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               Font.Style = []
               ParentFont = False
               TabOrder = 7
-              ExplicitWidth = 269
+              ExplicitWidth = 261
             end
             object ckAtualizarXML: TCheckBox
               AlignWithMargins = True
@@ -577,7 +580,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               Align = alTop
               Caption = 'Atualizar XML'
               TabOrder = 0
-              ExplicitWidth = 139
+              ExplicitWidth = 131
             end
             object ckExibirErroSchema: TCheckBox
               AlignWithMargins = True
@@ -590,7 +593,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               Align = alTop
               Caption = 'Exibir Erro Schema'
               TabOrder = 1
-              ExplicitWidth = 139
+              ExplicitWidth = 131
             end
             object edFormatoAlerta: TEdit
               AlignWithMargins = True
@@ -603,7 +606,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               Margins.Right = 10
               Align = alTop
               TabOrder = 2
-              ExplicitWidth = 329
+              ExplicitWidth = 321
             end
             object ckReformaTributaria2026: TCheckBox
               AlignWithMargins = True
@@ -622,9 +625,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               Font.Style = []
               ParentFont = False
               TabOrder = 8
-              ExplicitLeft = 10
-              ExplicitTop = 290
-              ExplicitWidth = 269
+              ExplicitWidth = 261
             end
           end
           object rgModoGerarNFe: TRadioGroup
@@ -642,8 +643,8 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               'Off Line'
               'On Line')
             TabOrder = 1
-            ExplicitTop = 432
-            ExplicitWidth = 353
+            ExplicitTop = 476
+            ExplicitWidth = 345
           end
         end
         object TbsCertificado: TTabSheet
@@ -653,12 +654,11 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
             AlignWithMargins = True
             Left = 3
             Top = 3
-            Width = 353
+            Width = 349
             Height = 278
             Align = alTop
             Caption = 'Certificado'
             TabOrder = 0
-            ExplicitWidth = 349
             DesignSize = (
               349
               278)
@@ -687,7 +687,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               ExplicitWidth = 30
             end
             object sbtnCaminhoCert: TSpeedButton
-              Left = 314
+              Left = 310
               Top = 32
               Width = 23
               Height = 24
@@ -1352,16 +1352,17 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
           object GrpBxWebService: TGroupBox
             Left = 0
             Top = 0
-            Width = 359
+            Width = 355
             Height = 173
             Align = alTop
             Caption = 'WebService'
             TabOrder = 0
+            ExplicitWidth = 359
             object lblUF: TLabel
               AlignWithMargins = True
               Left = 12
               Top = 18
-              Width = 335
+              Width = 331
               Height = 13
               Margins.Left = 10
               Margins.Right = 10
@@ -1379,7 +1380,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               AlignWithMargins = True
               Left = 12
               Top = 122
-              Width = 145
+              Width = 141
               Height = 17
               Margins.Left = 10
               Margins.Right = 200
@@ -1392,12 +1393,13 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
               Font.Style = []
               ParentFont = False
               TabOrder = 0
+              ExplicitWidth = 145
             end
             object cbUF: TComboBox
               AlignWithMargins = True
               Left = 12
               Top = 34
-              Width = 335
+              Width = 331
               Height = 24
               Margins.Left = 10
               Margins.Top = 0
@@ -2344,7 +2346,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
         363
         561)
       object sbtnLogoMarca: TSpeedButton
-        Left = 472
+        Left = 480
         Top = 71
         Width = 23
         Height = 24
@@ -2424,7 +2426,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
       object GrpBxEmail: TGroupBox
         Left = 0
         Top = 0
-        Width = 367
+        Width = 363
         Height = 489
         Align = alTop
         Caption = 'Configura'#231#245'es'
@@ -2440,7 +2442,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
           Caption = 'Servidor SMTP'
         end
         object lbltSmtpPort: TLabel
-          Left = 286
+          Left = 282
           Top = 16
           Width = 26
           Height = 13
@@ -2479,14 +2481,14 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
         object edtSmtpHost: TEdit
           Left = 8
           Top = 32
-          Width = 272
+          Width = 268
           Height = 21
           Anchors = [akLeft, akTop, akRight]
           TabOrder = 0
           ExplicitWidth = 276
         end
         object edtSmtpPort: TEdit
-          Left = 286
+          Left = 282
           Top = 32
           Width = 66
           Height = 21
@@ -2504,7 +2506,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
         object edtSmtpPass: TEdit
           Left = 196
           Top = 72
-          Width = 156
+          Width = 152
           Height = 21
           Anchors = [akLeft, akTop, akRight]
           PasswordChar = '*'
@@ -2514,7 +2516,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
         object edtEmailAssunto: TEdit
           Left = 8
           Top = 112
-          Width = 344
+          Width = 340
           Height = 21
           Anchors = [akLeft, akTop, akRight]
           TabOrder = 4
@@ -2531,7 +2533,7 @@ inherited frmGeConfigurarNFeACBr: TfrmGeConfigurarNFeACBr
         object mmEmailMsg: TMemo
           Left = 8
           Top = 184
-          Width = 344
+          Width = 340
           Height = 295
           Anchors = [akLeft, akTop, akRight, akBottom]
           TabOrder = 6

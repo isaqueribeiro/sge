@@ -6,9 +6,9 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
   Caption = 'Configurar Ambiente (Esta'#231#227'o)'
   ClientHeight = 534
   ClientWidth = 498
-  ExplicitWidth = 512
-  ExplicitHeight = 571
-  PixelsPerInch = 96
+  Scaled = False
+  ExplicitWidth = 518
+  ExplicitHeight = 580
   TextHeight = 13
   object PnlBotoes: TPanel
     Left = 0
@@ -19,6 +19,8 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
     BevelOuter = bvNone
     BorderWidth = 4
     TabOrder = 1
+    ExplicitTop = 487
+    ExplicitWidth = 494
     DesignSize = (
       498
       46)
@@ -31,7 +33,7 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
       Shape = bsTopLine
     end
     object btnSalvar: TcxButton
-      Left = 311
+      Left = 307
       Top = 8
       Width = 92
       Height = 33
@@ -108,9 +110,10 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
       OptionsImage.NumGlyphs = 2
       TabOrder = 0
       OnClick = btnSalvarClick
+      ExplicitLeft = 303
     end
     object btnCancelar: TcxButton
-      Left = 406
+      Left = 402
       Top = 8
       Width = 92
       Height = 33
@@ -188,6 +191,7 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
       OptionsImage.NumGlyphs = 2
       TabOrder = 1
       OnClick = btnCancelarClick
+      ExplicitLeft = 398
     end
   end
   object PgcConfiguracao: TPageControl
@@ -198,13 +202,11 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
     ActivePage = TbsGeral
     Align = alClient
     TabOrder = 0
+    ExplicitWidth = 494
+    ExplicitHeight = 487
     object TbsGeral: TTabSheet
       BorderWidth = 4
       Caption = 'Configura'#231#245'es Geral'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object GrpBxPadrao: TGroupBox
         Left = 0
         Top = 0
@@ -213,6 +215,8 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
         Align = alClient
         Caption = ' Dados Padr'#245'es '
         TabOrder = 0
+        ExplicitWidth = 478
+        ExplicitHeight = 451
         DesignSize = (
           482
           452)
@@ -381,6 +385,7 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
           Enabled = False
           ReadOnly = True
           TabOrder = 1
+          ExplicitWidth = 313
         end
         object edEstado: TEdit
           Left = 72
@@ -398,6 +403,7 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
           Anchors = [akLeft, akTop, akRight]
           ReadOnly = True
           TabOrder = 3
+          ExplicitWidth = 313
         end
         object edCidade: TEdit
           Left = 72
@@ -415,6 +421,7 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
           Anchors = [akLeft, akTop, akRight]
           ReadOnly = True
           TabOrder = 5
+          ExplicitWidth = 313
         end
         object edFormaPagto: TEdit
           Left = 71
@@ -432,6 +439,7 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
           Anchors = [akLeft, akTop, akRight]
           ReadOnly = True
           TabOrder = 7
+          ExplicitWidth = 313
         end
         object edCondicaoPagto: TEdit
           Left = 72
@@ -449,6 +457,7 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
           Anchors = [akLeft, akTop, akRight]
           ReadOnly = True
           TabOrder = 9
+          ExplicitWidth = 313
         end
         object edVendedor: TEdit
           Left = 72
@@ -466,6 +475,7 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
           Anchors = [akLeft, akTop, akRight]
           ReadOnly = True
           TabOrder = 11
+          ExplicitWidth = 313
         end
         object edCFOPEntrada: TEdit
           Left = 72
@@ -483,6 +493,7 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
           Anchors = [akLeft, akTop, akRight]
           ReadOnly = True
           TabOrder = 13
+          ExplicitWidth = 313
         end
         object edCFOPSaida: TEdit
           Left = 72
@@ -500,6 +511,7 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
           Anchors = [akLeft, akTop, akRight]
           ReadOnly = True
           TabOrder = 15
+          ExplicitWidth = 313
         end
         object chkCarregarPeloEAN: TCheckBox
           Left = 71
@@ -548,10 +560,6 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
     object TbsPDV: TTabSheet
       Caption = 'Impress'#227'o Cupom / PDV'
       ImageIndex = 1
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object GrpBxImpressaoCupomNFiscal: TGroupBox
         AlignWithMargins = True
         Left = 3
@@ -818,6 +826,8 @@ inherited frmGrConfigurarAmbiente: TfrmGrConfigurarAmbiente
     CasasDecimais.vUnCom = 2
     CasasDecimais.MaskqCom = ',0.00'
     CasasDecimais.MaskvUnCom = ',0.00'
+    CasasDecimais.Aliquota = 2
+    CasasDecimais.MaskAliquota = ',0.00'
     TipoDANFE = tiSemGeracao
     ImprimeDescAcrescItem = False
     PosPrinter = ACBrPosPrinter
