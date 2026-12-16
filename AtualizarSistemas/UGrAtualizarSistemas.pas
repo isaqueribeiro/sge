@@ -684,6 +684,9 @@ procedure TFrmAtualizarSistemas.BaixandoArquivos;
       existia e o arquivo baixado era excluído, ou seja, a DLL nunca era atualizada);
     - Falhas de download são registradas em FErrosDownload e informadas ao final; o arquivo atual é mantido;
     - Pacotes *.zip baixados são descompactados automaticamente (DescompactarArquivo).
+  IMR - 16/12/2026 :
+    - Arquivos "*._sql" são gravados como "*.sql". A CDN da Hostinger (gestaoagil.online) responde 403 a
+      qualquer URL terminada em ".sql"; os scripts de atualização da base são publicados como "*._sql".
 *)
 var
   I : Integer;
@@ -702,7 +705,11 @@ begin
 
     // Artifício para os servidores que bloqueiam a publicação de *.dll
     if SameText(ExtractFileExt(aFile), '._dll') then
-      aFile := ChangeFileExt(aFile, '.dll');
+      aFile := ChangeFileExt(aFile, '.dll')
+    else
+    // Artifício para os servidores que bloqueiam o download de *.sql (CDN da Hostinger)
+    if SameText(ExtractFileExt(aFile), '._sql') then
+      aFile := ChangeFileExt(aFile, '.sql');
 
     aDestino      := ObterDiretorioExecutavel + aFile;
     FArquivoAtual := aFile;

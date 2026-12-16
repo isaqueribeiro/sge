@@ -73,11 +73,17 @@ implementation
 
 uses
 //  auUtils,
+  System.Threading, // IMR - 16/12/2026 : TTask (verificação automática em segundo plano)
+  System.SyncObjs,  // IMR - 16/12/2026 : TInterlocked (uma verificação por vez)
   UFuncoes,
   UConstantesDGE,
   UDMBusiness,
   uDMRecursos;
 
+var
+  FVerificandoUpgrade : Integer = 0; // IMR - 16/12/2026 : 1 enquanto uma verificação automática está em andamento
+
+{*
 procedure AtivarUpgradeAutomatico;
 begin
   if FormFunction.EstaAberto('FrmAutoUpgrade') or Assigned(FrmAutoUpgrade) then
@@ -103,6 +109,95 @@ begin
     if Assigned(FrmAutoUpgrade) then
       FrmAutoUpgrade.Free;
   end;
+end;
+*}
+
+procedure VerificarUpgradeAutomatico;
+(*
+  IMR - 16/12/2026 :
+    Executada fora da thread principal (ver AtivarUpgradeAutomatico). Os downloads (arquivo de versão
+    e atualizador) ficam nesta thread; a criação/liberação da tela, a confirmação, os avisos e a
+    execução do atualizador vão para a thread principal (TThread.Synchronize), porque a VCL não é
+    thread-safe. A tela é criada sem dono (nil) e não é exibida: serve apenas para os métodos de
+    download e leitura do arquivo de versão.
+*)
+var
+  aForm       : TFrmAutoUpgrade;
+  aAberta     ,
+  aAtualizar  ,
+  aBaixado    : Boolean;
+  aAtualizador: String;
+begin
+  aForm      := nil;
+  aAberta    := False;
+  aAtualizar := False;
+  try
+    try
+      TThread.Synchronize(nil, procedure
+      begin
+        // A tela de atualização aberta pelo usuário já faz a verificação
+        aAberta := FormFunction.EstaAberto('FrmAutoUpgrade');
+        if not aAberta then
+          aForm := TFrmAutoUpgrade.Create(nil);
+      end);
+
+      if aAberta or (not Assigned(aForm)) then
+        Exit;
+
+      // Sem o arquivo de versão do servidor não há o que comparar
+      if aForm.BaixarInfo then
+        if gVersaoApp.VersionID < aForm.ObterIdVersaoHTTP(aForm.ObterVersaoHTTP) then
+          TThread.Synchronize(nil, procedure
+          begin
+            aAtualizar := ShowConfirmation(aForm.Caption, aForm.ObterMessageHTTP + #13#13 + 'Deseja atualizar agora o sistema?');
+          end);
+
+      if aAtualizar then
+      begin
+        aAtualizador := ExtractFilePath(ParamStr(0)) + UPGRADE_AGIL;
+        aBaixado     := aForm.BaixarHTTP('https://' + DOWNLOAD_URL_GESTAO_AGIL_UPGRADE + 'AtualizarSistemasAgil.exe', aAtualizador);
+
+        TThread.Synchronize(nil, procedure
+        begin
+          if aBaixado then
+            aForm.ExecutarAtualizador
+          else
+            ShowWarning(aForm.Caption, 'Não foi possível baixar o atualizador do sistema.' + #13#13 + aForm.FErroDownload);
+        end);
+      end;
+    except
+    end;
+  finally
+    if Assigned(aForm) then
+      TThread.Synchronize(nil, procedure
+      begin
+        aForm.Free;
+      end);
+
+    TInterlocked.Exchange(FVerificandoUpgrade, 0);
+  end;
+end;
+
+procedure AtivarUpgradeAutomatico;
+(*
+  IMR - 16/12/2026 :
+    - Antes a rotina criava a tela e mostrava a confirmação na thread do TTask (AutoUpdateSystem, no
+      UPrinc do SGE e do SGI), e a VCL não é thread-safe. Agora a verificação é feita por
+      VerificarUpgradeAutomatico, que leva à thread principal tudo o que é de tela;
+    - Chamada na thread principal (tmrAutoUpgrade, a cada 15 minutos), a verificação passa para um
+      TTask: com o servidor fora do ar a tela não fica mais parada até o tempo limite da conexão;
+    - A variável global FrmAutoUpgrade era liberada sem voltar a nil, então "Assigned(FrmAutoUpgrade)"
+      ficava verdadeiro depois da primeira verificação e as seguintes (timer) não aconteciam. O
+      controle de uma verificação por vez passa a ser FVerificandoUpgrade.
+*)
+begin
+  if (TInterlocked.CompareExchange(FVerificandoUpgrade, 1, 0) <> 0) then
+    Exit;
+
+  if (TThread.CurrentThread.ThreadID = MainThreadID) then
+    TTask.Run(VerificarUpgradeAutomatico)
+  else
+    VerificarUpgradeAutomatico;
 end;
 
 procedure ExcluirArquivosTemporarios;

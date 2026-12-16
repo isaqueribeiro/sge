@@ -1,12 +1,12 @@
 #############################################################
-#    Gerado por AGIL SOFTWARES em : 11/12/2026 18:59:13     #
+#    Gerado por AGIL SOFTWARES em : 16/12/2026 17:19:41     #
 #############################################################
 
 #message={Novos recursos disponíveis nesta versão:
-- Atualizações nos Cadastros de Clientes de Fornecedores
-- Atualização dos Cadastro de Produtos/Serviços para Reforma Tributária 2026
+- Atualizações nos Cadastros de Clientes e Fornecedores
+- Atualização dos Cadastros de Produtos/Serviços para Reforma Tributária 2026
 - Ajustes no relatório 4 de Contas A Pagar.
-- Atualização das Taxas Tributárias para JAN/2023 até JUN/2023.
+- Atualização das Taxas Tributárias para JAN/2026 até JUN/2026.
 - Novos relatórios de Entrada e Apropriação de Estoque
 - Manifesto e baixa de notas fiscais recebidas
 - Outros ajustes na otimização de processos.}
@@ -26,25 +26,25 @@
 #url13=https://gestaoagil.online/agil/upgrade/lib/LciLR3USB.inf
 #url14=https://gestaoagil.online/agil/upgrade/lib/MP2032.chm
 #url15=https://gestaoagil.online/agil/upgrade/lib/BAUHS93.TTF
-#url16=https://gestaoagil.online/agil/upgrade/db/01003000.sql
-#url17=https://gestaoagil.online/agil/upgrade/db/01003100.sql
-#url18=https://gestaoagil.online/agil/upgrade/db/01003105.sql
-#url19=https://gestaoagil.online/agil/upgrade/db/01003106.sql
-#url20=https://gestaoagil.online/agil/upgrade/db/01003107.sql
-#url21=https://gestaoagil.online/agil/upgrade/db/01003200.sql
-#url22=https://gestaoagil.online/agil/upgrade/db/01003201.sql
-#url23=https://gestaoagil.online/agil/upgrade/db/01003202.sql
-#url24=https://gestaoagil.online/agil/upgrade/db/01003203.sql
-#url25=https://gestaoagil.online/agil/upgrade/db/01003204.sql
-#url26=https://gestaoagil.online/agil/upgrade/db/01003205.sql
-#url27=https://gestaoagil.online/agil/upgrade/db/01003300.sql
-#url28=https://gestaoagil.online/agil/upgrade/db/01003303.sql
-#url29=https://gestaoagil.online/agil/upgrade/db/01003304.sql
-#url30=https://gestaoagil.online/agil/upgrade/db/01003305.sql
-#url31=https://gestaoagil.online/agil/upgrade/db/01003400.sql
-#url32=https://gestaoagil.online/agil/upgrade/db/01003500.sql
-#url33=https://gestaoagil.online/agil/upgrade/db/01003505.sql
-#url34=https://gestaoagil.online/agil/upgrade/db/01003600.sql
+#url16=https://gestaoagil.online/agil/upgrade/db/01003000._sql
+#url17=https://gestaoagil.online/agil/upgrade/db/01003100._sql
+#url18=https://gestaoagil.online/agil/upgrade/db/01003105._sql
+#url19=https://gestaoagil.online/agil/upgrade/db/01003106._sql
+#url20=https://gestaoagil.online/agil/upgrade/db/01003107._sql
+#url21=https://gestaoagil.online/agil/upgrade/db/01003200._sql
+#url22=https://gestaoagil.online/agil/upgrade/db/01003201._sql
+#url23=https://gestaoagil.online/agil/upgrade/db/01003202._sql
+#url24=https://gestaoagil.online/agil/upgrade/db/01003203._sql
+#url25=https://gestaoagil.online/agil/upgrade/db/01003204._sql
+#url26=https://gestaoagil.online/agil/upgrade/db/01003205._sql
+#url27=https://gestaoagil.online/agil/upgrade/db/01003300._sql
+#url28=https://gestaoagil.online/agil/upgrade/db/01003303._sql
+#url29=https://gestaoagil.online/agil/upgrade/db/01003304._sql
+#url30=https://gestaoagil.online/agil/upgrade/db/01003305._sql
+#url31=https://gestaoagil.online/agil/upgrade/db/01003400._sql
+#url32=https://gestaoagil.online/agil/upgrade/db/01003500._sql
+#url33=https://gestaoagil.online/agil/upgrade/db/01003505._sql
+#url34=https://gestaoagil.online/agil/upgrade/db/01003600._sql
 
 #method=0 (self-upgrade)
 

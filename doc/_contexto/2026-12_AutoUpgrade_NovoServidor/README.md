@@ -62,6 +62,28 @@ Linhas antigas mantidas comentadas, com histórico `IMR - 11/12/2026`.
 | `Sys/View/View.AutoUpgrade.pas`/`.dfm` | `BaixarHTTP` (THTTPClient; grava em `<arquivo>.part` e só substitui o final com resposta 200 e tamanho conferido; erro em `FErroDownload`), `ReceberDados` (progresso, só na thread principal) e `ExecutarAtualizador` (antes `ACBrDownloadAfterDownload`; abre o atualizador com a pasta do executável como pasta de trabalho). `BaixarInfo` virou função: em falha exclui a cópia local antiga do `.inf` e o sistema não compara versões. O botão "Verificar" e o clique na URL avisam a falha em vez de dizer que não há versão nova. Arquivos gravados na pasta do executável |
 | `AtualizarSistemas/UGrAtualizarSistemas.pas`/`.dfm` | `BaixarHTTP` e `ReceberDados` (progresso por `Synchronize`, no máximo a cada 200 ms) no lugar dos eventos do ACBr. `BaixandoVersaoInfo` e `BaixandoArquivos` gravam na pasta do executável e registram as falhas em `FErrosDownload`; ao final, a mensagem de sucesso só aparece sem falhas, senão lista os arquivos não baixados (os atuais são mantidos). `*._dll` é gravado direto como `*.dll` (antes, com a DLL já existente, a renomeação falhava e o arquivo baixado era excluído). `MontarListaURL`: máximo da barra = quantidade de URLs e listas liberadas. `bStop` cancela (`FCancelar`); pausa não existe mais (o botão já ficava oculto). O sistema é reaberto pelo caminho completo |
 
+### Scripts da base publicados como `*._sql` (16/12/2026)
+
+**Motivo:** a CDN da Hostinger (`Server: hcdn`) responde **403** a qualquer URL terminada em `.sql` em `gestaoagil.online`, inclusive de arquivo inexistente (`db/naoexiste.sql` → 403; `db/naoexiste.txt` → 404). A regra é pela extensão, antes de o servidor procurar o arquivo: permissões (`644`) e pastas não interferem. `._sql` e `.zip` passam (404 para inexistentes).
+
+**Decisão do usuário:** manter **um arquivo por versão** (no futuro cada sistema baixará só o `.sql` da sua versão raiz, ex.: `01003600` a partir da 1.0.36.0), publicado com a extensão `._sql`, no mesmo artifício já usado para as DLLs (`._dll`).
+
+| Arquivo | Alteração |
+|---|---|
+| `AtualizarSistemas/UGrAtualizarSistemas.pas` | `BaixandoArquivos`: `*._sql` é gravado como `*.sql` na pasta do executável (onde `UpgradeDataBase`, em `Sys/UDMBusiness.pas`, procura `00000000.sql`) |
+| `Bin/SGE_Upgrade.inf`, `Bin/SGI_Upgrade.inf`, `Bin/SGO_Upgrade.inf` | Linhas `#url…/upgrade/db/*.sql` trocadas para `*._sql`; data/hora do cabeçalho 16/12/2026 16:17:20; `#version` e numeração inalterados. `SGE_PDV_Upgrade.inf` não tem scripts e não foi alterado |
+| `_sql/upgrade/01003600.sql` | Renomeado pelo usuário para `01003600._sql` |
+
+**Ordem de publicação:** primeiro o `AtualizarSistemasAgil.exe` recompilado; depois os `.inf` com `._sql`. O atualizador publicado em 11/12/2026 gravaria `01003600._sql` com esse nome, e o `UpgradeDataBase` não o encontraria. O download futuro do script pelo próprio sistema deve seguir a mesma regra (URL `._sql`, gravar `.sql`).
+
+### Verificação automática no SGE e no SGI (16/12/2026)
+
+`Sys/View/View.AutoUpgrade.pas` (usada pelo SGE e pelo SGI; o PDV e o SGO usam a tela antiga):
+
+- **Antes:** `AtivarUpgradeAutomatico` criava a tela e mostrava a confirmação (`ShowConfirmation`) dentro do `TTask` de `AutoUpdateSystem` (`UPrinc` do SGE e do SGI), fora da thread principal; o download do atualizador e o `Application.Terminate` também. Pelo `tmrAutoUpgrade` (15 minutos) rodava na thread principal e, com o servidor fora do ar, a tela ficava parada até o tempo limite da conexão (30 s). Além disso, a global `FrmAutoUpgrade` era liberada sem voltar a `nil`: depois da primeira verificação, `Assigned(FrmAutoUpgrade)` ficava verdadeiro e **as verificações do timer nunca aconteciam**.
+- **Agora:** `AtivarUpgradeAutomatico` só garante uma verificação por vez (`FVerificandoUpgrade`, `TInterlocked`) e, se chamada na thread principal, dispara um `TTask`. `VerificarUpgradeAutomatico` faz os downloads (arquivo de versão e atualizador) na thread secundária e leva para a thread principal (`TThread.Synchronize`) a criação e liberação da tela (sem dono, não exibida), a confirmação, o aviso de falha e a execução do atualizador. Se a tela de atualização estiver aberta pelo usuário, a verificação automática não é feita.
+- Os `UPrinc` do SGE e do SGI não mudaram. Versão anterior mantida comentada.
+
 Requisito: Windows com TLS 1.2 no WinHTTP (nativo do Windows 8.1 em diante; no Windows 7 depende da atualização KB3140245).
 
 ## Situação do servidor novo (verificada em 11/12/2026)

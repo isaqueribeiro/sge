@@ -1,5 +1,5 @@
 #############################################################
-#    Gerado por AGIL SOFTWARES em : 11/12/2026 19:05:36     #
+#    Gerado por AGIL SOFTWARES em : 16/12/2026 16:17:20     #
 #############################################################
 
 #message={Novos recursos disponíveis nesta versão:
@@ -16,16 +16,8 @@
 #url7=https://gestaoagil.online/agil/upgrade/lib/LciLR3USB.inf
 #url8=https://gestaoagil.online/agil/upgrade/lib/MP2032.chm
 #url9=https://gestaoagil.online/agil/upgrade/lib/BAUHS93.TTF
-#url10=https://gestaoagil.online/agil/upgrade/db/01002300.sql
-#url11=https://gestaoagil.online/agil/upgrade/db/01002400.sql
-#url12=https://gestaoagil.online/agil/upgrade/db/01002500.sql
-#url13=https://gestaoagil.online/agil/upgrade/db/01002600.sql
-#url14=https://gestaoagil.online/agil/upgrade/db/01002700.sql
-#url15=https://gestaoagil.online/agil/upgrade/db/01002800.sql
-#url16=https://gestaoagil.online/agil/upgrade/db/01002900.sql
-#url17=https://gestaoagil.online/agil/upgrade/db/01002903.sql
-#url18=https://gestaoagil.online/agil/upgrade/db/01003000.sql
-#url19=https://gestaoagil.online/agil/upgrade/db/01003100.sql
+#url10=https://gestaoagil.online/agil/upgrade/db/01003000._sql
+#url11=https://gestaoagil.online/agil/upgrade/db/01003100._sql
 
 #method=0 (self-upgrade)
 
