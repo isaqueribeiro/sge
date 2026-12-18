@@ -17,7 +17,8 @@ uses
   dxSkinsCore, dxSkinMcSkin, dxSkinOffice2007Green, dxSkinOffice2010Black, dxSkinOffice2010Blue,
   dxSkinOffice2010Silver, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, dxSkinOffice2013White,
   dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light;
+  dxSkinVisualStudio2013Light, dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinsDefaultPainters;
 
 type
   TfrmGeAutorizacaoCompraImpressao = class(TfrmGrPadraoImpressao)
@@ -42,8 +43,13 @@ type
     fdQryEmpresas: TFDQuery;
     qryRelacaoAutorizacaoGeralSintetico: TFDQuery;
     QryRelacaoAutorizacaoGeralAnalitico: TFDQuery;
+    edFornecedor: TJvComboEdit;
+    lblFornecedor: TLabel;
     procedure FormCreate(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
+    procedure edFornecedorKeyPress(Sender: TObject; var Key: Char);
+    procedure edFornecedorButtonClick(Sender: TObject);
+    procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   private
     { Private declarations }
     FSQL_AutorizacaoGeralS ,
@@ -77,7 +83,9 @@ var
 implementation
 
 uses
-  UConstantesDGE, UDMRecursos, UDMBusiness, UDMNFe;
+  UConstantesDGE, UDMRecursos, UDMBusiness, UDMNFe,
+  Model.Constantes,
+  View.Query.FornecedorCliente;
 
 {$R *.dfm}
 
@@ -170,6 +178,24 @@ begin
   edEmpresa.ItemIndex := P;
 end;
 
+procedure TfrmGeAutorizacaoCompraImpressao.edFornecedorButtonClick(Sender: TObject);
+var
+  aFornecedor : TFornecedorCliente;
+begin
+  aFornecedor.TipoEmissor := TTipoEmissorCheque.tecFornecedor;
+  if SelecionarFornecedor(Self, aFornecedor) then
+  begin
+    edFornecedor.Tag  := aFornecedor.Codigo;
+    edFornecedor.Text := FormatFloat('00000', aFornecedor.Codigo) + ' - ' + aFornecedor.Nome;
+    edFornecedor.Hint := aFornecedor.Nome;
+  end;
+end;
+
+procedure TfrmGeAutorizacaoCompraImpressao.edFornecedorKeyPress(Sender: TObject; var Key: Char);
+begin
+  Key := #0;
+end;
+
 procedure TfrmGeAutorizacaoCompraImpressao.FormCreate(Sender: TObject);
 begin
   e1Data.Date := StrToDate('01/' + FormatDateTime('mm/yyyy', GetDateDB));
@@ -186,6 +212,20 @@ begin
 
   FSQL_AutorizacaoGeralA := TStringList.Create;
   FSQL_AutorizacaoGeralA.AddStrings( qryRelacaoAutorizacaoGeralAnalitico.SQL );
+end;
+
+procedure TfrmGeAutorizacaoCompraImpressao.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+begin
+  if (Key = VK_DELETE) or ((Shift = [ssCtrl]) and (Key = SYS_KEY_L)) Then
+  begin
+    if ( edFornecedor.Focused ) then
+    begin
+      edFornecedor.Tag  := 0;
+      edFornecedor.Text := EmptyStr;
+    end;
+  end;
+
+  inherited;
 end;
 
 procedure TfrmGeAutorizacaoCompraImpressao.MontarAutotizacaoGeralAnalitico;
@@ -208,6 +248,9 @@ begin
 
       if StrIsDateTime(e2Data.Text) then
         SQL.Add('  and a.emissao_data <= ' + QuotedStr(FormatDateTime('yyyy.mm.dd', e2Data.Date)));
+
+      if (edFornecedor.Tag > 0) then
+        SQL.Add('  and a.fornecedor = ' + IntToStr(edFornecedor.Tag));
 
       Case edSituacao.ItemIndex of
         1: SQL.Add('  and a.status = ' + IntToStr(STATUS_AUTORIZACAO_ABR));
@@ -258,6 +301,9 @@ begin
 
       if StrIsDateTime(e2Data.Text) then
         SQL.Add('  and a.emissao_data <= ' + QuotedStr(FormatDateTime('yyyy.mm.dd', e2Data.Date)));
+
+      if (edFornecedor.Tag > 0) then
+        SQL.Add('  and a.fornecedor = ' + IntToStr(edFornecedor.Tag));
 
       Case edSituacao.ItemIndex of
         1: SQL.Add('  and a.status = ' + IntToStr(STATUS_AUTORIZACAO_ABR));
@@ -313,6 +359,9 @@ begin
 
       if StrIsDateTime(e2Data.Text) then
         SQL.Add('  and a.emissao_data <= ' + QuotedStr(FormatDateTime('yyyy.mm.dd', e2Data.Date)));
+
+      if (edFornecedor.Tag > 0) then
+        SQL.Add('  and a.fornecedor = ' + IntToStr(edFornecedor.Tag));
 
       Case edSituacao.ItemIndex of
         1: SQL.Add('  and a.status = ' + IntToStr(STATUS_AUTORIZACAO_ABR));

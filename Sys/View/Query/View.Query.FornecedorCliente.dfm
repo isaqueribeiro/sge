@@ -1,18 +1,27 @@
 inherited ViewQueryFornecedorCliente: TViewQueryFornecedorCliente
   Caption = 'Pesquisar Fornecedor / Cliente'
+  ClientHeight = 430
   ClientWidth = 777
   TextHeight = 13
   inherited pnlPesquisa: TPanel
     Width = 771
-    ExplicitWidth = 771
     inherited GrpBxPesquisar: TGroupBox
       Width = 543
+      ExplicitWidth = 539
+      inherited edPesquisar: TEdit
+        ExplicitWidth = 491
+      end
+      inherited BtnPesquisar: TcxButton
+        ExplicitLeft = 502
+      end
     end
   end
   inherited PnlTabela: TPanel
     Width = 777
+    Height = 346
+    ExplicitWidth = 773
+    ExplicitHeight = 345
     inherited dbgDados: TDBGrid
-      Height = 294
       Columns = <
         item
           Expanded = False
@@ -52,7 +61,14 @@ inherited ViewQueryFornecedorCliente: TViewQueryFornecedorCliente
         end>
     end
     inherited pnlBotoes: TPanel
-      Top = 301
+      ExplicitTop = 301
+      ExplicitWidth = 765
+      inherited btnSelecionar: TcxButton
+        ExplicitLeft = 539
+      end
+      inherited btnFechar: TcxButton
+        ExplicitLeft = 652
+      end
     end
   end
 end

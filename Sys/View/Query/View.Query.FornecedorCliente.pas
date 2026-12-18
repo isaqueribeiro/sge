@@ -48,17 +48,21 @@ type
     procedure FormCreate(Sender: TObject);
   private
     { Private declarations }
+    FTipo : Smallint;
   public
     { Public declarations }
   end;
 
   function SelecionarFornecedorCliente(const AOnwer : TComponent; var aRetorno : TFornecedorCliente) : Boolean;
+  function SelecionarFornecedor(const AOnwer : TComponent; var aRetorno : TFornecedorCliente) : Boolean;
 
 implementation
 
 {$R *.dfm}
 
 uses
+  UConstantesDGE,
+  UDMRecursos,
   SGE.Controller.Query.Factory;
 
 function SelecionarFornecedorCliente(const AOnwer : TComponent; var aRetorno : TFornecedorCliente) : Boolean;
@@ -71,9 +75,33 @@ begin
     Result := (AForm.ShowModal = mrOk);
 
     if Result then
-      with AForm, COntroller do
+      with AForm, Controller do
       begin
         aRetorno.TipoEmissor := TTipoEmissorCheque(DataSet.FieldByName('tipo').AsInteger);
+        aRetorno.Codigo      := DataSet.FieldByName('codigo').AsInteger;
+        aRetorno.Nome        := DataSet.FieldByName('nome').AsString;
+        aRetorno.Cnpj        := DataSet.FieldByName('cnpj').AsString;
+      end;
+  finally
+    AForm.DisposeOf;
+  end;
+end;
+
+function SelecionarFornecedor(const AOnwer : TComponent; var aRetorno : TFornecedorCliente) : Boolean;
+var
+  AForm : TViewQueryFornecedorCliente;
+begin
+  Result := False;
+  AForm  := TViewQueryFornecedorCliente.Create(AOnwer);
+  try
+    AForm.dtsPesquisa.DataSet.Filter   := '(tipo = 1)';  // Fornecedor
+    AForm.dtsPesquisa.DataSet.Filtered := True;
+
+    Result := (AForm.ShowModal = mrOk);
+
+    if Result then
+      with AForm, Controller do
+      begin
         aRetorno.Codigo      := DataSet.FieldByName('codigo').AsInteger;
         aRetorno.Nome        := DataSet.FieldByName('nome').AsString;
         aRetorno.Cnpj        := DataSet.FieldByName('cnpj').AsString;
@@ -88,6 +116,7 @@ begin
   FController := TControllerQueryFactory.Instance.FornecedorCliente.DataSource(dtsPesquisa);
   inherited;
 
+  FTipo := 0;
   CampoAtivo := 'ativo';
 
   Tabela

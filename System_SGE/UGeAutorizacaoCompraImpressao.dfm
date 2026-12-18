@@ -1,9 +1,26 @@
 inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
   Caption = 'Relat'#243'rios de Autoriza'#231#245'es de Compras/Servi'#231'os'
-  PixelsPerInch = 96
+  ClientWidth = 545
+  OnKeyPress = FormKeyPress
   TextHeight = 13
+  inherited Bevel1: TBevel
+    Width = 545
+  end
+  inherited Bevel3: TBevel
+    Width = 545
+  end
+  inherited pnlBanner: TPanel
+    inherited imgBanner: TImage
+      Height = 258
+    end
+  end
   inherited pnlRelatorio: TPanel
+    Width = 448
+    inherited Bevel4: TBevel
+      Width = 440
+    end
     inherited GrpBxRelatorio: TGroupBox
+      Width = 440
       inherited edRelatorio: TComboBox
         Items.Strings = (
           'Relat'#243'rio Geral de Autoriza'#231#245'es por Tipo (Sint'#233'tico)'
@@ -12,6 +29,7 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
     end
     inherited GrpBxFiltro: TGroupBox
+      Width = 440
       object lblEmpresa: TLabel
         Left = 46
         Top = 27
@@ -32,12 +50,21 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object lblSituacao: TLabel
         Left = 46
-        Top = 75
+        Top = 73
         Width = 52
         Height = 13
         Alignment = taRightJustify
         Caption = 'Situa'#231#227'o:'
         FocusControl = edSituacao
+      end
+      object lblFornecedor: TLabel
+        Left = 31
+        Top = 96
+        Width = 67
+        Height = 13
+        Alignment = taRightJustify
+        Caption = 'Fornecedor:'
+        FocusControl = edFornecedor
       end
       object edEmpresa: TComboBox
         Left = 104
@@ -163,7 +190,7 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object edSituacao: TComboBox
         Left = 104
-        Top = 72
+        Top = 70
         Width = 313
         Height = 21
         Style = csDropDownList
@@ -178,7 +205,75 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
           'Autorizadas / Faturadas'
           'Cancelado')
       end
+      object edFornecedor: TJvComboEdit
+        Left = 104
+        Top = 93
+        Width = 313
+        Height = 21
+        ButtonHint = 'Pesquisar Produto (Ctrl+P)'#13#10'Limpar Campo (Ctrl+L)'
+        ClickKey = 16464
+        Color = clMoneyGreen
+        Glyph.Data = {
+          36060000424D3606000000000000360000002800000020000000100000000100
+          18000000000000060000000000000000000000000000000000001DE6B51DE6B5
+          1DE6B51DE6B51DE6B51DE6B51DE6B51DE6B51DE6B51DE6B51DE6B51DE6B5B1AD
+          AC203040ACA5A21DE6B5C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3
+          C3C3C3C3C3C3C3C3C3C3C3C3C3C37F7F7F7F7F7FACA5A2C3C3C31DE6B5B0A090
+          6048306048306048306048306048306048306048306048306048305048403050
+          604078C0304860B1ACA6C3C3C37F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F
+          7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7FC3C3C3C3C3C3B1ACA61DE6B5B0A090
+          FFFFFFB0A090B0A090B0A090B0A090B0A090B0A090B0A0909088803050703080
+          D04098E050B0F0506870C3C3C37F7F7FFFFFFFC3C3C3C3C3C3C3C3C3C3C3C3C3
+          C3C3C3C3C3C3C3C39088807F7F7FC3C3C3C3C3C3C3C3C37F7F7F1DE6B5B0A090
+          FFFFFFFFFFFFFFF8FFF0F0F0D0D8D090989070686060686050586040709040A0
+          E060C8FF7090A0C5BEB5C3C3C37F7F7FFFFFFFFFFFFFFFF8FFF0F0F0D0D8D07F
+          7F7F7F7F7F7F7F7F505860C3C3C3C3C3C3C3C3C37090A0C5BEB51DE6B5B0A090
+          FFFFFFFFFFFFFFFFFFE0E0E0909090B0A8A0D0C0B0D0B0A08078705058506090
+          B07098B0AEAEAA1DE6B5C3C3C37F7F7FFFFFFFFFFFFFFFFFFFE0E0E07F7F7F7F
+          7F7FD0C0B0D0B0A0807870505850C3C3C37098B0AEAEAAC3C3C31DE6B5B0A090
+          FFFFFFFFFFFFFFFFFFB0B0B0C0B8B0FFF0E0FFE8E0F0D8C0F0D0B08078709D8F
+          8CAEAFAA1DE6B51DE6B5C3C3C37F7F7FFFFFFFFFFFFFFFFFFF7F7F7F7F7F7FFF
+          F0E0FFE8E0F0D8C0F0D0B08078709D8F8CAEAFAAC3C3C3C3C3C31DE6B5C0A890
+          FFFFFFFFFFFFFFFFFFA09890F0E8E0FFF8F0FFF0F0FFE8E0F0D8D0D0B0A06367
+          5E1DE6B51DE6B51DE6B5C3C3C37F7F7FFFFFFFFFFFFFFFFFFF7F7F7F7F7F7FFF
+          F8F0FFF0F0FFE8E0F0D8D0D0B0A063675EC3C3C3C3C3C3C3C3C31DE6B5C0A8A0
+          FFFFFFFFFFFFFFFFFFA0A090F0E8E0FFFFFFFFF8F0FFF0F0FFE8E0E0C0B0716E
+          6C1DE6B51DE6B51DE6B5C3C3C37F7F7FFFFFFFFFFFFFFFFFFF7F7F7F7F7F7FFF
+          FFFFFFF8F0FFF0F0FFE8E0E0C0B0716E6CC3C3C3C3C3C3C3C3C31DE6B5C0B0A0
+          FFFFFFFFFFFFFFFFFFC0C8C0C0C0C0FFFFFFFFFFFFFFF8F0FFF0E0B0A090A69C
+          951DE6B51DE6B51DE6B5C3C3C37F7F7FFFFFFFFFFFFFFFFFFF7F7F7F7F7F7FFF
+          FFFFFFFFFFFFF8F0FFF0E0B0A090A69C95C3C3C3C3C3C3C3C3C31DE6B5D0B0A0
+          FFFFFFFFFFFFFFFFFFF0F8FFC0B8B0C0C0C0F0E8E0F0E8E0B0B0A07070601DE6
+          B51DE6B51DE6B51DE6B5C3C3C37F7F7FFFFFFFFFFFFFFFFFFFF0F8FF7F7F7F7F
+          7F7FF0E8E0F0E8E0B0B0A0707060C3C3C3C3C3C3C3C3C3C3C3C31DE6B5D0B8A0
+          FFFFFFFFFFFFFFFFFFFFFFFFF0F8FFC0C8C0A0A0909090809090906050401DE6
+          B51DE6B51DE6B51DE6B5C3C3C37F7F7FFFFFFFFFFFFFFFFFFFFFFFFFF0F8FF7F
+          7F7FA0A0907F7F7F909090605040C3C3C3C3C3C3C3C3C3C3C3C31DE6B5D0B8B0
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB0A0906048306048306048301DE6
+          B51DE6B51DE6B51DE6B5C3C3C37F7F7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFF7F7F7F604830604830604830C3C3C3C3C3C3C3C3C3C3C3C31DE6B5D0C0B0
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC0A890D0C8C06048301DE6B51DE6
+          B51DE6B51DE6B51DE6B5C3C3C37F7F7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFF7F7F7FC3C3C3604830C3C3C3C3C3C3C3C3C3C3C3C3C3C3C31DE6B5E0C0B0
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC0A8A0604830E0C6B71DE6B51DE6
+          B51DE6B51DE6B51DE6B5C3C3C37F7F7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFF7F7F7F7F7F7F7F7F7FC3C3C3C3C3C3C3C3C3C3C3C3C3C3C31DE6B5E0C0B0
+          E0C0B0E0C0B0E0C0B0E0C0B0D0C0B0D0B8B0D0B0A0E0C7B91DE6B51DE6B51DE6
+          B51DE6B51DE6B51DE6B5C3C3C37F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F
+          7F7F7F7F7F7F7F7FC3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C31DE6B51DE6B5
+          1DE6B51DE6B51DE6B51DE6B51DE6B51DE6B51DE6B51DE6B51DE6B51DE6B51DE6
+          B51DE6B51DE6B51DE6B5C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3
+          C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3}
+        NumGlyphs = 2
+        TabOrder = 4
+        Text = ''
+        OnButtonClick = edFornecedorButtonClick
+        OnKeyPress = edFornecedorKeyPress
+      end
     end
+  end
+  inherited tlbBotoes: TPanel
+    Width = 545
   end
   object DspEmpresas: TDataSetProvider
     DataSet = fdQryEmpresas
@@ -193,7 +288,7 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
     Top = 8
   end
   object frRelacaoAutorizacaoGeralSintetico: TfrxReport
-    Version = '6.3.7'
+    Version = '2022.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -273,6 +368,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       MirrorMode = []
       object BndPageHeader: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 154.960730000000000000
         Top = 18.897650000000000000
@@ -483,6 +582,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndPageFooter: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 30.236240000000000000
         Top = 665.197280000000000000
@@ -543,6 +646,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndGrpHeaderTipoMov: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 56.692950000000000000
         Top = 234.330860000000000000
@@ -817,6 +924,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndMasterData: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
         Top = 313.700990000000000000
@@ -1089,6 +1200,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndGrpFooterTipoMov: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 26.456710000000000000
         Top = 355.275820000000000000
@@ -1222,6 +1337,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object bndReportSummary: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 200.315090000000000000
         Top = 442.205010000000000000
@@ -1674,11 +1793,12 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       'TOTAL_VALOR_LIQUIDO=TOTAL_VALOR_LIQUIDO')
     DataSet = cdsRelacaoAutorizacaoGeralSintetico
     BCDToCurrency = True
+    DataSetOptions = []
     Left = 136
     Top = 8
   end
   object frRelacaoAutorizacaoGeralAnalitico: TfrxReport
-    Version = '6.3.7'
+    Version = '2022.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -1763,6 +1883,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       MirrorMode = []
       object BndPageHeader: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 154.960730000000000000
         Top = 18.897650000000000000
@@ -1973,6 +2097,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndPageFooter: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 30.236240000000000000
         Top = 665.197280000000000000
@@ -2033,6 +2161,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndGrpHeaderCompetencia: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677165350000000000
         Top = 234.330860000000000000
@@ -2081,6 +2213,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndMasterData: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
         Top = 404.409710000000000000
@@ -2485,6 +2621,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndGrpFooterCompetencia: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677165350000000000
         Top = 521.575140000000000000
@@ -2632,6 +2772,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object bndReportSummary: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 37.795300000000000000
         Top = 604.724800000000000000
@@ -2818,6 +2962,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndGrpHeaderTipo: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677180000000000000
         Top = 279.685220000000000000
@@ -2866,6 +3014,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndGrpFooterTipo: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677180000000000000
         Top = 476.220780000000000000
@@ -3007,6 +3159,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndGrpHeaderForn: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 56.692950000000000000
         Top = 325.039580000000000000
@@ -3393,6 +3549,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndGrpFooterForn: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 7.559060000000000000
         Top = 445.984540000000000000
@@ -3452,11 +3612,12 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       'AUTORIZADOR=AUTORIZADOR')
     DataSet = CdsRelacaoAutorizacaoGeralAnalitico
     BCDToCurrency = True
+    DataSetOptions = []
     Left = 136
     Top = 40
   end
   object frRelacaoAutorizacaoLista: TfrxReport
-    Version = '6.3.7'
+    Version = '2022.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -3540,6 +3701,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       MirrorMode = []
       object BndPageHeader: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 154.960730000000000000
         Top = 18.897650000000000000
@@ -3750,6 +3915,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndPageFooter: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 30.236240000000000000
         Top = 498.897960000000000000
@@ -3810,6 +3979,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndMasterData: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
         Top = 313.700990000000000000
@@ -3992,6 +4165,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object bndReportSummary: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 37.795300000000000000
         Top = 438.425480000000000000
@@ -4103,6 +4280,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndGrpHeaderComp: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 56.692950000000000000
         Top = 234.330860000000000000
@@ -4307,6 +4488,10 @@ inherited frmGeAutorizacaoCompraImpressao: TfrmGeAutorizacaoCompraImpressao
       end
       object BndGrpFooterComp: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677180000000000000
         Top = 355.275820000000000000

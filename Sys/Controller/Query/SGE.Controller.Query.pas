@@ -25,7 +25,8 @@ type
       function DataSource(aDataSource : TDataSource) : IControllerQuery;
       function DataIncial(aValue : TDateTime) : IControllerQuery;
       function DataFinal(aValue : TDateTime) : IControllerQuery;
-      function Execute(aTipo : TTipoPesquisa; aFiltro : String) : IControllerQuery; virtual;
+      function Execute(aTipo : TTipoPesquisa; aFiltro : String) : IControllerQuery;  overload; virtual;
+      function Execute(const aWhere : String; aTipo : TTipoPesquisa; aFiltro : String) : IControllerQuery; overload;
       function DataSet : TDataSet;
   end;
 
@@ -84,6 +85,16 @@ end;
 function TControllerQuery.Execute(aTipo: TTipoPesquisa; aFiltro: String): IControllerQuery;
 begin
   Result := Self;
+  FDAO
+    .DataIncial(FDataIncial)
+    .DataFinal(FDataFinal)
+    .Execute(aTipo, aFiltro);
+end;
+
+function TControllerQuery.Execute(const aWhere : String; aTipo : TTipoPesquisa; aFiltro : String) : IControllerQuery;
+begin
+  Result := Self;
+  FDAO.WhereAdditional(aWhere);
   FDAO
     .DataIncial(FDataIncial)
     .DataFinal(FDataFinal)

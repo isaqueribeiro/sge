@@ -1,13 +1,13 @@
 ﻿[Closed Files]
-File_0=TSourceModule,'c:\delphi\alexandria\22.0\SOURCE\VCL\Vcl.Controls.pas',0,1,10308,1,10327,0,0,,
-File_1=TSourceModule,'C:\Projetos\ASS\SGE\Sys\Model\Connection\SGE.Model.Connection.FireDAC.pas',0,1,442,1,464,0,0,,
-File_2=TSourceModule,'C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.Interfaces.pas',0,1,140,1,166,0,0,,
-File_3=TSourceModule,'C:\Projetos\ASS\SGE\Sys\View\View.Usuario.pas',0,1,31,3,47,0,0,,
-File_4=TSourceModule,'C:\Projetos\ASS\SGE\Sys\View\View.NFE.Importar.pas',0,1,57,5,78,0,0,,
-File_5=TSourceModule,'C:\Projetos\ASS\SGE\System_SGI\View\View.SolicitacaoCompra.pas',0,1,971,19,997,0,0,,
-File_6=TSourceModule,'C:\Projetos\ASS\SGE\System_SGE\View\View.AutorizacaoCompra.pas',0,1,1303,1,1318,0,0,,
-File_7=TSourceModule,'C:\Projetos\ASS\SGE\System_SGE\UGeCotacaoCompra.pas',0,1,1723,1,1848,0,0,,
-File_8=TSourceModule,'C:\Projetos\ASS\SGE\Sys\View\Query\View.Query.FornecedorCliente.pas',0,1,1,1,1,0,0,,
+File_0=TSourceModule,'C:\Projetos\ASS\SGE\Sys\Controller\Query\SGE.Controller.Query.Interfaces.pas',0,1,1,1,21,0,0,,
+File_1=TSourceModule,'C:\Projetos\ASS\SGE\Sys\View\View.PadraoPesquisa.pas',0,1,96,1,121,0,0,,
+File_2=TSourceModule,'c:\delphi\alexandria\22.0\SOURCE\VCL\Vcl.Controls.pas',0,1,10308,1,10327,0,0,,
+File_3=TSourceModule,'C:\Projetos\ASS\SGE\Sys\Model\Connection\SGE.Model.Connection.FireDAC.pas',0,1,442,1,464,0,0,,
+File_4=TSourceModule,'C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.Interfaces.pas',0,1,140,1,166,0,0,,
+File_5=TSourceModule,'C:\Projetos\ASS\SGE\Sys\View\View.Usuario.pas',0,1,31,3,47,0,0,,
+File_6=TSourceModule,'C:\Projetos\ASS\SGE\Sys\View\View.NFE.Importar.pas',0,1,57,5,78,0,0,,
+File_7=TSourceModule,'C:\Projetos\ASS\SGE\System_SGI\View\View.SolicitacaoCompra.pas',0,1,971,19,997,0,0,,
+File_8=TSourceModule,'C:\Projetos\ASS\SGE\System_SGE\UGeCotacaoCompra.pas',0,1,1723,1,1848,0,0,,
 File_9=TSourceModule,'C:\Projetos\ASS\SGE\System_SGE\Model\DAO\SGE.Model.DAO.AutorizacaoCompra.pas',0,1,355,1,390,0,0,,
 File_10=TSourceModule,'C:\Projetos\ASS\SGE\System_SGI\Controller\Impressao\DataModule\SGI.Controller.Impressao.DataModule.CotacaoCompra.pas',0,1,123,1,107,0,0,,
 File_11=TSourceModule,'C:\Projetos\ASS\SGE\System_SGI\View\View.SolicitacaoCompra.Cancelar.pas',0,1,85,21,108,0,0,,
@@ -15,55 +15,101 @@ File_12=TSourceModule,'C:\Projetos\ASS\SGE\System_SGE\View\View.AutorizacaoCompr
 File_13=TSourceModule,'C:\Projetos\ASS\SGE\System_SGI\Controller\Impressao\SGI.Controller.Impressao.CotacaoCompra.pas',0,1,15,20,15,0,0,,
 
 [Modules]
-Module0=C:\Projetos\ASS\SGE\Sys\View\View.AutoUpgrade.pas
-Module1=C:\Projetos\ASS\SGE\System_SGI\SGI.dproj
-Module2=C:\Projetos\ASS\SGE\Sys\UConstantesDGE.pas
-Module3=C:\Projetos\ASS\SGE\Sys\View\View.IBPT.Importar.pas
-Module4=C:\Projetos\ASS\SGE\Sys\UDMRecursos.pas
-Module5=C:\Projetos\ASS\SGE\Sys\View\View.OS.pas
-Module6=C:\Projetos\ASS\SGE\Sys\UDMBusiness.pas
-Module7=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.OS.pas
-Module8=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.OS.pas
-Module9=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.pas
-Module10=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Interfaces.pas
-Module11=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Factory.pas
-Module12=C:\Projetos\ASS\SGE\Sys\View\View.Entrada.pas
-Module13=C:\Projetos\ASS\SGE\Sys\UGeOS.pas
-Module14=C:\Projetos\ASS\SGE\System_SGI\UPrinc.pas
-Module15=C:\Projetos\ASS\SGE\System_SGI\View\View.Abertura.pas
-Module16=C:\Projetos\ASS\SGE\Sys\View\View.PadraoAbertura.pas
-Module17=C:\Projetos\ASS\SGE\System_SGI\UGeInventario.pas
-Module18=C:\Projetos\ASS\SGE\Sys\UDMNFe.pas
-Module19=C:\Projetos\ASS\SGE\System_SGI\View\View.Login.pas
-Module20=C:\Projetos\ASS\SGE\Sys\View\View.PadraoLogin.pas
-Module21=C:\Projetos\ASS\SGE\Sys\UDMNFSe.pas
-Module22=C:\Projetos\ASS\SGE\Sys\View\View.Produto.pas
-Module23=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.Produto.pas
-Module24=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Produto.pas
-Module25=C:\Projetos\ASS\SGE\System_SGI\View\View.CotacaoCompra.pas
-Module26=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Entrada.pas
-Module27=C:\Projetos\ASS\SGE\System_SGI\Model\DAO\SGI.Model.DAO.CotacaoCompra.pas
-Module28=C:\Projetos\ASS\SGE\System_SGI\Controller\SGI.Controller.CotacaoCompra.pas
-Module29=C:\Projetos\ASS\SGE\Sys\View\View.Fornecedor.pas
-Module30=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.Factory.pas
-Module31=C:\Projetos\ASS\SGE\System_SGI\View\View.CotacaoCompra.Fornecedor.pas
-Module32=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.Usuario.pas
-Module33=C:\Projetos\ASS\SGE\Sys\View\View.Servico.ConsultarCNPJ.pas
-Module34=C:\Projetos\ASS\SGE\Sys\Services\Service.Request.CNPJ.pas
-Module35=C:\Projetos\ASS\SGE\Sys\Services\Service.Utils.pas
-Module36=C:\Projetos\ASS\SGE\Sys\lib\UFuncoes.pas
-Module37=C:\Projetos\ASS\SGE\System_SGI\View\View.CotacaoCompra.Cancelar.pas
-Count=38
+Module0=C:\Projetos\ASS\SGE\Sys\View\Query\View.Query.FornecedorCliente.pas
+Module1=C:\Projetos\ASS\SGE\Sys\Controller\Query\SGE.Controller.Query.Factory.pas
+Module2=C:\Projetos\ASS\SGE\Sys\Model\DAO\Query\SGE.Model.DAO.Query.FornecedorCliente.pas
+Module3=C:\Projetos\ASS\SGE\Sys\Controller\Query\SGE.Controller.Query.FornecedorCliente.pas
+Module4=C:\Projetos\ASS\SGE\System_SGE\UGeAutorizacaoCompraImpressao.pas
+Module5=C:\Projetos\ASS\SGE\System_SGE\UGeEntradaImpressao.pas
+Module6=C:\Projetos\ASS\SGE\Sys\Model\DAO\Query\SGE.Model.DAO.Query.Factory.pas
+Module7=C:\Projetos\ASS\SGE\Sys\Controller\Query\SGE.Controller.Query.pas
+Module8=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Interfaces.pas
+Module9=C:\Projetos\ASS\SGE\Sys\UConstantesDGE.pas
+Module10=C:\Projetos\ASS\SGE\System_SGE\View\View.AutorizacaoCompra.pas
+Module11=C:\Projetos\ASS\SGE\Sys\Controller\Impressao\SGE.Controller.Impressao.AutorizacaoCompra.pas
+Module12=C:\Projetos\ASS\SGE\System_SGI\UPrinc.pas
+Module13=C:\Projetos\ASS\SGE\Sys\View\View.AutoUpgrade.pas
+Module14=C:\Projetos\ASS\SGE\System_SGI\SGI.dproj
+Module15=C:\Projetos\ASS\SGE\Sys\View\View.IBPT.Importar.pas
+Module16=C:\Projetos\ASS\SGE\Sys\UDMRecursos.pas
+Module17=C:\Projetos\ASS\SGE\Sys\View\View.OS.pas
+Module18=C:\Projetos\ASS\SGE\Sys\UDMBusiness.pas
+Module19=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.OS.pas
+Module20=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.OS.pas
+Module21=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.pas
+Module22=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Factory.pas
+Module23=C:\Projetos\ASS\SGE\Sys\View\View.Entrada.pas
+Module24=C:\Projetos\ASS\SGE\Sys\UGeOS.pas
+Module25=C:\Projetos\ASS\SGE\System_SGI\View\View.Abertura.pas
+Module26=C:\Projetos\ASS\SGE\Sys\View\View.PadraoAbertura.pas
+Module27=C:\Projetos\ASS\SGE\System_SGI\UGeInventario.pas
+Module28=C:\Projetos\ASS\SGE\Sys\UDMNFe.pas
+Module29=C:\Projetos\ASS\SGE\System_SGI\View\View.Login.pas
+Module30=C:\Projetos\ASS\SGE\Sys\View\View.PadraoLogin.pas
+Module31=C:\Projetos\ASS\SGE\Sys\UDMNFSe.pas
+Module32=C:\Projetos\ASS\SGE\Sys\View\View.Produto.pas
+Module33=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.Produto.pas
+Module34=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Produto.pas
+Module35=C:\Projetos\ASS\SGE\System_SGI\View\View.CotacaoCompra.pas
+Module36=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Entrada.pas
+Module37=C:\Projetos\ASS\SGE\System_SGI\Model\DAO\SGI.Model.DAO.CotacaoCompra.pas
+Module38=C:\Projetos\ASS\SGE\System_SGI\Controller\SGI.Controller.CotacaoCompra.pas
+Module39=C:\Projetos\ASS\SGE\Sys\View\View.Fornecedor.pas
+Module40=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.Factory.pas
+Module41=C:\Projetos\ASS\SGE\System_SGI\View\View.CotacaoCompra.Fornecedor.pas
+Module42=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.Usuario.pas
+Module43=C:\Projetos\ASS\SGE\Sys\View\View.Servico.ConsultarCNPJ.pas
+Module44=C:\Projetos\ASS\SGE\Sys\Services\Service.Request.CNPJ.pas
+Module45=C:\Projetos\ASS\SGE\Sys\Services\Service.Utils.pas
+Module46=C:\Projetos\ASS\SGE\Sys\lib\UFuncoes.pas
+Module47=C:\Projetos\ASS\SGE\System_SGI\View\View.CotacaoCompra.Cancelar.pas
+Count=48
 EditWindowCount=1
+
+[C:\Projetos\ASS\SGE\Sys\View\Query\View.Query.FornecedorCliente.pas]
+ModuleType=TSourceModule
+
+[C:\Projetos\ASS\SGE\Sys\Controller\Query\SGE.Controller.Query.Factory.pas]
+ModuleType=TSourceModule
+
+[C:\Projetos\ASS\SGE\Sys\Model\DAO\Query\SGE.Model.DAO.Query.FornecedorCliente.pas]
+ModuleType=TSourceModule
+
+[C:\Projetos\ASS\SGE\Sys\Controller\Query\SGE.Controller.Query.FornecedorCliente.pas]
+ModuleType=TSourceModule
+
+[C:\Projetos\ASS\SGE\System_SGE\UGeAutorizacaoCompraImpressao.pas]
+ModuleType=TSourceModule
+
+[C:\Projetos\ASS\SGE\System_SGE\UGeEntradaImpressao.pas]
+ModuleType=TSourceModule
+
+[C:\Projetos\ASS\SGE\Sys\Model\DAO\Query\SGE.Model.DAO.Query.Factory.pas]
+ModuleType=TSourceModule
+
+[C:\Projetos\ASS\SGE\Sys\Controller\Query\SGE.Controller.Query.pas]
+ModuleType=TSourceModule
+
+[C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Interfaces.pas]
+ModuleType=TSourceModule
+
+[C:\Projetos\ASS\SGE\Sys\UConstantesDGE.pas]
+ModuleType=TSourceModule
+
+[C:\Projetos\ASS\SGE\System_SGE\View\View.AutorizacaoCompra.pas]
+ModuleType=TSourceModule
+
+[C:\Projetos\ASS\SGE\Sys\Controller\Impressao\SGE.Controller.Impressao.AutorizacaoCompra.pas]
+ModuleType=TSourceModule
+
+[C:\Projetos\ASS\SGE\System_SGI\UPrinc.pas]
+ModuleType=TSourceModule
 
 [C:\Projetos\ASS\SGE\Sys\View\View.AutoUpgrade.pas]
 ModuleType=TSourceModule
 
 [C:\Projetos\ASS\SGE\System_SGI\SGI.dproj]
 ModuleType=TBaseProject
-
-[C:\Projetos\ASS\SGE\Sys\UConstantesDGE.pas]
-ModuleType=TSourceModule
 
 [C:\Projetos\ASS\SGE\Sys\View\View.IBPT.Importar.pas]
 ModuleType=TSourceModule
@@ -86,9 +132,6 @@ ModuleType=TSourceModule
 [C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.pas]
 ModuleType=TSourceModule
 
-[C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Interfaces.pas]
-ModuleType=TSourceModule
-
 [C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Factory.pas]
 ModuleType=TSourceModule
 
@@ -96,9 +139,6 @@ ModuleType=TSourceModule
 ModuleType=TSourceModule
 
 [C:\Projetos\ASS\SGE\Sys\UGeOS.pas]
-ModuleType=TSourceModule
-
-[C:\Projetos\ASS\SGE\System_SGI\UPrinc.pas]
 ModuleType=TSourceModule
 
 [C:\Projetos\ASS\SGE\System_SGI\View\View.Abertura.pas]
@@ -171,8 +211,8 @@ ModuleType=TSourceModule
 ModuleType=TSourceModule
 
 [EditWindow0]
-ViewCount=38
-CurrentEditView=C:\Projetos\ASS\SGE\Sys\View\View.AutoUpgrade.pas
+ViewCount=49
+CurrentEditView=C:\Projetos\ASS\SGE\Sys\View\Query\View.Query.FornecedorCliente.pas
 View0=0
 View1=1
 View2=2
@@ -211,6 +251,17 @@ View34=34
 View35=35
 View36=36
 View37=37
+View38=38
+View39=39
+View40=40
+View41=41
+View42=42
+View43=43
+View44=44
+View45=45
+View46=46
+View47=47
+View48=48
 PercentageSizes=1
 Create=1
 Visible=1
@@ -235,7 +286,7 @@ RightPanelClients=DockSite2,DockSite4
 RightPanelData=00000800010100000000E11200000000000001D00700000000000001000000004412000009000000446F636B536974653201000000009121000009000000446F636B5369746534FFFFFFFF
 BottomPanelSize=0
 BottomPanelClients=MessageView,DockSite1
-BottomPanelData=000008000102020000000F0000004D65737361676556696577466F726D09000000446F636B5369746531DE440000000000000201060000000000000100000000DE4400000F0000004D65737361676556696577466F726DFFFFFFFF
+BottomPanelData=000008000102020000000F0000004D65737361676556696577466F726D09000000446F636B5369746531DE44000000000000026D050000000000000100000000DE4400000F0000004D65737361676556696577466F726DFFFFFFFF
 BottomMiddlePanelSize=0
 BottomMiddlePanelClients=DockSite0,GraphDrawingModel
 BottomMiddelPanelData=0000080001020200000009000000446F636B536974653010000000477261706844726177696E67566965779F1D00000000000002F206000000000000FFFFFFFF
@@ -320,9 +371,9 @@ EditViewName=Borland.FormDesignerView
 [View7]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\UConstantesDGE.pas
-CursorX=27
-CursorY=773
-TopLine=751
+CursorX=6
+CursorY=1
+TopLine=1
 LeftCol=1
 Elisions=
 Bookmarks=
@@ -353,15 +404,125 @@ EditViewName=C:\Projetos\ASS\SGE\Sys\UDMNFSe.pas
 [View10]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\System_SGI\UPrinc.pas
-CursorX=1
-CursorY=628
-TopLine=626
+CursorX=60
+CursorY=1529
+TopLine=1526
 LeftCol=1
 Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\System_SGI\UPrinc.pas
 
 [View11]
+CustomEditViewType=TEditView
+Module=C:\Projetos\ASS\SGE\System_SGE\View\View.AutorizacaoCompra.pas
+CursorX=3
+CursorY=55
+TopLine=36
+LeftCol=1
+Elisions=
+Bookmarks=
+EditViewName=Borland.FormDesignerView
+
+[View12]
+CustomEditViewType=TEditView
+Module=C:\Projetos\ASS\SGE\System_SGE\UGeAutorizacaoCompraImpressao.pas
+CursorX=1
+CursorY=203
+TopLine=199
+LeftCol=1
+Elisions=
+Bookmarks=
+EditViewName=Borland.FormDesignerView
+
+[View13]
+CustomEditViewType=TEditView
+Module=C:\Projetos\ASS\SGE\Sys\View\Query\View.Query.FornecedorCliente.pas
+CursorX=1
+CursorY=54
+TopLine=32
+LeftCol=1
+Elisions=
+Bookmarks=
+EditViewName=C:\Projetos\ASS\SGE\Sys\View\Query\View.Query.FornecedorCliente.pas
+
+[View14]
+CustomEditViewType=TEditView
+Module=C:\Projetos\ASS\SGE\Sys\Model\DAO\Query\SGE.Model.DAO.Query.FornecedorCliente.pas
+CursorX=1
+CursorY=1
+TopLine=160
+LeftCol=1
+Elisions=
+Bookmarks=
+EditViewName=C:\Projetos\ASS\SGE\Sys\Model\DAO\Query\SGE.Model.DAO.Query.FornecedorCliente.pas
+
+[View15]
+CustomEditViewType=TEditView
+Module=C:\Projetos\ASS\SGE\Sys\Controller\Query\SGE.Controller.Query.Factory.pas
+CursorX=49
+CursorY=145
+TopLine=1
+LeftCol=1
+Elisions=
+Bookmarks=
+EditViewName=C:\Projetos\ASS\SGE\Sys\Controller\Query\SGE.Controller.Query.Factory.pas
+
+[View16]
+CustomEditViewType=TEditView
+Module=C:\Projetos\ASS\SGE\Sys\Controller\Query\SGE.Controller.Query.FornecedorCliente.pas
+CursorX=27
+CursorY=24
+TopLine=1
+LeftCol=1
+Elisions=
+Bookmarks=
+EditViewName=C:\Projetos\ASS\SGE\Sys\Controller\Query\SGE.Controller.Query.FornecedorCliente.pas
+
+[View17]
+CustomEditViewType=TEditView
+Module=C:\Projetos\ASS\SGE\Sys\Model\DAO\Query\SGE.Model.DAO.Query.Factory.pas
+CursorX=33
+CursorY=104
+TopLine=76
+LeftCol=1
+Elisions=
+Bookmarks=
+EditViewName=C:\Projetos\ASS\SGE\Sys\Model\DAO\Query\SGE.Model.DAO.Query.Factory.pas
+
+[View18]
+CustomEditViewType=TEditView
+Module=C:\Projetos\ASS\SGE\Sys\View\View.PadraoPesquisa.pas
+CursorX=29
+CursorY=85
+TopLine=60
+LeftCol=1
+Elisions=
+Bookmarks=
+EditViewName=C:\Projetos\ASS\SGE\Sys\View\View.PadraoPesquisa.pas
+
+[View19]
+CustomEditViewType=TEditView
+Module=C:\Projetos\ASS\SGE\System_SGE\UGeEntradaImpressao.pas
+CursorX=1
+CursorY=553
+TopLine=539
+LeftCol=1
+Elisions=
+Bookmarks=
+EditViewName=C:\Projetos\ASS\SGE\System_SGE\UGeEntradaImpressao.pas
+
+[View20]
+CustomEditViewType=TEditView
+Module=C:\Projetos\ASS\SGE\Sys\Controller\Impressao\SGE.Controller.Impressao.AutorizacaoCompra.pas
+CursorX=48
+CursorY=1
+TopLine=1
+LeftCol=1
+Elisions=
+Bookmarks=
+EditViewName=C:\Projetos\ASS\SGE\Sys\Controller\Impressao\SGE.Controller.Impressao.AutorizacaoCompra.pas
+
+[View21]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\UGeOS.pas
 CursorX=1
@@ -372,7 +533,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\UGeOS.pas
 
-[View12]
+[View22]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\System_SGI\UGeInventario.pas
 CursorX=23
@@ -383,7 +544,7 @@ Elisions=
 Bookmarks=
 EditViewName=Borland.FormDesignerView
 
-[View13]
+[View23]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Produto.pas
 CursorX=1
@@ -394,7 +555,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Produto.pas
 
-[View14]
+[View24]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.Produto.pas
 CursorX=49
@@ -405,7 +566,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.Produto.pas
 
-[View15]
+[View25]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\View\View.Produto.pas
 CursorX=1
@@ -416,7 +577,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\View\View.Produto.pas
 
-[View16]
+[View26]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\System_SGI\View\View.CotacaoCompra.pas
 CursorX=60
@@ -427,7 +588,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\System_SGI\View\View.CotacaoCompra.pas
 
-[View17]
+[View27]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\View\View.Entrada.pas
 CursorX=6
@@ -438,7 +599,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\View\View.Entrada.pas
 
-[View18]
+[View28]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Entrada.pas
 CursorX=1
@@ -449,7 +610,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Entrada.pas
 
-[View19]
+[View29]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.Usuario.pas
 CursorX=1
@@ -460,7 +621,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.Usuario.pas
 
-[View20]
+[View30]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\System_SGI\View\View.CotacaoCompra.Cancelar.pas
 CursorX=1
@@ -471,7 +632,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\System_SGI\View\View.CotacaoCompra.Cancelar.pas
 
-[View21]
+[View31]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\System_SGI\View\View.CotacaoCompra.Fornecedor.pas
 CursorX=58
@@ -482,7 +643,7 @@ Elisions=
 Bookmarks={1,1108,1}
 EditViewName=C:\Projetos\ASS\SGE\System_SGI\View\View.CotacaoCompra.Fornecedor.pas
 
-[View22]
+[View32]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\View\View.Fornecedor.pas
 CursorX=13
@@ -493,7 +654,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\View\View.Fornecedor.pas
 
-[View23]
+[View33]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\View\View.Servico.ConsultarCNPJ.pas
 CursorX=76
@@ -504,7 +665,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\View\View.Servico.ConsultarCNPJ.pas
 
-[View24]
+[View34]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\Services\Service.Request.CNPJ.pas
 CursorX=1
@@ -515,7 +676,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\Services\Service.Request.CNPJ.pas
 
-[View25]
+[View35]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\Services\Service.Utils.pas
 CursorX=27
@@ -526,7 +687,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\Services\Service.Utils.pas
 
-[View26]
+[View36]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\lib\UFuncoes.pas
 CursorX=39
@@ -537,7 +698,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\lib\UFuncoes.pas
 
-[View27]
+[View37]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\System_SGI\Model\DAO\SGI.Model.DAO.CotacaoCompra.pas
 CursorX=1
@@ -548,7 +709,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\System_SGI\Model\DAO\SGI.Model.DAO.CotacaoCompra.pas
 
-[View28]
+[View38]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\System_SGI\Controller\SGI.Controller.CotacaoCompra.pas
 CursorX=1
@@ -559,7 +720,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\System_SGI\Controller\SGI.Controller.CotacaoCompra.pas
 
-[View29]
+[View39]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.Factory.pas
 CursorX=1
@@ -570,18 +731,29 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.Factory.pas
 
-[View30]
+[View40]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Interfaces.pas
-CursorX=5
-CursorY=578
-TopLine=496
+CursorX=115
+CursorY=24
+TopLine=1
 LeftCol=1
 Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Interfaces.pas
 
-[View31]
+[View41]
+CustomEditViewType=TEditView
+Module=C:\Projetos\ASS\SGE\Sys\Controller\Query\SGE.Controller.Query.pas
+CursorX=32
+CursorY=97
+TopLine=81
+LeftCol=1
+Elisions=
+Bookmarks=
+EditViewName=C:\Projetos\ASS\SGE\Sys\Controller\Query\SGE.Controller.Query.pas
+
+[View42]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\View\View.OS.pas
 CursorX=40
@@ -592,18 +764,18 @@ Elisions=
 Bookmarks=
 EditViewName=Borland.FormDesignerView
 
-[View32]
+[View43]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\View\View.AutoUpgrade.pas
-CursorX=114
-CursorY=244
+CursorX=103
+CursorY=303
 TopLine=291
 LeftCol=1
 Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\View\View.AutoUpgrade.pas
 
-[View33]
+[View44]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\View\View.IBPT.Importar.pas
 CursorX=31
@@ -614,7 +786,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\View\View.IBPT.Importar.pas
 
-[View34]
+[View45]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.OS.pas
 CursorX=1
@@ -625,7 +797,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.OS.pas
 
-[View35]
+[View46]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.OS.pas
 CursorX=47
@@ -636,7 +808,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.OS.pas
 
-[View36]
+[View47]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.pas
 CursorX=80
@@ -647,7 +819,7 @@ Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\ASS\SGE\Sys\Model\DAO\SGE.Model.DAO.pas
 
-[View37]
+[View48]
 CustomEditViewType=TEditView
 Module=C:\Projetos\ASS\SGE\Sys\Controller\SGE.Controller.Factory.pas
 CursorX=77
@@ -767,12 +939,12 @@ State=0
 Left=0
 Top=28
 Width=9917
-Height=1337
+Height=1182
 MaxLeft=-1
 MaxTop=-1
 ClientWidth=9917
-ClientHeight=1337
-TBDockHeight=1337
+ClientHeight=1182
+TBDockHeight=1182
 LRDockWidth=2771
 Dockable=1
 StayOnTop=0
@@ -825,11 +997,11 @@ State=0
 Left=0
 Top=0
 Width=2000
-Height=8450
+Height=6366
 MaxLeft=-1
 MaxTop=-1
 ClientWidth=2000
-ClientHeight=8450
+ClientHeight=6366
 TBDockHeight=5959
 LRDockWidth=2510
 Dockable=1
@@ -841,8 +1013,8 @@ Create=1
 Visible=0
 Docked=1
 State=0
-Left=0
-Top=0
+Left=-1528
+Top=243
 Width=276
 Height=359
 MaxLeft=-1
@@ -946,11 +1118,11 @@ State=0
 Left=0
 Top=0
 Width=2339
-Height=1202
+Height=969
 MaxLeft=-1
 MaxTop=-1
 ClientWidth=2339
-ClientHeight=1202
+ClientHeight=969
 TBDockHeight=2316
 LRDockWidth=2823
 Dockable=1
@@ -1011,11 +1183,11 @@ State=0
 Left=0
 Top=0
 Width=2000
-Height=8450
+Height=6366
 MaxLeft=-1
 MaxTop=-1
 ClientWidth=2000
-ClientHeight=8450
+ClientHeight=6366
 TBDockHeight=4884
 LRDockWidth=7151
 Dockable=1
@@ -1027,8 +1199,8 @@ Create=1
 Visible=0
 Docked=1
 State=0
-Left=0
-Top=0
+Left=380
+Top=809
 Width=2854
 Height=3207
 MaxLeft=-1
@@ -1047,7 +1219,7 @@ Visible=0
 Docked=1
 State=0
 Left=-8
-Top=-8
+Top=-124
 Width=1849
 Height=3140
 MaxLeft=-1
@@ -1151,11 +1323,11 @@ State=0
 Left=0
 Top=0
 Width=2000
-Height=8450
+Height=6366
 MaxLeft=-1
 MaxTop=-1
 ClientWidth=2000
-ClientHeight=8450
+ClientHeight=6366
 TBDockHeight=4884
 LRDockWidth=5307
 Dockable=1
@@ -1215,8 +1387,8 @@ Create=1
 Visible=0
 Docked=1
 State=0
-Left=8
-Top=8
+Left=0
+Top=28
 Width=3823
 Height=1415
 MaxLeft=-1

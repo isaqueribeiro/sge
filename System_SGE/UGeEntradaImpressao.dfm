@@ -2,17 +2,22 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
   Left = 388
   Top = 219
   Caption = 'Relat'#243'rio de Entradas'
-  PixelsPerInch = 96
+  ExplicitWidth = 553
+  ExplicitHeight = 339
   TextHeight = 13
   inherited pnlBanner: TPanel
     inherited imgBanner: TImage
-      ExplicitLeft = -2
+      Height = 258
       ExplicitHeight = 260
     end
   end
   inherited pnlRelatorio: TPanel
+    ExplicitWidth = 440
+    ExplicitHeight = 257
     inherited GrpBxRelatorio: TGroupBox
+      ExplicitWidth = 432
       inherited edRelatorio: TComboBox
+        Width = 384
         Items.Strings = (
           'Relat'#243'rio Geral de Entradas por Tipo de Movimento (Sint'#233'tico)'
           'Relat'#243'rio Geral de Entradas por Tipo de Movimento (Anal'#237'tico)'
@@ -325,7 +330,7 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
     end
   end
   object frRelacaoEntradaGeralSintetico: TfrxReport
-    Version = '6.3.7'
+    Version = '2022.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -412,6 +417,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       MirrorMode = []
       object BndPageHeader: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 154.960730000000000000
         Top = 18.897650000000000000
@@ -623,6 +632,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndPageFooter: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 30.236240000000000000
         Top = 665.197280000000000000
@@ -683,6 +696,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpHeaderTipoMov: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 56.692950000000000000
         Top = 234.330860000000000000
@@ -911,6 +928,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndMasterData: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
         Top = 313.700990000000000000
@@ -1103,6 +1124,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpFooterTipoMov: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 26.456710000000000000
         Top = 355.275820000000000000
@@ -1194,6 +1219,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object bndReportSummary: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 200.315090000000000000
         Top = 442.205010000000000000
@@ -1661,11 +1690,12 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       'TOTAL_NOTA=TOTAL_NOTA')
     DataSet = cdsRelacaoEntradaGeralSintetico
     BCDToCurrency = True
+    DataSetOptions = []
     Left = 136
     Top = 8
   end
   object frRelacaoEntradaGeralAnalitico: TfrxReport
-    Version = '6.3.7'
+    Version = '2022.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -1749,6 +1779,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       MirrorMode = []
       object BndPageHeader: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 154.960730000000000000
         Top = 18.897650000000000000
@@ -1960,6 +1994,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndPageFooter: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 30.236240000000000000
         Top = 665.197280000000000000
@@ -2020,6 +2058,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpHeaderTipoMov: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677165350000000000
         Top = 234.330860000000000000
@@ -2068,6 +2110,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndMasterData: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
         Top = 404.409710000000000000
@@ -2459,6 +2505,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpFooterTipoMov: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677165350000000000
         Top = 521.575140000000000000
@@ -2614,6 +2664,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object bndReportSummary: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 37.795300000000000000
         Top = 604.724800000000000000
@@ -2791,6 +2845,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpHeaderTipoDesp: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677180000000000000
         Top = 279.685220000000000000
@@ -2839,6 +2897,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpFooterTipoDesp: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677180000000000000
         Top = 476.220780000000000000
@@ -2993,6 +3055,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpHeaderForn: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 56.692950000000000000
         Top = 325.039580000000000000
@@ -3380,6 +3446,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpFooterForn: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 7.559060000000000000
         Top = 445.984540000000000000
@@ -3447,11 +3517,12 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       'TOTAL_NOTA=TOTAL_NOTA')
     DataSet = cdsRelacaoEntradaGeralAnalitico
     BCDToCurrency = True
+    DataSetOptions = []
     Left = 136
     Top = 40
   end
   object frRelacaoEntradaNotaFiscal: TfrxReport
-    Version = '6.3.7'
+    Version = '2022.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -3539,6 +3610,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       MirrorMode = []
       object BndPageHeader: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 154.960730000000000000
         Top = 18.897650000000000000
@@ -3750,6 +3825,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndPageFooter: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 30.236240000000000000
         Top = 597.165740000000000000
@@ -3810,6 +3889,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpHeaderTipoMov: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677180000000000000
         Top = 234.330860000000000000
@@ -3858,6 +3941,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndMasterData: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
         Top = 359.055350000000000000
@@ -4032,6 +4119,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpFooterTipoMov: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677165350000000000
         Top = 453.543600000000000000
@@ -4101,6 +4192,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object bndReportSummary: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 37.795300000000000000
         Top = 536.693260000000000000
@@ -4204,6 +4299,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpHeaderComp: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 56.692950000000000000
         Top = 279.685220000000000000
@@ -4405,6 +4504,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpFooterComp: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 30.236240000000000000
         Top = 400.630180000000000000
@@ -4703,7 +4806,7 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
     Top = 40
   end
   object frRelacaoEntradaCFOPAnalitico: TfrxReport
-    Version = '6.3.7'
+    Version = '2022.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -4787,6 +4890,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       MirrorMode = []
       object BndPageHeader: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 154.960730000000000000
         Top = 18.897650000000000000
@@ -4998,6 +5105,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndPageFooter: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 30.236240000000000000
         Top = 665.197280000000000000
@@ -5058,6 +5169,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpHeaderTipoMov: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677165350000000000
         Top = 234.330860000000000000
@@ -5106,6 +5221,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndMasterData: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
         Top = 404.409710000000000000
@@ -5497,6 +5616,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpFooterTipoMov: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677165350000000000
         Top = 521.575140000000000000
@@ -5652,6 +5775,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object bndReportSummary: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 37.795300000000000000
         Top = 604.724800000000000000
@@ -5829,6 +5956,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpHeaderTipoDesp: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677180000000000000
         Top = 279.685220000000000000
@@ -5877,6 +6008,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpFooterTipoDesp: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677180000000000000
         Top = 476.220780000000000000
@@ -6031,6 +6166,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpHeaderForn: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 56.692950000000000000
         Top = 325.039580000000000000
@@ -6418,6 +6557,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpFooterForn: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 7.559060000000000000
         Top = 445.984540000000000000
@@ -6426,7 +6569,7 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
     end
   end
   object frRelacaoEntradaCFOPSintetico: TfrxReport
-    Version = '6.3.7'
+    Version = '2022.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -6513,6 +6656,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       MirrorMode = []
       object BndPageHeader: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 154.960730000000000000
         Top = 18.897650000000000000
@@ -6724,6 +6871,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndPageFooter: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 30.236240000000000000
         Top = 684.094930000000000000
@@ -6784,6 +6935,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpHeaderTipoMov: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 56.692950000000000000
         Top = 234.330860000000000000
@@ -7037,6 +7192,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndMasterData: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
         Top = 313.700990000000000000
@@ -7269,6 +7428,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpFooterTipoMov: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 26.456710000000000000
         Top = 355.275820000000000000
@@ -7360,6 +7523,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object bndReportSummary: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 219.212740000000000000
         Top = 442.205010000000000000
@@ -7935,11 +8102,12 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       'TOTAL_NOTA=TOTAL_NOTA')
     DataSet = cdsRelacaoEntradaCFOPSintetico
     BCDToCurrency = True
+    DataSetOptions = []
     Left = 136
     Top = 112
   end
   object frrHistoricoEntradaProduto: TfrxReport
-    Version = '6.3.7'
+    Version = '2022.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -8014,6 +8182,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       MirrorMode = []
       object BndPageHeader: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 139.842610000000000000
         Top = 18.897650000000000000
@@ -8191,6 +8363,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndPageFooter: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 30.236240000000000000
         Top = 578.268090000000000000
@@ -8251,6 +8427,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpHeaderEmpresa: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 41.574830000000000000
         Top = 219.212740000000000000
@@ -8358,6 +8538,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndMasterData: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
         Top = 343.937230000000000000
@@ -8523,6 +8707,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpFooterEmpresa: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677180000000000000
         Top = 438.425480000000000000
@@ -8530,6 +8718,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndFooter: TfrxFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 34.015770000000000000
         Top = 483.779840000000000000
@@ -8554,6 +8746,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpHeaderProduto: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 37.795300000000000000
         Top = 283.464750000000000000
@@ -8756,6 +8952,10 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       end
       object BndGrpFooterProduto: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
         Frame.Typ = []
         Height = 30.236240000000000000
         Top = 385.512060000000000000
@@ -9175,6 +9375,7 @@ inherited frmGeEntradaImpressao: TfrmGeEntradaImpressao
       'UND_ALMOX_SIGLA=UND_ALMOX_SIGLA')
     DataSet = CdsHistoricoEntradaProduto
     BCDToCurrency = True
+    DataSetOptions = []
     Left = 136
     Top = 152
   end

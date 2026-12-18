@@ -20,7 +20,8 @@ type
     function DataSource(aDataSource : TDataSource) : IControllerQuery;
     function DataIncial(aValue : TDateTime) : IControllerQuery;
     function DataFinal(aValue : TDateTime) : IControllerQuery;
-    function Execute(aTipo : TTipoPesquisa; aFiltro : String) : IControllerQuery;
+    function Execute(aTipo : TTipoPesquisa; aFiltro : String) : IControllerQuery; overload;
+    function Execute(const aWhere : String; aTipo : TTipoPesquisa; aFiltro : String) : IControllerQuery; overload;
     function DataSet : TDataSet;
   end;
 
